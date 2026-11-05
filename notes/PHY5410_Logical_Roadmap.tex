@@ -1,0 +1,371 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Fonts are supplied by TeX Live (Latin Modern and Fandol).
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\setmonofont{lmmono10-regular.otf}
+\setCJKmainfont{FandolSong-Regular.otf}[Script=Default,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[Script=Default,BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+\usepackage{microtype,amsmath,amssymb,bm}
+\usepackage[top=16mm,bottom=16mm,left=18mm,right=18mm,headheight=13pt,headsep=5mm,footskip=8mm]{geometry}
+\usepackage{tikz,xcolor,fancyhdr,hyperref,lastpage}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{navy}{HTML}{173B55}
+\definecolor{teal}{HTML}{166E72}
+\definecolor{bluewash}{HTML}{EDF3F8}
+\definecolor{greenwash}{HTML}{EEF6F4}
+\definecolor{muted}{HTML}{526472}
+\hypersetup{colorlinks=true,linkcolor=navy,pdftitle={PHY5410: Chapters 1--2 / 中英文逻辑主线与知识关联图},pdfauthor={Liu Haoyun}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries PHY5410 / CHAPTERS 1--2}
+\fancyhead[R]{\small\sffamily LOGICAL ROADMAP}
+\fancyfoot[L]{\scriptsize\sffamily Fundamental Concepts $\longrightarrow$ Identical Particles}
+\fancyfoot[R]{\small\thepage\,/\,\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\titleline}[2]{\phantomsection\pdfbookmark[0]{#1}{#2}{\Large\sffamily\bfseries\color{navy}#1}\par\vspace{5pt}}
+\newcommand{\step}[3]{\par\vspace{4pt}{\sffamily\bfseries\color{navy}#1\quad #2}\hfill{\footnotesize\color{muted}#3}\par\nobreak}
+\newcommand{\nodetext}[3]{{\fontsize{10}{11.5}\selectfont\sffamily\bfseries #1\; #2}\\[2pt]{\fontsize{8.8}{10.2}\selectfont #3}}
+\begin{document}
+\fontsize{10.5}{13.1}\selectfont
+
+\titleline{1 / The logical flow}{flow}
+\vspace{-2pt}
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  box/.style={draw=navy!45,fill=bluewash,rounded corners=2pt,
+    text width=7.35cm,minimum height=1.65cm,align=center,
+    inner xsep=3mm,inner ysep=2mm,font=\normalsize},
+  rightbox/.style={box,draw=teal!50,fill=greenwash},
+  flow/.style={-{Stealth[length=2mm,width=1.4mm]},line width=.6pt,draw=navy!80},
+  rflow/.style={flow,draw=teal!85},
+  extension/.style={draw=muted!55,dashed,rounded corners=2pt,
+    text width=7.35cm,minimum height=.83cm,align=center,
+    inner xsep=3mm,inner ysep=1.5mm,font=\footnotesize}
+]
+\node[font=\sffamily\bfseries\color{navy}] at (0,.1) {CHAPTER 1 / FUNDAMENTAL CONCEPTS};
+\node[font=\sffamily\bfseries\color{teal}] at (8.65,.1) {CHAPTER 2 / IDENTICAL PARTICLES};
+
+\node[box] (l1) at (0,-1.0) {\nodetext{01}{Abstract quantum states}{Hilbert space $\HH$; rays; inner products}};
+\node[box] (l2) at (0,-3.0) {\nodetext{02}{Representations}{Dirac notation; bases; completeness; Gram matrix}};
+\node[box] (l3) at (0,-5.0) {\nodetext{03}{Operators}{Adjoints; observables; projectors; spectra; algebra}};
+\node[box] (l4) at (0,-7.0) {\nodetext{04}{Measurement and evolution}{Born rule; state update; Schr\"odinger evolution}};
+\node[box] (l5) at (0,-9.0) {\nodetext{05}{Composition}{Direct sums; tensor products; local operators}};
+\node[box] (l6) at (0,-11.0) {\nodetext{06}{Density operators}{Pure states; ensembles; thermal states; purity}};
+\node[box] (l7) at (0,-13.0) {\nodetext{07}{Subsystem descriptions}{Partial trace; reduced states; Schmidt decomposition}};
+\node[box] (l8) at (0,-15.0) {\nodetext{08}{Entropy and correlations}{von Neumann; R\'enyi; relative entropy\\Mutual information}};
+\node[box] (l9) at (0,-17.0) {\nodetext{09}{Entanglement and information}{Product; separable; entangled\\Bell--CHSH; no cloning}};
+
+\node[rightbox] (r1) at (8.65,-1.0) {\nodetext{01}{Indistinguishability}{Identical particles; exchange degeneracy}};
+\node[rightbox] (r2) at (8.65,-3.0) {\nodetext{02}{Exchange symmetry / version 1}{Symmetrization postulate\\Spin--statistics; spin--space parity}};
+\node[rightbox] (r3) at (8.65,-5.0) {\nodetext{03}{Physical fixed-$N$ spaces}{Permutations; $S_\pm$; $\operatorname{Sym}^N\HH$; $\bigwedge^N\HH$}};
+\node[rightbox] (r4) at (8.65,-7.0) {\nodetext{04}{Occupation rules / version 2}{Modes; number basis; counting\\BE / FD statistics}};
+\node[rightbox] (r5) at (8.65,-9.0) {\nodetext{05}{Fock space}{Direct sum over $N$; vacuum; number sectors; parity}};
+\node[rightbox] (r6) at (8.65,-11.0) {\nodetext{06}{Canonical algebra / version 3}{Creation / annihilation; bosonic factors; fermionic signs}};
+\node[rightbox] (r7) at (8.65,-13.0) {\nodetext{07}{Mode and field representations}{Unitary mode changes; $\Psi(x)$; wave functions; density}};
+\node[rightbox] (r8) at (8.65,-15.0) {\nodetext{08}{Many-body Hamiltonians}{One-body / two-body terms\\Number conservation}};
+\node[rightbox] (r9) at (8.65,-17.0) {\nodetext{09}{Models and structured states}{Hubbard; coherent; Slater; pair; Bogoliubov vacuum}};
+
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9}{
+ \draw[flow] (l\i.south)--(l\j.north);
+ \draw[rflow] (r\i.south)--(r\j.north);
+}
+\node[extension] (le) at (0,-19.0) {\textsf{READING EXTENSION}\\Environment $\to$ channels $\to$ decoherence $\to$ Lindblad};
+\node[extension] (re) at (8.65,-19.0) {\textsf{READING EXTENSIONS}\\2D exchange; relativistic fields; Dicke / Kitaev models};
+\draw[flow,dashed] (l9.south)--(le.north);
+\draw[rflow,dashed] (r9.south)--(re.north);
+\node[font=\sffamily\bfseries\color{navy}] at (4.325,-20.1) {CHAPTER BRIDGE};
+\node[align=center,text width=16cm,font=\small] at (4.325,-21.1) {
+ $\displaystyle
+ \HH^{\otimes N}\xrightarrow{\ S_\pm\ }\HH_N^{B/F}
+ \xrightarrow{\ \bigoplus_N\ }\FF_{B/F}(\HH)
+ \xrightarrow{\ \{n_i\}\ }\ket{n_1,\ldots,n_m}
+ \xrightarrow{\ a_i^\dagger,\,a_i\ }H,\,\rho,\,\rho_A$
+ };
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\titleline{2 / Chapter 1: the written logical thread}{chapterone}
+
+\step{01--02}{From physical states to representations}{\S1.1--1.2, 1.4}
+The starting point is the abstract state, a ray in a complex Hilbert space. Inner products define normalization, orthogonality and overlaps. A basis then gives coordinates for calculation: wave functions and state columns represent the same underlying ket. Completeness recovers the ket from its coordinates; a Gram matrix retains the inner product when the basis is nonorthogonal.
+
+\step{03}{From linear maps to observables}{\S1.2, 1.5}
+Operators describe actions on states. The adjoint makes the inner-product structure available to operator algebra, and self-adjoint operators represent observables. Outer products produce projectors; the spectral decomposition organizes outcomes into eigenspaces. Matrix representations, operator functions, commutators and the Hadamard/BCH identities then provide the computational tools for measurement, compatibility, symmetry and evolution.
+
+\step{04}{From observables to predictions}{\S1.2}
+The measurement postulate converts spectral projectors into outcome probabilities and conditional states. Degeneracy requires projection onto an entire eigenspace. The time-evolution postulate supplies a different operation: unitary evolution generated by the Hamiltonian. Together, an initial state, an evolution rule and a specified measurement determine a prediction.
+\[
+ \ket{\psi_0}\xrightarrow{\ U(t)\ }\ket{\psi(t)}
+ \xrightarrow{\ \{P_a\}\ }p(a)=\bra{\psi(t)}P_a\ket{\psi(t)}.
+\]
+
+\step{05}{From one system to composite systems}{\S1.3, 1.5.7}
+A direct sum combines alternative sectors; a tensor product combines subsystems. Tensor-product states and local operators extend the same linear algebra to joint systems. A general joint pure state need not factorize, introducing entanglement relative to a specified subsystem split. This construction also supplies the starting tensor-product space for Chapter 2.
+
+\step{06}{From pure kets to general state descriptions}{\S1.6}
+Density operators describe both a pure ray and an ensemble with an unrecorded preparation label. A coherent superposition combines amplitudes; an ensemble combines probabilities. The trace rule unifies their measurement predictions, while purity distinguishes pure from mixed density operators. Unitary evolution and projective measurement are rewritten in this language, which also includes thermal states.
+\[
+ \rho=\sum_kp_k\ket{\psi_k}\bra{\psi_k},\qquad
+ \langle A\rangle=\Tr(\rho A),\qquad \rho(t)=U\rho(0)U^\dagger.
+\]
+
+\step{07--08}{From joint states to local information}{\S1.7.1--1.7.3}
+The partial trace gives the density operator sufficient for measurements on a subsystem. A pure joint state can therefore have mixed reductions. Entropy quantifies the mixedness of each density operator; relative entropy supports the entropy inequalities, and mutual information measures total correlations. For a pure bipartite state, Schmidt coefficients determine both reduced spectra and the entanglement entropy.
+
+\step{09}{From correlations to entanglement and information}{\S1.7.3--1.7.4}
+Product states are uncorrelated. Mixtures of product states can be correlated while remaining separable; entangled states admit no such mixture. Consequently, reduced entropy alone diagnoses entanglement only when the joint state is pure. Bell--CHSH correlations and no cloning express operational consequences of this structure without allowing signalling through local operations.
+
+\step{}{Reading extension: from reduction to open dynamics}{\S1.7.5}
+Tracing out an unobserved environment turns joint unitary evolution into subsystem dynamics. A fixed initially uncorrelated environment yields a quantum channel; Kraus operators describe its action. Decoherence gives examples, and a Markovian semigroup assumption leads to Lindblad evolution.
+
+\vfill
+{\footnotesize\color{muted}Source: \texttt{PHY5410\_Chapter\_1.pdf}. The flow is arranged by conceptual dependence; the section references retain the notes' order.}
+
+\newpage
+\titleline{3 / Chapter 2: the written logical thread}{chaptertwo}
+
+\step{01--02}{From composition to the exchange constraint}{\S2.1--2.2.2}
+Chapter 1 supplies the tensor product. For identical particles, its slots do not identify observable individuals. Exchange degeneracy exposes this redundancy but does not select the exchange symmetry. The symmetrization postulate and spin--statistics specify the bosonic or fermionic sector. For electrons, full antisymmetry constrains the combined spatial and spin state.
+
+\step{03}{From two-particle exchange to fixed-$N$ spaces}{\S2.2.4--2.2.5}
+Permutation operators extend pair exchange to arbitrary particle number. Symmetrization and antisymmetrization project the auxiliary labelled tensor product onto physical sectors. Group composition, permutation parity and normalization organize this construction.
+\[
+ \HH^{\otimes N}\xrightarrow{\ S_+\ }\HH_N^B=\operatorname{Sym}^N\HH,
+ \qquad
+ \HH^{\otimes N}\xrightarrow{\ S_-\ }\HH_N^F=\bigwedge{}^N\HH.
+\]
+
+\step{04}{From symmetrized states to occupations}{\S2.2.3, 2.3}
+Choose complete orthonormal modes and record their populations. Occupation kets relabel the symmetrized states; their entries label modes, not particles. Bosonic and fermionic occupation restrictions give state counting. For noninteracting particles in grand-canonical equilibrium, they additionally produce the BE and FD mean distributions.
+
+\step{05}{From fixed number to Fock space}{\S2.2.6}
+The direct sum of fixed-$N$ spaces accommodates different particle numbers and the one-dimensional vacuum sector. Each sector retains its exchange constraint. Number conservation restricts dynamics; superselection restricts allowed coherences. Ordinary fermionic pure states have definite number parity, while superpositions of different numbers of the same parity can be allowed.
+
+\step{06}{From occupation labels to canonical operators}{\S2.4.1--2.4.3}
+Creation and annihilation operators connect number sectors. Bosonic square-root factors and fermionic ordering signs yield canonical commutation or anticommutation relations, the third form of spin--statistics. Number operators recover the occupation labels. Exchange symmetry, occupation restrictions and canonical algebra are linked descriptions of the same statistics.
+
+\step{07}{From discrete modes to fields}{\S2.4.4--2.4.5}
+Unitary changes of one-particle basis transform mode operators while preserving their canonical relations. Position states give field operators, from which many-particle wave functions and number densities are recovered. Second quantization changes the representation of the same many-particle quantum mechanics.
+
+\step{08}{From operator actions to Hamiltonians}{\S2.5--2.5.1}
+A product $a_i^\dagger a_j$ transfers one particle; a quartic term implements a two-body interaction. These processes construct Hamiltonians, including Hubbard models. Commutators with total number identify conserved sectors. The same ladder algebra may count oscillator quanta or physical particles in trap modes, which are distinct meanings of occupation.
+
+\step{09}{From Hamiltonians to structured states}{\S2.5.2--2.5.6}
+Coherent states, Slater determinants and pair states organize different many-body structures. Shifts and Bogoliubov transformations identify vacua of new canonical operators. Pairing can change particle number while preserving parity. The Dicke and Kitaev readings apply this distinction; the relativistic-field reading extends the field language.
+
+\step{}{Return to Chapter 1: states and subsystem information}{\S2.5.3--2.5.5}
+Chapter 1 supplies density operators, reductions and entropies for the constructed states. Pure paired states can have thermal-form mode reductions. Exchange correlations, correlations beyond a Slater determinant and entanglement across a chosen mode partition remain distinct.
+
+\vfill
+{\footnotesize\color{muted}Source: \texttt{PHY5410\_Chapter\_2.pdf}, current workspace version. Section references identify the supporting parts of the notes.}
+
+\newpage
+\fancyhead[R]{\small\sffamily 中文逻辑主线与知识关联}
+\fancyfoot[L]{\scriptsize\sffamily 基本概念 $\longrightarrow$ 全同粒子}
+\titleline{4 / 中文版：两章逻辑流程}{flowzh}
+\vspace{-2pt}
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  box/.style={draw=navy!45,fill=bluewash,rounded corners=2pt,
+    text width=7.35cm,minimum height=1.65cm,align=center,
+    inner xsep=3mm,inner ysep=2mm,font=\normalsize},
+  rightbox/.style={box,draw=teal!50,fill=greenwash},
+  flow/.style={-{Stealth[length=2mm,width=1.4mm]},line width=.6pt,draw=navy!80},
+  rflow/.style={flow,draw=teal!85},
+  extension/.style={draw=muted!55,dashed,rounded corners=2pt,
+    text width=7.35cm,minimum height=.83cm,align=center,
+    inner xsep=3mm,inner ysep=1.5mm,font=\footnotesize}
+]
+\node[font=\sffamily\bfseries\color{navy}] at (0,.1) {第一章 / 基本概念};
+\node[font=\sffamily\bfseries\color{teal}] at (8.65,.1) {第二章 / 全同粒子};
+
+\node[box] (l1) at (0,-1.0) {\nodetext{01}{抽象量子态}{Hilbert 空间 $\HH$；射线；内积}};
+\node[box] (l2) at (0,-3.0) {\nodetext{02}{态的表示}{Dirac 记号；基；完备性；Gram 矩阵}};
+\node[box] (l3) at (0,-5.0) {\nodetext{03}{算符结构}{伴随；可观测量；投影；谱；算符代数}};
+\node[box] (l4) at (0,-7.0) {\nodetext{04}{测量与演化}{Born 规则；态更新；薛定谔演化}};
+\node[box] (l5) at (0,-9.0) {\nodetext{05}{系统复合}{直和；张量积；局域算符}};
+\node[box] (l6) at (0,-11.0) {\nodetext{06}{密度算符}{纯态；系综；热态；纯度}};
+\node[box] (l7) at (0,-13.0) {\nodetext{07}{子系统描述}{偏迹；约化态；Schmidt 分解}};
+\node[box] (l8) at (0,-15.0) {\nodetext{08}{熵与关联}{von Neumann 熵；Rényi 熵；相对熵\\互信息}};
+\node[box] (l9) at (0,-17.0) {\nodetext{09}{纠缠与量子信息}{乘积态；可分态；纠缠态\\Bell--CHSH；不可克隆}};
+
+\node[rightbox] (r1) at (8.65,-1.0) {\nodetext{01}{不可分辨性}{全同粒子；交换简并}};
+\node[rightbox] (r2) at (8.65,-3.0) {\nodetext{02}{交换对称性 / 表述一}{对称化假设\\自旋与统计；自旋和空间的交换宇称}};
+\node[rightbox] (r3) at (8.65,-5.0) {\nodetext{03}{固定粒子数的物理空间}{置换；$S_\pm$；$\operatorname{Sym}^N\HH$；$\bigwedge^N\HH$}};
+\node[rightbox] (r4) at (8.65,-7.0) {\nodetext{04}{占据规则 / 表述二}{模；占据数基；态计数\\BE / FD 统计}};
+\node[rightbox] (r5) at (8.65,-9.0) {\nodetext{05}{Fock 空间}{对 $N$ 求直和；真空；粒子数扇区；宇称}};
+\node[rightbox] (r6) at (8.65,-11.0) {\nodetext{06}{正则代数 / 表述三}{产生与湮灭；玻色增强因子；费米排序符号}};
+\node[rightbox] (r7) at (8.65,-13.0) {\nodetext{07}{模表示与场表示}{模的幺正变换；$\Psi(x)$；波函数；数密度}};
+\node[rightbox] (r8) at (8.65,-15.0) {\nodetext{08}{多体哈密顿量}{单体项与两体项\\粒子数守恒}};
+\node[rightbox] (r9) at (8.65,-17.0) {\nodetext{09}{模型与典型多体态}{Hubbard 模型；相干态；Slater 态\\配对态；Bogoliubov 真空}};
+
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9}{
+ \draw[flow] (l\i.south)--(l\j.north);
+ \draw[rflow] (r\i.south)--(r\j.north);
+}
+\node[extension] (le) at (0,-19.0) {\textsf{补充阅读}\\环境 $\to$ 量子信道 $\to$ 退相干 $\to$ Lindblad};
+\node[extension] (re) at (8.65,-19.0) {\textsf{补充阅读}\\二维交换；相对论场；Dicke / Kitaev 模型};
+\draw[flow,dashed] (l9.south)--(le.north);
+\draw[rflow,dashed] (r9.south)--(re.north);
+\node[font=\sffamily\bfseries\color{navy}] at (4.325,-20.1) {两章之间的连接};
+\node[align=center,text width=16cm,font=\small] at (4.325,-21.1) {
+ $\displaystyle
+ \HH^{\otimes N}\xrightarrow{\ S_\pm\ }\HH_N^{B/F}
+ \xrightarrow{\ \bigoplus_N\ }\FF_{B/F}(\HH)
+ \xrightarrow{\ \{n_i\}\ }\ket{n_1,\ldots,n_m}
+ \xrightarrow{\ a_i^\dagger,\,a_i\ }H,\,\rho,\,\rho_A$
+ };
+\end{tikzpicture}
+\end{center}
+
+
+\newpage
+\fontsize{10.5}{16.5}\selectfont
+\setlength{\parskip}{5pt}
+\titleline{5 / 第一章：逻辑内容的书面梳理}{chapteronezh}
+
+\step{01--02}{从物理态到态的表示}{\S1.1--1.2, 1.4}
+起点是抽象量子态，即复 Hilbert 空间中的一条射线。内积确定归一化、正交性与态的重叠。选择基后，才能用坐标进行计算；波函数和态矢量的列矩阵都只是同一个抽象态的表示。完备性保证可由坐标重建态；基不正交时，则由 Gram 矩阵保留正确的内积结构。
+
+\step{03}{从线性映射到可观测量}{\S1.2, 1.5}
+算符描述对态的作用，伴随把内积结构引入算符代数，自伴算符则对应可观测量。外积构造投影算符，谱分解把测量结果组织为本征子空间。随后，矩阵表示、算符函数、对易关系及 Hadamard/BCH 恒等式，为测量、相容性、对称性与演化提供计算工具。
+
+\step{04}{从可观测量到实验预测}{\S1.2}
+测量假设把谱投影转化为结果概率与条件态；简并时，应投影到整个本征子空间。时间演化假设则给出由哈密顿量生成的幺正演化。初态、演化规律和所选测量共同确定实验预测。
+\[
+ \ket{\psi_0}\xrightarrow{\ U(t)\ }\ket{\psi(t)}
+ \xrightarrow{\ \{P_a\}\ }p(a)=\bra{\psi(t)}P_a\ket{\psi(t)}.
+\]
+
+\step{05}{从单个系统到复合系统}{\S1.3, 1.5.7}
+直和组合可供选择的扇区，张量积组合同时存在的子系统。张量积态与局域算符把相同的线性代数推广到联合系统。一般的联合纯态未必能因子化，由此引入相对于指定子系统划分的纠缠。这一复合规则也是第二章构造多粒子空间的起点。
+
+\step{06}{从纯态矢量到一般态描述}{\S1.6}
+密度算符既可描述纯态射线，也可描述制备标签未被保留的统计系综。相干叠加组合概率幅，统计混合组合概率；迹公式统一给出二者的测量预测，纯度则区分纯态与混合态。幺正演化、投影测量和热态也都纳入同一语言。
+\[
+ \rho=\sum_kp_k\ket{\psi_k}\bra{\psi_k},\qquad
+ \langle A\rangle=\Tr(\rho A),\qquad \rho(t)=U\rho(0)U^\dagger.
+\]
+
+\step{07--08}{从整体态到局域信息}{\S1.7.1--1.7.3}
+偏迹给出足以预测子系统测量的约化密度算符，因此整体为纯态时，局域描述仍可能是混合态。熵刻画密度算符的混合程度，相对熵支持相关的熵不等式，互信息刻画总关联。对于二分纯态，Schmidt 系数同时确定两侧约化谱和纠缠熵。
+
+\step{09}{从关联到纠缠与量子信息}{\S1.7.3--1.7.4}
+乘积态没有子系统关联；乘积态的统计混合可以有关联，同时仍是可分态。纠缠态不存在这种可分解。因而，仅凭约化熵判断纠缠的等价判据限于整体为纯态的情形。Bell--CHSH 关联与不可克隆体现这一结构的操作后果，局域操作仍不能用于超光速传信。
+
+\step{}{补充阅读：从约化描述到开放系统演化}{\S1.7.5}
+把未观测的环境取偏迹，可由整体幺正演化得到子系统动力学。固定且初始不与系统关联的环境给出量子信道，Kraus 算符描述其作用。退相干提供具体例子，额外采用 Markov 半群假设后得到 Lindblad 演化。
+
+\vfill
+{\footnotesize\color{muted}依据：\texttt{PHY5410\_Chapter\_1.pdf}。按概念依赖关系组织，节号用于回查原笔记。}
+
+\newpage
+\titleline{6 / 第二章：逻辑内容的书面梳理}{chaptertwozh}
+
+\step{01--02}{从系统复合到交换约束}{\S2.1--2.2.2}
+第一章提供张量积结构。对于全同粒子，张量槽并不标记可观测的个体身份。交换简并暴露这一冗余，但不能据此选定交换对称性。对称化假设和自旋—统计联系确定玻色或费米扇区；对于电子，总态的反对称性同时约束空间部分与自旋部分。
+
+\step{03}{从两粒子交换到固定粒子数空间}{\S2.2.4--2.2.5}
+置换算符把成对交换推广到任意粒子数。对称化与反对称化将辅助的带标签张量积投影到物理扇区；群的复合、置换奇偶性与归一化使这一构造系统化。
+\[
+ \HH^{\otimes N}\xrightarrow{\ S_+\ }\HH_N^B=\operatorname{Sym}^N\HH,
+ \qquad
+ \HH^{\otimes N}\xrightarrow{\ S_-\ }\HH_N^F=\bigwedge{}^N\HH.
+\]
+
+\step{04}{从对称化态到占据数}{\S2.2.3, 2.3}
+选择包含全部内部自由度的正交归一单粒子模，记录各模中的粒子数。占据数基只是对已对称化态的重新标记，条目标记模而非粒子。玻色与费米占据限制给出态计数；对处于巨正则平衡的无相互作用粒子，还可进一步得到 BE 与 FD 平均分布。
+
+\step{05}{从固定粒子数到 Fock 空间}{\S2.2.6}
+不同固定粒子数空间的直和容纳不同粒子数以及一维真空扇区，各扇区仍保留交换约束。粒子数守恒限制动力学，超选择规则限制允许的相干性。普通费米纯态具有确定的粒子数宇称，而同一宇称内不同粒子数的叠加可以被允许。
+
+\step{06}{从占据数标签到正则算符}{\S2.4.1--2.4.3}
+产生与湮灭算符连接不同粒子数扇区。玻色平方根因子和费米排序符号对应正则对易或反对易关系，即自旋—统计的第三种表述；数算符再读出原来的占据标签。交换对称性、占据限制与正则代数由此成为同一粒子统计的三种相互联系的描述。
+
+\step{07}{从离散模到场算符}{\S2.4.4--2.4.5}
+单粒子基的幺正变换诱导模算符的变换，同时保持正则关系。位置表示给出场算符，再由场算符恢复多粒子波函数与数密度。二次量子化因此是同一多粒子量子力学的表示转换。
+
+\step{08}{从算符作用到哈密顿量}{\S2.5--2.5.1}
+$a_i^\dagger a_j$ 转移一个粒子，四次算符项实现两体相互作用。由这些过程构造 Hubbard 等模型的哈密顿量；与总粒子数的对易关系识别守恒扇区。同样的梯算符代数既可计数振子的激发量子，也可计数陷阱模中的物理粒子，但两种占据数的物理含义不同。
+
+\step{09}{从哈密顿量到典型多体态}{\S2.5.2--2.5.6}
+相干态、Slater 行列式与配对态组织不同的多体结构。平移和 Bogoliubov 变换将某些态识别为新正则算符的真空。配对可改变粒子数，同时保持宇称；Dicke 与 Kitaev 补充阅读将此区别用于具体模型，相对论场阅读则延伸场算符语言。
+
+\step{}{回到第一章：多体态的局域信息}{\S2.5.3--2.5.5}
+第一章为这些已构造的多体态提供密度算符、约化态与熵。整体纯配对态可具有热分布形式的单模约化态。交换关联、超出单一 Slater 行列式的关联，以及指定模划分下的纠缠，仍须分别辨认。
+
+\vfill
+{\footnotesize\color{muted}依据：\texttt{PHY5410\_Chapter\_2.pdf}。节号用于回查原笔记。}
+
+\newpage
+\titleline{7 / 知识点之间的思维导图}{mindmapzh}
+{\small\color{muted}实线分支：主题归属；虚线箭头：知识点之间的联系；箭头旁注明连接方式。}
+\vspace{3mm}
+\begin{center}
+\begin{tikzpicture}[
+ x=1cm,y=1cm,
+ root/.style={draw=navy,fill=navy,text=white,rounded corners=3pt,
+  text width=7.0cm,minimum height=1.15cm,align=center,font=\sffamily\bfseries},
+ head/.style={draw=navy!60,fill=bluewash,rounded corners=3pt,
+  text width=5.1cm,minimum height=.85cm,align=center,font=\sffamily\bfseries},
+ item/.style={draw=navy!45,fill=bluewash,rounded corners=3pt,
+  text width=5.05cm,minimum height=1.65cm,align=center,
+  inner sep=2.5mm,font=\small},
+ ri/.style={item,draw=teal!55,fill=greenwash},
+ branch/.style={line width=.7pt,draw=navy!60},
+ cross/.style={-{Stealth[length=2mm]},dashed,line width=.7pt,draw=orange!70!black},
+ tag/.style={fill=white,align=center,text width=2.7cm,font=\fontsize{8.5}{11}\selectfont,inner sep=2pt}
+]
+\node[root] (root) at (0,0) {两章的共同框架\\态空间 $\HH$\quad 算符 $A$\quad 测量概率 $p$};
+\node[head] (ha) at (-5,-1.9) {第一章：一般量子描述};
+\node[head,draw=teal!65,fill=greenwash] (hb) at (5,-1.9) {第二章：全同粒子描述};
+\draw[branch] (root.south)--++(0,-.4)-|(ha.north);
+\draw[branch,draw=teal!65] (root.south)--++(0,-.4)-|(hb.north);
+
+\node[item] (a1) at (-5,-4.0) {\textsf{\bfseries 表示与内积}\\Hilbert 空间；基；Gram 矩阵\\抽象态与坐标};
+\node[ri] (b1) at (5,-4.0) {\textsf{\bfseries 单粒子模的选择}\\完整单粒子态 $\ket i$\\任意模与模算符 $a_f^\dagger$};
+\node[item] (a2) at (-5,-7.1) {\textsf{\bfseries 系统复合}\\张量积：组合子系统\\直和：组合不同扇区};
+\node[ri] (b2) at (5,-7.1) {\textsf{\bfseries 交换约束与 Fock 空间}\\$S_\pm\HH^{\otimes N}=\HH_N^{B/F}$\\$\FF_{B/F}=\bigoplus_N\HH_N^{B/F}$};
+\node[item] (a3) at (-5,-10.2) {\textsf{\bfseries 算符、谱与对易关系}\\谱分解；算符函数\\相容性与守恒量};
+\node[ri] (b3) at (5,-10.2) {\textsf{\bfseries 正则代数与多体模型}\\$a_i^\dagger,a_i$；场算符；$H$\\占据数基与能谱};
+\node[item] (a4) at (-5,-13.3) {\textsf{\bfseries 密度算符}\\纯态与统计混合\\$\rho=\ket\Psi\bra\Psi$ 或系综平均};
+\node[ri] (b4) at (5,-13.3) {\textsf{\bfseries 典型多体态}\\相干态；Slater 态；配对态\\固定粒子数或跨扇区叠加};
+\node[item] (a5) at (-5,-16.4) {\textsf{\bfseries 偏迹、熵与纠缠}\\$\rho_A=\Tr_B\rho_{AB}$\\整体纯时：$E=S(\rho_A)$};
+\node[ri] (b5) at (5,-16.4) {\textsf{\bfseries 指定模划分下的局域信息}\\配对态的单模约化态\\交换关联与纠缠的区别};
+
+\draw[branch] (ha.west)--(-8.1,-1.9)--(-8.1,-16.4);
+\draw[branch,draw=teal!65] (hb.east)--(8.1,-1.9)--(8.1,-16.4);
+\foreach \i in {1,2,3,4,5}{
+ \draw[branch] (-8.1,0|-a\i.west)--(a\i.west);
+ \draw[branch,draw=teal!65] (8.1,0|-b\i.east)--(b\i.east);
+}
+\draw[cross] (a1.east)--node[tag,above=2pt] {选取基矢作为模\\内积保留重叠信息}(b1.west);
+\draw[cross] (a2.east)--node[tag,above=2pt] {先施加交换约束\\再对粒子数求直和}(b2.west);
+\draw[cross] (a3.east)--node[tag,above=2pt] {计算算符作用\\用 $[H,N]$ 检查守恒}(b3.west);
+\draw[cross] (b4.west)--node[tag,above=2pt] {用密度算符\\统一描述整体态}(a4.east);
+\draw[cross] (b5.west)--node[tag,above=2pt] {固定模划分后取偏迹\\得到局域统计与熵}(a5.east);
+
+\node[draw=muted!40,rounded corners=3pt,text width=15.4cm,align=center,
+ font=\small,inner sep=3mm] at (0,-19.1) {
+ \textsf{\bfseries 两条贯穿主线}\\[3pt]
+ 交换对称性 $\longleftrightarrow$ 占据规则 $\longleftrightarrow$ 正则代数\\[3pt]
+ 整体纯态 $+$ 指定划分 $\longrightarrow$ 约化态 $\longrightarrow$ 纠缠熵
+};
+\end{tikzpicture}
+\end{center}
+
+\end{document}
+

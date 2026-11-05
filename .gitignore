@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Local build scratch (rendered page previews, text extracts, temp copies)
+.build/
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# Python
+__pycache__/
+*.pyc

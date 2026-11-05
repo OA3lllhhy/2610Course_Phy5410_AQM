@@ -1,0 +1,575 @@
+% !TeX program = pdflatex
+% Compile twice with pdfLaTeX. The original 8-page version is in archive/.
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=12mm,headheight=13pt,headsep=5mm,footskip=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,bm,multicol,array,xcolor,fancyhdr,hyperref,lastpage}
+\definecolor{ink}{HTML}{173B55}
+\hypersetup{colorlinks=true,linkcolor=ink,pdftitle={PHY5410 Equation Quick Lookup},pdfauthor={Liu Haoyun}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries PHY5410 / EQUATION QUICK LOOKUP}
+\fancyhead[R]{\small\sffamily OPEN-BOOK COMPANION}
+\fancyfoot[L]{\scriptsize C1/C2 = lecture chapters; $\hbar$ explicit; $\ln$ in nats; ONB unless stated}
+\fancyfoot[R]{\small\thepage/\pageref*{LastPage}}
+\setlength{\columnsep}{7mm}\setlength{\columnseprule}{0.15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\jot}{0pt}
+\newcommand{\ket}[1]{\lvert#1\rangle}\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\ip}[2]{\langle#1\mid#2\rangle}\newcommand{\ev}[1]{\langle#1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathbb I}\newcommand{\HH}{\mathcal H}\newcommand{\ii}{\mathrm i}
+\newcommand{\block}[2]{\par\vspace{3pt}\phantomsection\addcontentsline{toc}{subsection}{#1}{\color{ink}\sffamily\bfseries #1}\hfill{\fontsize{6.5}{7.5}\selectfont\color{ink}#2}\par\vspace{1pt}\hrule\vspace{1pt}}
+\newcommand{\pagehead}[2]{\phantomsection\addcontentsline{toc}{section}{#1}{\Large\sffamily\bfseries\color{ink}#1}\par{\small #2}\vspace{2pt}}
+\newcommand{\cue}[1]{\textbf{Use:} #1\par}
+\newcommand{\pitfall}[1]{\textbf{Check:} #1\par}
+\newcommand{\nextpage}{\end{multicols*}\newpage}
+\begin{document}
+\fontsize{9.5}{11.2}\selectfont
+\pagehead{1 / General algebra and state formulas}{Basis / measurement $\to$ left. Pauli / density / entanglement $\to$ right.}
+\begin{multicols*}{2}\raggedcolumns
+\block{A1 / Bases and metric}{C1 pp. 5--10, 32--34}
+\[
+ \id=\sum_i\ket i\bra i,\quad \ket\psi=\sum_i c_i\ket i,\quad c_i=\ip i\psi.
+\]
+ONB change $U_{ij}=\ip{e_i}{f_j}$: $c_f=U^\dagger c_e$, $A_f=U^\dagger A_eU$.
+For a nonorthogonal basis $B=(\ket{b_1},\ldots)$:
+\begin{align*}
+ G_{ij}&=\ip{b_i}{b_j},\quad \ket\psi=Bc,\quad \ip\psi\phi=c^\dagger Gd,\\
+ \|\psi\|^2&=c^\dagger Gc,\quad \text{overlap column}=Gc,\\
+ \ket{b^i}&=\sum_j\ket{b_j}(G^{-1})_{ji},\quad
+ \id=\sum_i\ket{b_i}\bra{b^i},\\
+ A B&=BM,\quad K_{ij}=\bra{b_i}A\ket{b_j},\quad K=GM,\\
+ Mc&=ac\ \Longleftrightarrow\ Kc=aGc,\\
+ [A^\dagger]_B&=G^{-1}M^\dagger G,\quad A=A^\dagger\iff M^\dagger G=GM,\\
+ \ev A&=\frac{c^\dagger GMc}{c^\dagger Gc},\quad \Tr A=\Tr M.
+\end{align*}
+\cue{Diagonalize $M$; normalize/orthogonalize with $G$.}
+$G>0$ for a basis; $|c_i|^2$ are Born probabilities only in an ONB.
+
+\block{A2 / Spectra and symmetry}{C1 pp. 13--19, 30--38}
+\begin{align*}
+ (AB)^\dagger&=B^\dagger A^\dagger,\quad
+ (\ket a\bra b)(\ket c\bra d)=\ip bc\ket a\bra d,\\
+ P_a&=\sum_{\mu=1}^{g_a}\ket{a\mu}\bra{a\mu},\quad
+ P_aP_b=\delta_{ab}P_a,\\
+ A&=\sum_a aP_a,\quad f(A)=\sum_a f(a)P_a,\quad\sum_aP_a=\id,\\
+ P_a&=\prod_{b\ne a}\frac{A-b\id}{a-b},\qquad \prod_a(A-a\id)=0.
+\end{align*}
+Products use distinct eigenvalues; $A$ self-adjoint, discrete finite spectrum.
+\[
+ H^2=R^2\id\Rightarrow P_\pm=\tfrac12(\id\pm H/R)\quad(R>0).
+\]
+$\{H,\Gamma\}=0$, invertible $\Gamma$: $\Gamma\ket E$ has energy $-E$.
+$[A,H]=0$: diagonalize $A$ within each degenerate energy sector.
+
+\block{A3 / Measurement}{C1 pp. 18--20, 38, 45--46}
+\begin{align*}
+ p_a&=\Tr(\rho P_a),\quad \rho_a=P_a\rho P_a/p_a,\\
+ \rho_{\rm unread}&=\sum_aP_a\rho P_a,\quad
+ p(a,b)=\Tr(Q_bP_a\rho P_aQ_b),\\
+ \ev A&=\Tr(\rho A),\quad (\Delta A)^2=\ev{A^2}-\ev A^2,\\
+ \Delta A\Delta B&\ge\tfrac12|\ev{[A,B]}|,\qquad \Delta x\Delta p\ge\hbar/2.
+\end{align*}
+Pure input: $p_a=\|P_a\psi\|^2$, $\ket{\psi_a}=P_a\ket\psi/\sqrt{p_a}$.
+Conditional updates require $p_a>0$; retain the whole degenerate eigenspace.
+
+\block{A4 / Conjugation and BCH}{C1 pp. 35--37; midterms}
+\begin{align*}
+ [A,BC]&=[A,B]C+B[A,C],\\
+ [AB,C]&=A[B,C]+[A,C]B=A\{B,C\}-\{A,C\}B,\\
+ [x,f(p)]&=\ii\hbar f'(p),\qquad[p,f(x)]=-\ii\hbar f'(x),\\
+ F(\lambda)&=e^{\lambda A}Be^{-\lambda A}
+ =\sum_{n\ge0}\frac{\lambda^n}{n!}\operatorname{ad}_A^nB,\quad F'=[A,F].
+\end{align*}
+\[
+\begin{array}{c|c}
+[A,B]&F(\lambda)\\\hline
+c\id&B+\lambda c\id\\
+\kappa B&e^{\kappa\lambda}B\\
+aA+bB&e^{b\lambda}B+\frac ab(e^{b\lambda}-1)A\ (b\ne0)\\
+B^2&B(\id-\lambda B)^{-1}
+\end{array}
+\]
+$b=0$: $F=B+a\lambda A$. Last row: formal series or convergent inverse.
+If $C=[A,B]$ commutes with both: $e^Ae^B=e^{A+B+C/2}=e^Be^Ae^C$.
+
+\par\columnbreak
+\block{A5 / Pauli toolkit}{C1 ex. 6--10, pp. 62--64}
+\[
+ \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ \sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+ \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+\begin{align*}
+ \sigma_i\sigma_j&=\delta_{ij}\id+\ii\epsilon_{ijk}\sigma_k,\quad
+ [\sigma_i,\sigma_j]=2\ii\epsilon_{ijk}\sigma_k,\\
+ (\bm a\cdot\bm\sigma)(\bm b\cdot\bm\sigma)
+ &=(\bm a\cdot\bm b)\id+\ii(\bm a\times\bm b)\cdot\bm\sigma,\\
+ M&=a_0\id+\bm a\cdot\bm\sigma,\quad a_\mu=\tfrac12\Tr(M\sigma_\mu),\\
+ E_\pm&=a_0\pm|\bm a|,\quad P_\pm=\tfrac12(\id\pm\widehat{\bm a}\cdot\bm\sigma),\\
+ M^2&=2a_0M+(|\bm a|^2-a_0^2)\id,\\
+ e^{\ii\theta\bm n\cdot\bm\sigma}&=\cos\theta\,\id+\ii\sin\theta\,\bm n\cdot\bm\sigma.
+\end{align*}
+$M$ Hermitian: $a_\mu\in\mathbb R$; $\bm a=0$ fully degenerate. $|\bm n|=1$.
+\[
+ U=e^{-\ii\phi\bm n\cdot\bm\sigma/2}:\quad
+ U(\bm a\cdot\bm\sigma)U^\dagger=(R_{\bm n}(\phi)\bm a)\cdot\bm\sigma,
+\]
+\[
+ R_{\bm n}(\phi)\bm a=\bm a\cos\phi+(\bm n\times\bm a)\sin\phi
+ +\bm n(\bm n\cdot\bm a)(1-\cos\phi).
+\]
+$S_i=\hbar\sigma_i/2$, $[S_i,S_j]=\ii\hbar\epsilon_{ijk}S_k$, $S^2=3\hbar^2\id/4$.
+If $\{\Gamma_i,\Gamma_j\}=2\delta_{ij}\id$, then $(\sum_i a_i\Gamma_i)^2=\sum_i a_i^2\id$ for real $a_i$.
+
+\block{A6 / Density matrices}{C1 pp. 23--27, 39--46}
+\begin{align*}
+ (A\otimes B)(C\otimes D)&=AC\otimes BD,\\
+ (A\otimes B)^\dagger&=A^\dagger\otimes B^\dagger,\quad
+ \Tr(A\otimes B)=\Tr A\Tr B,\\
+ \rho&=\sum_kp_k\ket{\psi_k}\bra{\psi_k},\quad\rho\ge0,\quad\Tr\rho=1,\\
+ \Tr\rho^2&=\sum_{kl}p_kp_l|\ip{\psi_k}{\psi_l}|^2\in[1/d,1].
+\end{align*}
+Pure $\iff\rho^2=\rho\iff\Tr\rho^2=1\iff\rank\rho=1$. Qubit:
+\[
+ \rho=\tfrac12(\id+\bm r\cdot\bm\sigma),\quad |\bm r|\le1,\quad
+ q_\pm=\tfrac12(1\pm|\bm r|),
+\]
+\[
+ \Tr\rho^2=\tfrac12(1+|\bm r|^2),\qquad
+ p_\pm(\bm n)=\tfrac12(1\pm\bm r\cdot\bm n).
+\]
+
+\block{A7 / Partial trace / Schmidt}{C1 pp. 49--52}
+\begin{align*}
+ \rho_A&=\Tr_B\rho_{AB},\quad (\rho_A)_{ik}=\sum_j\rho_{ij,kj},\\
+ \Tr_B(\ket i\bra k\otimes\ket j\bra l)&=\delta_{jl}\ket i\bra k.
+\end{align*}
+For $\ket\Psi=\sum_{ij}C_{ij}\ket i\ket j$:
+\[
+ \rho_A=CC^\dagger,\quad\rho_B=C^{\mathsf T}C^*,\quad C=U\Sigma V^\dagger.
+\]
+Schmidt: $\ket\Psi=\sum_k\sqrt{\lambda_k}\ket{u_k}\ket{v_k}$; vectors from $U,V^*$; $\lambda_k=\Sigma_{kk}^2$.
+\[
+ \text{product}\iff\rank C=1;\quad
+ \text{two qubits: }\det C=0.
+\]
+Two-qubit reduction: $\lambda_\pm=(1\pm\sqrt{1-4|\det C|^2})/2$.
+
+\block{A8 / Entropy / entanglement}{C1 pp. 47--56}
+\begin{align*}
+ S(\rho)&=-\Tr\rho\ln\rho=-\sum_kq_k\ln q_k\in[0,\ln d],\\
+ S_\alpha&=\frac{\ln\Tr\rho^\alpha}{1-\alpha},\quad S_2=-\ln\Tr\rho^2,\quad S_1=S,\\
+ D(\rho\|\sigma)&=\Tr[\rho(\ln\rho-\ln\sigma)]\ge0,\\
+ I(A:B)&=S_A+S_B-S_{AB}=D(\rho_{AB}\|\rho_A\otimes\rho_B),\\
+ E(\Psi)&=S_A=S_B=-\sum_k\lambda_k\ln\lambda_k\quad(AB\text{ pure}).
+\end{align*}
+$0\ln0=0$; $\alpha>0$, $\alpha\ne1$; $D=\infty$ if $\supp\rho\nsubseteq\supp\sigma$.
+\[
+ \rho_{AB}\text{ separable}\iff\rho_{AB}=\sum_kp_k\rho_A^{(k)}\otimes\rho_B^{(k)}.
+\]
+$p_k\ge0$, $\sum p_k=1$; otherwise entangled. $I=0$ iff product.
+$S_{AB}\le S_A+S_B$; $S(\sum p_k\rho_k)\ge\sum p_kS(\rho_k)$.
+\pitfall{For mixed $AB$, $S_A>0$ alone does not establish entanglement.}
+\nextpage
+
+\pagehead{2 / Dynamics and exam protocols}{Oscillator / displacement $\to$ left. CHSH / Landau / two-level mixing $\to$ right.}
+\begin{multicols*}{2}\raggedcolumns
+\block{B1 / Evolution}{C1 pp. 20--22, 42--43}
+\begin{align*}
+ \ii\hbar\partial_t\ket\psi&=H\ket\psi,\quad U(t)=e^{-\ii Ht/\hbar}\quad(H\text{ constant}),\\
+ \ket{\psi(t)}&=\sum_nc_ne^{-\ii E_nt/\hbar}\ket{E_n},\quad \rho(t)=U\rho_0U^\dagger,\\
+ \ii\hbar\dot\rho&=[H,\rho],\quad A_H=U^\dagger A_SU,\\
+ \dot A_H&=\tfrac\ii\hbar[H_H,A_H]+(\partial_tA_S)_H.
+\end{align*}
+$H(t)$: $U=\mathcal T\exp[-\frac\ii\hbar\int H(s)\,ds]$; omit $\mathcal T$ if all $H(s)$ commute.
+$\frac{d}{dt}\ev A=\frac\ii\hbar\ev{[H,A]}+\ev{\partial_tA}$.
+
+\block{B2 / Oscillator dictionary}{C1 pp. 28--29; midterms}
+\begin{align*}
+ H&=\frac{p^2}{2m}+\frac{m\omega^2x^2}{2}=\hbar\omega(b^\dagger b+\tfrac12),\\
+ b&=\sqrt{\frac{m\omega}{2\hbar}}x+\frac{\ii p}{\sqrt{2m\hbar\omega}},\quad[b,b^\dagger]=1,\\
+ x&=x_0(b+b^\dagger),\quad p=-\ii p_0(b-b^\dagger),\\
+ x_0&=\sqrt{\frac\hbar{2m\omega}},\quad p_0=\sqrt{\frac{m\hbar\omega}{2}},\\
+ b\ket n&=\sqrt n\ket{n-1},\quad b^\dagger\ket n=\sqrt{n+1}\ket{n+1},\\
+ \ket n&=\frac{(b^\dagger)^n}{\sqrt{n!}}\ket0,\quad E_n=\hbar\omega(n+\tfrac12),\\
+ [N,b]&=-b,\quad[N,b^\dagger]=b^\dagger,\quad b_H(t)=be^{-\ii\omega t}.
+\end{align*}
+\[
+ \psi_0(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/(2\hbar)}.
+\]
+Number state: $\ev x=\ev p=0$; $(\Delta x)^2=x_0^2(2n+1)$,
+$(\Delta p)^2=p_0^2(2n+1)$.
+For any initial state:
+\begin{align*}
+ \ev{x(t)}&=\ev{x(0)}\cos\omega t+\ev{p(0)}\sin\omega t/(m\omega),\\
+ \ev{p(t)}&=\ev{p(0)}\cos\omega t-m\omega\ev{x(0)}\sin\omega t.
+\end{align*}
+
+\block{B3 / Displacement / coherent states}{C1 pp. 28--29; C2 pp. 33--34}
+Set $H'=DHD^\dagger$.
+\begin{align*}
+ D(\alpha)&=e^{\alpha b^\dagger-\alpha^*b}
+ =e^{-|\alpha|^2/2}e^{\alpha b^\dagger}e^{-\alpha^*b},\quad D^\dagger=D(-\alpha),\\
+ \ket\alpha&=D(\alpha)\ket0=e^{-|\alpha|^2/2}\sum_{n\ge0}\frac{\alpha^n}{\sqrt{n!}}\ket n,\\
+ b\ket\alpha&=\alpha\ket\alpha,\quad \ip\alpha\beta=e^{-(|\alpha|^2+|\beta|^2)/2+\alpha^*\beta},\\
+ D^\dagger bD&=b+\alpha,\quad DbD^\dagger=b-\alpha,\\
+ H'&=\hbar\omega[(b^\dagger-\alpha^*)(b-\alpha)+\tfrac12],\\
+ \ket{\alpha(t)}&\sim\ket{\alpha e^{-\ii\omega t}},\quad
+ \ev N=(\Delta N)^2=|\alpha|^2,\\
+ \ev{x(t)}&=2x_0\Re\alpha_t,\quad\ev{p(t)}=2p_0\Im\alpha_t,\quad\alpha_t=\alpha e^{-\ii\omega t}.
+\end{align*}
+$P(n)=e^{-|\alpha|^2}|\alpha|^{2n}/n!$; $\Delta x=x_0$, $\Delta p=p_0$.
+\cue{Identify $\alpha$ first; use the master formula instead of repeating BCH.}
+\[
+\begin{array}{c|cc}
+W& e^{\lambda(b-b^\dagger)}&e^{\ii\lambda(b+b^\dagger)}\\\hline
+\alpha&-\lambda&\ii\lambda\\
+W^\dagger bW&b-\lambda&b+\ii\lambda\\
+WbW^\dagger&b+\lambda&b-\ii\lambda
+\end{array}\qquad(\lambda\in\mathbb R)
+\]
+For $\alpha=-\lambda$: $\ev{x(t)}=-2\lambda x_0\cos\omega t$,
+$\ev{p(t)}=2\lambda p_0\sin\omega t$.
+For $\alpha=\ii\lambda$: $\ev{x(t)}=2\lambda x_0\sin\omega t$,
+$\ev{p(t)}=2\lambda p_0\cos\omega t$.
+\[
+ H'=WHW^\dagger:\quad e^{-\ii H't/\hbar}W\ket n=e^{-\ii E_nt/\hbar}W\ket n.
+\]
+\pitfall{$W\ket0$ evolves under $H'$ only by a phase; means stay at their $t=0$ values.}
+
+\par\columnbreak
+\block{B4 / Bell / CHSH}{C1 pp. 56--57; Oct. midterm}
+\[
+ \ket{\Phi^\pm}=\frac{\ket{00}\pm\ket{11}}{\sqrt2},\quad
+ \ket{\Psi^\pm}=\frac{\ket{01}\pm\ket{10}}{\sqrt2},\quad\rho_A=\rho_B=\id/2.
+\]
+$S_{AB}=0$, $S_A=S_B=\ln2$; for $\Phi^+$: $\ev{\sigma_x\otimes\sigma_x}=\ev{\sigma_z\otimes\sigma_z}=1$.
+\begin{align*}
+ S&=E_{00}+E_{01}+E_{10}-E_{11},\quad E_{xy}=\ev{(-1)^{a+b}},\\
+ p_{\rm win}&=\tfrac12+S/8,\qquad a\oplus b=xy.
+\end{align*}
+Uniform independent inputs; no communication. Classical: $|S|\le2$, $p_{\max}=3/4$.
+Quantum: $|S|\le2\sqrt2$, $p_{\max}=\cos^2(\pi/8)$.
+\[
+ A_0=\sigma_z,\quad A_1=\sigma_x,\quad B_{0,1}=(\sigma_z\pm\sigma_x)/\sqrt2.
+\]
+Operator-defined rotation (columns are basis images):
+\[
+ \ket{\psi_\theta}=\cos\theta\ket0+\sin\theta\ket1,\quad
+ U_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}.
+\]
+Set $\delta=\alpha-\beta$:
+\[
+ (U_\alpha\otimes U_\beta)\ket{\Phi^+}
+ =\frac{\cos\delta(\ket{00}+\ket{11})+\sin\delta(\ket{01}-\ket{10})}{\sqrt2}.
+\]
+$p_{00}=p_{11}=\cos^2\delta/2$, $p_{01}=p_{10}=\sin^2\delta/2$.
+Use $\alpha=(0,\pi/4)$, $\beta=(\pi/8,-\pi/8)$.
+
+\block{B5 / Landau levels}{Oct. midterm, Q3}
+\begin{align*}
+ \bm A&=\tfrac{B_z}{2}(-y,x,0),\quad\bm\pi=\bm p-q\bm A,\quad\bm Q=\bm p+q\bm A,\\
+ [\pi_x,\pi_y]&=\ii\hbar qB_z,\quad[Q_x,Q_y]=-\ii\hbar qB_z,\quad[\pi_i,Q_j]=0,\\
+ s&=\operatorname{sgn}(qB_z),\quad\ell_B=\sqrt{\hbar/|qB_z|},\quad\omega_c=|qB_z|/m,\\
+ b&=\frac{\pi_x+\ii s\pi_y}{\sqrt{2\hbar|qB_z|}},\quad
+ a=\frac{Q_x-\ii sQ_y}{\sqrt{2\hbar|qB_z|}},\\
+ [a,a^\dagger]&=[b,b^\dagger]=1,\quad[a,b]=[a,b^\dagger]=0,\\
+ H&=\hbar\omega_c(b^\dagger b+\tfrac12),\quad E_n=\hbar\omega_c(n+\tfrac12),\\
+ \ket{n,m_a}&=\frac{(b^\dagger)^n(a^\dagger)^{m_a}}{\sqrt{n!m_a!}}\ket\Omega,\\
+ \dot{\bm r}&=\bm\pi/m,\qquad\dot{\bm\pi}=(q/m)\bm\pi\times\bm B.
+\end{align*}
+$qB_z\ne0$; energy independent of $m_a$. Bulk degeneracy $\mathcal A/(2\pi\ell_B^2)$; boundary corrections aside.
+\pitfall{The two annihilators need opposite imaginary signs. A valid Landau gauge: $(0,B_zx,0)$.}
+
+\block{B6 / Two-level oscillations}{Oct. midterm, Q4}
+$\ket e=\cos\theta\ket1-\sin\theta\ket2$, $\ket\mu=\sin\theta\ket1+\cos\theta\ket2$;
+$H\ket i=E_i\ket i$, $\Delta E=E_2-E_1$.
+\begin{align*}
+ \ket{e(t)}&=\cos\theta e^{-\ii E_1t/\hbar}\ket1-\sin\theta e^{-\ii E_2t/\hbar}\ket2,\\
+ P_{e\to\mu}&=\sin^2(2\theta)\sin^2\frac{\Delta E\,t}{2\hbar},\quad P_{e\to e}=1-P_{e\to\mu},\\
+ E_i&\simeq pc+\frac{m_i^2c^3}{2p},\quad \Delta E\simeq\frac{\Delta m^2c^3}{2p}.
+\end{align*}
+Common $p\gg m_ic$; $L\simeq ct$, $E\simeq pc$: phase $\Delta m^2c^3L/(4E\hbar)$.
+\nextpage
+
+\pagehead{3 / Identical particles and second quantization}{Exchange / canonical rules / fields $\to$ left. Paired states / statistics / interference $\to$ right.}
+\begin{multicols*}{2}\raggedcolumns
+\block{C1 / Exchange / counting}{C2 pp. 4--5, 13--22}
+\begin{align*}
+ P_{12}\ket f\ket g&=\ket g\ket f,\quad P_{12}^2=\id,\\
+ \ket{fg}_\pm&=\frac{\ket f\ket g\pm\ket g\ket f}{\sqrt{2(1\pm|\ip fg|^2)}},\\
+ U(\sigma)\bigotimes_i\ket{\psi_i}&=\bigotimes_i\ket{\psi_{\sigma^{-1}(i)}},\\
+ S_\pm&=\frac1{N!}\sum_{\sigma\in S_N}\chi_\pm(\sigma)U(\sigma),\quad
+ \chi_+=1,\ \chi_-=\operatorname{sgn}\sigma,\\
+ \ket{\bm n}_{B/F}&=\sqrt{\frac{N!}{\prod_i n_i!}}S_\pm\ket{\text{ordered product}},\\
+ d_B&=\binom{m+N-1}{N},\quad d_F=\binom mN,\quad d_{\rm dist}=m^N,\\
+ \mathcal F_{B/F}&=\bigoplus_{N\ge0}\HH_N^{B/F},\qquad\dim\mathcal F_F=2^m.
+\end{align*}
+$f,g$ normalized, denominator nonzero. Occupation formulas: ON modes; $n_i=0,1$ for F.
+$U(\sigma)U(\tau)=U(\sigma\circ\tau)$; $r$-cycle sign $(-1)^{r-1}$.
+
+\block{C2 / Two-spin exchange}{C2 pp. 11--13}
+\[
+ \ket{s/t_0}=(\ket{\uparrow\downarrow}\mp\ket{\downarrow\uparrow})/\sqrt2,\quad
+ \ket{t_+}=\ket{\uparrow\uparrow},\quad\ket{t_-}=\ket{\downarrow\downarrow}.
+\]
+\begin{align*}
+ P_{12}^{\rm spin}&=\tfrac12\id+2\bm S_1\cdot\bm S_2/\hbar^2,\\
+ P_s&=\tfrac14\id-\bm S_1\cdot\bm S_2/\hbar^2,\quad
+ P_t=\tfrac34\id+\bm S_1\cdot\bm S_2/\hbar^2.
+\end{align*}
+Fermions: singlet $\leftrightarrow$ symmetric space; triplet $\leftrightarrow$ antisymmetric space.
+Fixed spatial modes $u,v$:
+\[
+ E_{s/t}=\epsilon_u+\epsilon_v+I\pm J,\quad
+ I=\bra{uv}V\ket{uv},\quad J=\bra{uv}V\ket{vu}\in\mathbb R.
+\]
+
+\block{C3 / Canonical rules}{C2 pp. 23--26}
+\[
+ [b_i,b_j^\dagger]=\delta_{ij},\quad [b_i,b_j]=0;\qquad
+ \{c_i,c_j^\dagger\}=\delta_{ij},\quad\{c_i,c_j\}=0.
+\]
+\begin{align*}
+ \ket{\bm n}&=\frac{(a_1^\dagger)^{n_1}\cdots(a_m^\dagger)^{n_m}}{\sqrt{\prod_i n_i!}}\ket0,\\
+ b_j\ket{\bm n}&=\sqrt{n_j}\ket{\bm n-\bm e_j},\quad
+ b_j^\dagger\ket{\bm n}=\sqrt{n_j+1}\ket{\bm n+\bm e_j},\\
+ c_j\ket{\bm n}&=(-1)^{s_j}n_j\ket{\bm n-\bm e_j},\quad s_j=\sum_{i<j}n_i,\\
+ c_j^\dagger\ket{\bm n}&=(-1)^{s_j}(1-n_j)\ket{\bm n+\bm e_j},\\
+ n_i&=a_i^\dagger a_i,\quad N=\sum_i n_i,\quad[n_i,a_j^\dagger]=\delta_{ij}a_j^\dagger,\\
+ [n_i,a_j]&=-\delta_{ij}a_j,\quad
+ [a_i^\dagger a_j,a_k^\dagger a_l]=\delta_{jk}a_i^\dagger a_l-\delta_{il}a_k^\dagger a_j.
+\end{align*}
+Fermions: $c_i^2=(c_i^\dagger)^2=0$, $n_i^2=n_i$.
+\pitfall{Fix mode order; update occupations before each successive sign.}
+
+\block{C4 / Modes / fields}{C2 pp. 26--29}
+\begin{align*}
+ a_f^\dagger&=\sum_i f_i a_i^\dagger,\quad a_f=\sum_i f_i^*a_i,\quad
+ [a_f,a_g^\dagger]_{\mp}=\ip fg,\\
+ a'_j&=\sum_iU_{ij}^*a_i\quad\text{if }\ket{f_j}=\sum_iU_{ij}\ket{e_i},\\
+ \Psi(x)&=\sum_i u_i(x)a_i,\quad a_i=\int dx\,u_i^*(x)\Psi(x),\\
+ \Phi_N(\bm x)&=\frac{\bra0\Psi(x_N)\cdots\Psi(x_1)\ket{\Phi_N}}{\sqrt{N!}},\\
+ \gamma_{ij}&=\ev{a_j^\dagger a_i},\quad\Tr\gamma=N,\quad\ev O=\Tr(\gamma O),\\
+ \ev{n(x)}&=\sum_{ij}u_i^*(x)u_j(x)\gamma_{ji}.
+\end{align*}
+\par\columnbreak
+\textbf{C4 / Field brackets (continued)}\par
+$[\Psi(x),\Psi^\dagger(x')]_{\mp}=\delta(x-x')$; $n(x)=\Psi^\dagger\Psi$, $\int\ev{n(x)}dx=N$.
+$u_i(x)=\ip x{e_i}$; complete basis; $[X,Y]_{\mp}=XY\mp YX$ ($-$ B, $+$ F).
+
+\block{C5 / Slater / mode overlaps}{C2 pp. 35--36}
+\begin{align*}
+ \ket\Phi&=c_1^\dagger\cdots c_N^\dagger\ket0,\quad
+ \Phi(\bm x)=\det[u_i(x_j)]/\sqrt{N!},\\
+ \bra\Phi&=\bra0c_N\cdots c_1,\quad
+ \|c_{f_1}^\dagger\cdots c_{f_N}^\dagger\ket0\|^2=\det G,\\
+ G_{ij}&=\ip{f_i}{f_j},\quad\text{single Slater: }\gamma^2=\gamma,\quad\Tr\gamma=N.
+\end{align*}
+Bosonic creator-product norm$^2=\operatorname{perm}G$; for two normalized modes, $1\pm|\ip fg|^2$ (B/F). Include spin in $x_j$.
+
+\block{C6 / Pair states / new vacua}{C2 pp. 34--36}
+Write $q=|z|^2$; $h(p)=-p\ln p-(1-p)\ln(1-p)$.
+\textbf{Bosons} ($q<1$):
+\begin{align*}
+ \ket{B_z}&=\sqrt{1-q}\,e^{zb_1^\dagger b_2^\dagger}\ket0
+ =\sqrt{1-q}\sum_{n\ge0}z^n\ket{n,n},\\
+ \widetilde b_{1,2}&=(b_{1,2}-zb_{2,1}^\dagger)/\sqrt{1-q},\\
+ \rho_1&=(1-q)\sum_{n\ge0}q^n\ket n\bra n,\quad \bar n=q/(1-q),\\
+ E_B&=(\bar n+1)\ln(\bar n+1)-\bar n\ln\bar n,\quad
+ \Tr\rho_1^2=(1-q)/(1+q).
+\end{align*}
+\textbf{Fermions} ($\ket{11}=c_1^\dagger c_2^\dagger\ket0$):
+\begin{align*}
+ \ket{F_z}&=\frac{e^{zc_1^\dagger c_2^\dagger}\ket0}{\sqrt{1+q}}
+ =\frac{\ket{00}+z\ket{11}}{\sqrt{1+q}},\\
+ \widetilde c_1&=(c_1-zc_2^\dagger)/\sqrt{1+q},\quad
+ \widetilde c_2=(c_2+zc_1^\dagger)/\sqrt{1+q},\\
+ \rho_1&=\frac{\ket0\bra0+q\ket1\bra1}{1+q},\quad \bar n=q/(1+q),\quad E_F=h(\bar n).
+\end{align*}
+$\widetilde a_i\ket{\mathrm{pair}}=0$; Bogoliubov constraints: $|u|^2-|v|^2=1$ (B), $|u|^2+|v|^2=1$ (F).
+$H_{\rm qp}=E_0+\varepsilon\sum_i\widetilde a_i^\dagger\widetilde a_i$, $\varepsilon>0$: paired vacuum is ground state.
+
+\block{C7 / Thermal statistics}{C2 pp. 13--14, 42}
+Ideal grand-canonical gas: $\beta=(k_BT)^{-1}$, $q_i=e^{-\beta(\epsilon_i-\mu)}$.
+\[
+\begin{array}{c|cc}
+&B&F\\\hline
+Z_i&(1-q_i)^{-1}&1+q_i\\
+P_i(n)&(1-q_i)q_i^n&q_i^n/(1+q_i)\\
+\ev{n_i}&(e^{\beta(\epsilon_i-\mu)}-1)^{-1}&(e^{\beta(\epsilon_i-\mu)}+1)^{-1}
+\end{array}
+\]
+B: $q_i<1$; F: $n=0,1$; dilute $\ev{n_i}\simeq q_i$.
+Fixed $N=2$, levels $0,\Delta$, $q=e^{-\beta\Delta}$:
+\[
+\begin{array}{c|cc}
+&Z_2&\ev{n_2}\\\hline
+\text{dist.}&(1+q)^2&2q/(1+q)\\
+B&1+q+q^2&(q+2q^2)/(1+q+q^2)\\
+F&q&1
+\end{array}
+\]
+Same-mode probabilities: $(1+q^2)/(1+q)^2$ (dist.), $(1+q^2)/(1+q+q^2)$ (B), $0$ (F).
+$\operatorname{Cov}(n_1,n_2)=-\operatorname{Var}(n_2)$; for B,
+$\operatorname{Var}(n_2)=q(1+4q+q^2)/(1+q+q^2)^2$.
+
+\block{C8 / Balanced mixer}{C2 pp. 27--28, 43}
+\[
+ a_1^\dagger\mapsto(d_1^\dagger+d_2^\dagger)/\sqrt2,\quad
+ a_2^\dagger\mapsto(d_1^\dagger-d_2^\dagger)/\sqrt2.
+\]
+\[
+\begin{array}{c|cc}
+&P_{11}&P_{20}=P_{02}\\\hline
+B&(1-|s|^2)/2&(1+|s|^2)/4\\
+F&(1+|s|^2)/2&(1-|s|^2)/4
+\end{array}\quad s=\ip\alpha\beta.
+\]
+Same internal pure state: $\ket{11}\mapsto(\ket{20}-\ket{02})/\sqrt2$ (B), $-\ket{11}$ (F).
+Independent mixed internal states: replace $|s|^2\to\Tr(\rho_1\rho_2)$.
+\nextpage
+
+\pagehead{4 / Model blocks and supplementary shortcuts}{Hamiltonian construction / dimers $\to$ left. Coherence / channels / special checks $\to$ right.}
+\begin{multicols*}{2}\raggedcolumns
+\block{D1 / Constructing H}{C2 pp. 30--33}
+\begin{align*}
+ H&=\sum_{ij}h_{ij}a_i^\dagger a_j+\tfrac12\sum_{ijkl}V_{ij;kl}a_i^\dagger a_j^\dagger a_la_k,\\
+ h_{ij}&=\bra i h\ket j,\quad V_{ij;kl}=\bra{ij}V\ket{kl},\\
+ H_1&=\int dx\,\Psi^\dagger h\Psi,\quad
+ H_{\rm contact}=\tfrac g2\int dx\,\Psi^\dagger\Psi^\dagger\Psi\Psi,\\
+ [N,M]&=(r-s)M\quad(M:\ r\text{ creators},\ s\text{ annihilators}),\\
+ b_i^\dagger b_j\ket{\bm n}&=\sqrt{(n_i+1)n_j}\ket{\bm n+\bm e_i-\bm e_j}\quad(i\ne j).
+\end{align*}
+$V_{ij;kl}$ between unsymmetrized products; keep fermion order $a_la_k$.
+\cue{Fix $N$ or parity $\to$ ordered basis $\to$ act on each ket $\to$ matrix columns $\to$ symmetry blocks.}
+
+\block{D2 / Bosonic dimer}{C2 pp. 32--33, 40; Mar. midterm}
+\[
+ H=-t(b_1^\dagger b_2+\mathrm{h.c.})+\tfrac U2\sum_i n_i(n_i-1)+Vn_1n_2.
+\]
+$N=1$: $\ket\pm=(\ket{10}\pm\ket{01})/\sqrt2$, $E_\pm=\mp t$.
+$N=2$, ordered basis $(20,11,02)$:
+\[
+ H=\begin{pmatrix}U&-\sqrt2t&0\\-\sqrt2t&V&-\sqrt2t\\0&-\sqrt2t&U\end{pmatrix},\quad
+ \ket{D_\pm}=(\ket{20}\pm\ket{02})/\sqrt2.
+\]
+\begin{align*}
+ E(D_-)&=U,\quad H_{(D_+,11)}=\begin{pmatrix}U&-2t\\-2t&V\end{pmatrix},\\
+ E_\pm&=\frac{U+V\pm\sqrt{(U-V)^2+16t^2}}2,\\
+ \ket E&=\frac{2t\ket{D_+}+(U-E)\ket{11}}{\sqrt{4t^2+(U-E)^2}}\quad(t>0).
+\end{align*}
+Standard BH: $V=0$. March paper: $U=V$, $b_\pm=(b_1\pm b_2)/\sqrt2$:
+\begin{align*}
+ H&=-t(n_+-n_-)+\tfrac V2N(N-1),\\
+ \ket{n_+,n_-}&=\frac{(b_+^\dagger)^{n_+}(b_-^\dagger)^{n_-}}{\sqrt{n_+!n_-!}}\ket0,\\
+ E&=-t(n_+-n_-)+\tfrac V2N(N-1),\quad N=n_++n_-.
+\end{align*}
+Fixed-$N$ ground energy $-tN+VN(N-1)/2$; $V=0,t>0$: full Fock spectrum unbounded below.
+
+\block{D3 / Fermionic dimer}{C2 pp. 43--44}
+\[
+ H=-t\sum_\sigma(c_{L\sigma}^\dagger c_{R\sigma}+\mathrm{h.c.})
+ +U\sum_{p=L,R}n_{p\uparrow}n_{p\downarrow}.
+\]
+Two electrons; order $(L\uparrow,L\downarrow,R\uparrow,R\downarrow)$.
+$\ket S=(\ket{\uparrow,\downarrow}-\ket{\downarrow,\uparrow})/\sqrt2$,
+$\ket{D_\pm}=(\ket{\uparrow\downarrow,0}\pm\ket{0,\uparrow\downarrow})/\sqrt2$.
+\begin{gather*}
+ H_{(S,D_+)}=\begin{pmatrix}0-2t\\-2tU\end{pmatrix},\quad E_\pm=\frac{U\pm\sqrt{U^2+16t^2}}2,\\
+ \ket{\mathrm{GS}}\propto2t\ket S-E_-\ket{D_+},\quad E_{\rm triplet}=0\ (3),\quad E_{D_-}=U,\\
+ P_D=\tfrac12(1-U/\sqrt{U^2+16t^2}),\quad
+ \Delta_{ST}=(\sqrt{U^2+16t^2}-U)/2,\\
+ H_{\rm eff}=J(\bm s_L\cdot\bm s_R-\tfrac14\id),\quad J=4t^2/U.
+\end{gather*}
+Effective model for $U\gg t$, $\bm s=\bm\sigma/2$; $P_D\simeq4t^2/U^2$, $\Delta_{ST}\simeq4t^2/U$.
+
+\block{D4 / Three-site hopping}{C2 p. 45}
+\[
+ h=-t\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\quad E=(-\sqrt2t,0,\sqrt2t),
+\]
+\[
+ v_1=(1,\sqrt2,1)/2,\quad v_2=(1,0,-1)/\sqrt2,\quad v_3=(1,-\sqrt2,1)/2.
+\]
+$H=\sum_jE_j n'_j$; bosons fill lowest mode, fermions fill distinct modes.
+
+\par\columnbreak
+\block{D5 / Pair coherence}{C2 pp. 42--43}
+\[
+ \ket{\Psi_\phi}=(\ket{20}+e^{\ii\phi}\ket{02})/\sqrt2,\quad
+ \rho_{\rm mix}=(\ket{20}\bra{20}+\ket{02}\bra{02})/2.
+\]
+Both: $\gamma=\id_2$. Purities $1$ and $1/2$. For $A=(b_1^\dagger)^2b_2^2$:
+\[
+ \ev A=e^{\ii\phi},\quad \ev{A+A^\dagger}=2\cos\phi,\quad
+ \ev{\ii(A^\dagger-A)}=2\sin\phi.
+\]
+Mixture: all zero. Under mixer C8:
+\[
+ P_{11}=(1-\cos\phi)/2,\quad P_{20}=P_{02}=(1+\cos\phi)/4.
+\]
+Mixture: $(P_{20},P_{11},P_{02})=(1/4,1/2,1/4)$.
+
+\block{D6 / Channels [reading]}{C1 pp. 58--61}
+\begin{align*}
+ \mathcal E(\rho)&=\sum_\mu K_\mu\rho K_\mu^\dagger,\quad\sum_\mu K_\mu^\dagger K_\mu=\id,\\
+ p_m&=\Tr(M_m\rho M_m^\dagger),\quad\rho_m=M_m\rho M_m^\dagger/p_m,\\
+ E_m&=M_m^\dagger M_m,\quad\sum_m E_m=\id.
+\end{align*}
+POVM $E_m$ fixes probabilities, not the full state update.
+Fixed initially uncorrelated environment:
+$\mathcal E(\rho)=\Tr_E[U(\rho\otimes\tau_E)U^\dagger]$.
+\textbf{Dephasing} ($0\le\eta\le1$):
+\[
+ K_0=\sqrt{(1+\eta)/2}\id,\quad K_1=\sqrt{(1-\eta)/2}\sigma_z;\quad
+ \rho_{01}\mapsto\eta\rho_{01}.
+\]
+$\ket\Psi=(\ket0\ket{E_0}+\ket1\ket{E_1})/\sqrt2$, $s=\ip{E_1}{E_0}$:
+\[
+ \rho_S=\tfrac12\begin{pmatrix}1&s\\s^*&1\end{pmatrix},\quad\Tr\rho_S^2=(1+|s|^2)/2.
+\]
+\textbf{Amplitude damping} ($0\le p\le1$, $\ket1\to\ket0$):
+\[
+ K_0=\begin{pmatrix}1&0\\0&\sqrt{1-p}\end{pmatrix},\quad K_1=\sqrt p\ket0\bra1,
+\]
+\[
+ \rho\mapsto\begin{pmatrix}\rho_{00}+p\rho_{11}&\sqrt{1-p}\rho_{01}\\
+ \sqrt{1-p}\rho_{10}&(1-p)\rho_{11}\end{pmatrix}.
+\]
+\textbf{Lindblad} (time-homogeneous Markovian semigroup):
+\[
+ \dot\rho=-\tfrac\ii\hbar[H,\rho]+\sum_\ell\gamma_\ell
+ \bigl(L_\ell\rho L_\ell^\dagger-\tfrac12\{L_\ell^\dagger L_\ell,\rho\}\bigr),\quad\gamma_\ell\ge0.
+\]
+Dephasing: $\dot\rho=\gamma(\sigma_z\rho\sigma_z-\rho)/2$, $\eta=e^{-\gamma t}$.
+Relaxation: $L=\ket0\bra1$, $\rho_{11}(t)=e^{-\Gamma t}\rho_{11}(0)$,
+$\rho_{01}(t)=e^{-\Gamma t/2}\rho_{01}(0)$ in interaction picture.
+
+\block{D7 / Hubbard symmetry}{C2 pp. 40--41; bipartite}
+\begin{align*}
+ H&=-t\sum_{\langle ij\rangle,\sigma}(c_{i\sigma}^\dagger c_{j\sigma}+\mathrm{h.c.})+U\sum_i n_{i\uparrow}n_{i\downarrow},\\
+ n_{i\uparrow}n_{i\downarrow}&=n_i(n_i-1)/2,\quad
+ S^+=\sum_i c_{i\uparrow}^\dagger c_{i\downarrow},\\
+ S^z&=\tfrac12\sum_i(n_{i\uparrow}-n_{i\downarrow}),\quad [S^+,S^-]=2S^z,\\
+ \eta^+&=\sum_i(-1)^i c_{i\uparrow}^\dagger c_{i\downarrow}^\dagger,\quad
+ \eta^z=(N-L)/2,\\
+ [H,S^a]&=0,\quad [H,\eta^\pm]=\pm U\eta^\pm,\quad[H-UN/2,\eta^a]=0.
+\end{align*}
+$S^-=(S^+)^\dagger$, $\eta^-=(\eta^+)^\dagger$; spin and $\eta$ commute.
+
+\block{D8 / Equal-overlap metric}{C1 p. 61; Mar. midterm}
+Three unit kets, common real overlap $g$: $G=(1-g)\id+gJ$, $J_{ij}=1$;
+$G>0$ for $-1/2<g<1$. For $M=J$, $E=3,0,0$:
+\[
+ c_1=\frac{(1,1,1)^{\mathsf T}}{\sqrt{3(1+2g)}},\quad
+ c_2=\frac{(1,-1,0)^{\mathsf T}}{\sqrt{2(1-g)}},\quad
+ c_3=\frac{(1,1,-2)^{\mathsf T}}{\sqrt{6(1-g)}}.
+\]
+March: $g=-1/3$. PS1: $g=1/2$, $M=J-\id$, $E=2,-1,-1$.
+\pitfall{Basis/order; metric; operator order; dimensions; probability sum; limiting cases.}
+\end{multicols*}
+\end{document}
