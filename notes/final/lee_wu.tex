@@ -1,0 +1,87 @@
+% !TeX root = PHY5410_Parity.tex
+\section{吴健雄实验与宇称不守恒}
+\bld{Problem 1 \quad Parity in polarized beta decay \hfill 20 points}
+
+This problem marks the centenary of T. D. Lee's birth and the 70th anniversary of Lee and Yang's 1956 paper. It uses a simplified model of the polarized $^{60}\mathrm{Co}$ experiment by C. S. Wu and collaborators.
+
+The parent nuclei are at rest in a parity-invariant ensemble. Their only preferred direction is the spin polarization $\bm n=\av{\bs}/|\av{\bs}|$. For an electron of momentum $\bm p\ne0$ in a fixed energy bin, let
+\[
+ W(\theta)=\frac{\dd\Gamma}{\dd\Omega}=C(1+A\cos\theta),\qquad
+ \cos\theta=\bm n\cdot\frac{\bm p}{|\bm p|},\qquad C>0 .
+\]
+Here $A$ includes the polarization magnitude. All other final-state variables are integrated out or summed over.
+
+\bld{(a)\enspace 5 pts}\quad For a particle, use $P^\dagger\bm rP=-\bm r$, $P^\dagger\bm pP=-\bm p$ and the commutation of parity with proper rotations to derive the parity of $\bl$ and $\bs$. Classify the scalar product of the nuclear spin and the electron momentum under parity.
+
+\bld{(b)\enspace 5 pts}\quad How does $\theta$ transform under parity? What would parity conservation imply for $A$? Find the range of $A$ allowed by positivity alone.
+
+\bld{(c)\enspace 6 pts}\quad Integrate $W$ over the forward and backward hemispheres relative to $\bm n$. Determine $C$ in terms of the total rate $\Gamma$. Find $A$ if the corrected rates have the hypothetical ratio $F:B=2:3$.
+
+\bld{(d)\enspace 4 pts}\quad Two fixed detectors cover the $+z$ and $-z$ hemispheres with different, constant efficiencies. Reverse $\bm n$ from $+\bm e_z$ to $-\bm e_z$ at fixed polarization magnitude. Use the four background-subtracted yields to extract $A$ even if the two runs have different exposures.
+
+\tpc{(a) \quad 从旋转生成元证明自旋在空间反演下不变}
+先对轨道角动量作共轭变换。利用 $PP^\dagger=1$，可在乘积中逐个变换算符，
+\[
+ P^\dagger\bl P=(P^\dagger\bm rP)\times(P^\dagger\bm pP)
+ =(-\bm r)\times(-\bm p)=\bl .
+\]
+反演与任意正旋转对易。将 $P^\dagger\ee^{-\ii\alpha J_i/\hbar}P=\ee^{-\ii\alpha J_i/\hbar}$ 对 $\alpha$ 求导并令 $\alpha=0$，得 $P^\dagger J_iP=J_i$。由 $\bj=\bl+\bs$ 可知
+\[
+ P^\dagger\bs P=\bj-\bl=\bs,\qquad
+ P^\dagger(\bs\cdot\bm p)P=\bs\cdot(-\bm p)=-\bs\cdot\bm p .
+\]
+自旋是轴矢量。即便 $\bs$ 属于母核而 $\bm p$ 属于电子，点乘在共同旋转下不变，在反演下变号，故 $\bs\cdot\bm p$ 是赝标量。
+
+\tpc{(b) \quad 保持核极化方向，比较电子沿相反方向发射的概率}
+$\bm n$ 不变，$\bm p$ 反向，故 $\cos\theta\mapsto-\cos\theta$，即 $\theta\mapsto\pi-\theta$。若宇称守恒，给定相同初态的两种发射方向必须等概率，
+\[
+ 0=W(\theta)-W(\pi-\theta)=2CA\cos\theta\quad\text{对所有角度成立}
+ \quad\Longrightarrow\quad \boxed{A=0}.
+\]
+只要求 $W\ge0$ 时，最小值 $C(1-|A|)$ 给出 $-1\le A\le1$。在本模型中，测到 $A\ne0$ 可说明宇称破缺。单独测到 $A=0$ 无法证明所有弱过程都守恒宇称。
+
+\clearpage
+\submark{3}{半球计数、接受角与极化翻转}
+\tpc{(c) \quad 半球不对称度为何只有沿轴不对称度的一半}
+取极轴沿 $\bm n$。令 $u=\cos\theta$，则 $\dd u=-\sin\theta\,\dd\theta$。前半球的 $\theta$ 从 $0$ 到 $\pi/2$，故 $u$ 从 $1$ 降到 $0$，换序后积分的负号消失。方位角积分给 $2\pi$。
+\[
+ \begin{aligned}
+ F&=\int_0^{2\pi}\!\dd\phi\int_0^{\pi/2}\! C(1+A\cos\theta)\sin\theta\,\dd\theta
+   =2\pi C\int_0^1(1+Au)\,\dd u=2\pi C(1+A/2),\\
+ B&=2\pi C\int_{-1}^0(1+Au)\,\dd u=2\pi C(1-A/2).
+ \end{aligned}
+\]
+两式相加，奇函数部分抵消，$\Gamma=F+B=4\pi C$，即 $C=\Gamma/(4\pi)$。两式相减，再除以总率，
+\[
+ \mathcal A_{\rm FB}=\frac{F-B}{F+B}=\frac{2\pi CA}{4\pi C}=\frac A2,\qquad
+ \boxed{A=2\,\frac{F-B}{F+B}=2\,\frac{2-3}{2+3}=-\frac25}.
+\]
+负号表示电子更倾向于沿核自旋的反方向发射。这里的 $2:3$ 仅作练习用。
+
+\key{换成两个小探头}{若只比较轴上两点，得到 $[W(0)-W(\pi)]/[W(0)+W(\pi)]=A$。若两探头均匀覆盖半顶角 $\alpha\le\pi/2$ 的对称圆锥，在前锥内对立体角作平均得 $\overline{u}=(1+\cos\alpha)/2$，所以不对称度为 $A(1+\cos\alpha)/2$。取 $\alpha=\pi/2$ 即回到半球结果。}
+
+\bld{若直接给出平均夹角余弦}\quad 对全部电子按角分布加权，分母仍是 $\Gamma$，
+\[
+ \av{\cos\theta}=\frac{2\pi C}{4\pi C}\int_{-1}^1 u(1+Au)\,\dd u
+ =\frac12\left(0+\frac{2A}{3}\right)=\frac A3.
+\]
+
+\tpc{(d) \quad 翻转极化后，固定探测器收集的前后半球互换}
+定义 $N_i^{(s)}$ 为扣除本底后的期望计数。下标 $i=\pm$ 表示探测器在实验室的固定位置，上标 $s=\pm$ 表示核极化方向。用 $\epsilon_i$ 表示探测效率，$\mathcal E_s$ 表示两次测量各自的曝光量。
+\[
+ \begin{array}{c|cc}
+    &\bm n=+\bm e_z &\bm n=-\bm e_z\\ \hline
+   +z & N_+^{(+)}=\mathcal E_+\epsilon_+ F & N_+^{(-)}=\mathcal E_-\epsilon_+ B\\
+   -z & N_-^{(+)}=\mathcal E_+\epsilon_- B & N_-^{(-)}=\mathcal E_-\epsilon_- F
+ \end{array}
+\]
+取两条对角线上计数乘积的比。分子和分母都含 $\mathcal E_+\mathcal E_-\epsilon_+\epsilon_-$，因此取正平方根后只剩 $F/B$。
+\[
+ R=\sqrt{\frac{N_+^{(+)}N_-^{(-)}}{N_-^{(+)}N_+^{(-)}}}
+   =\frac FB=\frac{1+A/2}{1-A/2},\qquad
+ \boxed{A=2\,\frac{R-1}{R+1}}.
+\]
+若 $A=0$，即使两个探测器效率不同，也应有 $R=1$。若翻转后效率比发生变化，或两次极化度大小不同，上述消去过程就失效。
+
+\bld{变式}\quad 若 $W=C(1+Au+bu^2)$，这里 $b$ 仅指二次项系数。反演仍只要求 $A=0$，并不要求各向同性。分母积分多出 $b/3$ 的相对修正，半球不对称度变为 $A/[2(1+b/3)]$。
+\notefoot{作答时区分两种操作}{空间反演使 $\bm p$ 反向并保持 $\bm n$ 不变。实验中翻转极化使 $\bm n$ 反向并保持探头不动。两种操作都让 $\bm n\cdot\bm p$ 变号，后者可以用来检查仪器偏差。}

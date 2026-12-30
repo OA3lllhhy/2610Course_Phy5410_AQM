@@ -1,0 +1,65 @@
+% !TeX root = PHY5410_Final.tex
+\partmark{改编自测 \quad / \quad 08}{rust}
+\pg{41}{PRACTICE \quad / \quad 60 MINUTES}{四道改编题，先做再翻页}{自拟练习 \quad · \quad 用时仅为复习建议 \quad · \quad 答案在第 42 页}
+\key{做题规则}{只看题干，先写出基底、守恒量和矩阵元，再查公式。每题最后做一个独立检查。按下方时间练习，具体分值与试卷结构以课程通知为准。}
+\tpc{A \quad 双自旋加反向场 \hfill 18 分钟}
+两个可区分自旋 $1/2$，$J>0$，$h$ 为实能量。初态 $\ud$。考虑
+\[
+ H=\frac{J}{\hbar^2}(S_{1x}S_{2x}+S_{1y}S_{2y})
+       -\frac h\hbar(S_{1z}-S_{2z}).
+\]
+(1) 判断 $S_z$、$S^2$ 在 $h\ne0$ 时是否守恒，并说明理由。
+
+(2) 求全谱与能量投影。求 $t$ 后测得 $\du$ 的概率与最大值。
+
+(3) 若改测总自旋零，概率是多少？哪些 $h$ 可以让它达到 1？
+
+\hint{母题 C5 题 8 与 C6 题 4。区分自旋互换、测到单重态这两件事。}
+\tpc{B \quad 三角形去掉一条边 \hfill 15 分钟}
+三个可区分的自旋 $1/2$，$H=J(\bs_1\cdot\bs_3+\bs_2\cdot\bs_3)/\hbar^2$，$J>0$。
+
+(1) 选一个合适的中间量子数，算出各能量和简并度，写出基态双重态。
+
+(2) 初态为 $\ket{\up\up\dn}$，写出测能量的概率分布，求回到初态的概率。求和验证期望能量。
+
+\hint{母题 PS5 Q2。检查所选的一对粒子是否仍然可互换。}
+\tpc{C \quad 二维振子改系数 \hfill 12 分钟}
+把 PS4 Q1 的势能改成 $m\omega^2(5x^2+6xy+5y^2)/2$。
+
+(1) 求能谱和简并度，构造一个交换不同模式激发量子的厄米守恒算符。
+
+(2) 求基态 $\av{x^3y}$。若只把 $6xy$ 变成 $-6xy$，哪些结果会变？
+
+\hint{母题 C4 题 1。先写出实际的 $2\times2$ 势能矩阵。}
+\tpc{D \quad 从振幅倒推作用次数 \hfill 15 分钟}
+同一谐振子从 $\ket0$ 出发，$x_0=\sqrt{\hbar/(2m\omega)}$。本题的两种驱动分别施加。
+
+(1) 给 $V_S=-\lambda f x\cos\Omega t$，求 $\mel3{U_S(t,0)}0$ 最低阶项及相应概率，写出时序积分为何能分解。
+
+(2) 改为 $V_S=\lambda k x^2 e^{-t/\tau}$，$0\to3$ 能否发生？求 $0\to2$ 的最低阶长时间概率。
+\notefoot{翻页前自查}{A 的 $h=0$ 极限能否还原 $XY$？B 的能级是否共八态？C 的两个正常频率是否为正？D 的振幅是否无量纲，且给 $U_S$ 时是否已加末态相位？}
+
+\pg{42}{PRACTICE \quad / \quad WORKED SOLUTIONS}{自测答案与改错入口}{自拟题解 \quad · \quad A 查 4--6 页，B 查 10 页，C 查 21 页，D 查 16--20 页}
+\tpc{A \quad 在积基中做二阶矩阵指数}
+$S_z$ 守恒，$M=\pm1$ 两态能量零。$M=0$ 基 $(\ud,\du)$ 中令 $g=J/2$，$K=gX-hZ$。新项把 $\ket{T_0}$ 接到 $\ket S$，故 $h\ne0$ 时 $[H,S^2]\ne0$。$R=\sqrt{g^2+h^2}$，$K^2=R^2I$，故能量 $\pm R$ 对应块内投影 $(I\pm K/R)/2$，另有零能投影 $\uu\bra{\up\up}+\ddn\bra{\dn\dn}$。
+\[
+ \ket{\psi(t)}=(\cos u+i(h/R)\sin u)\ud-i(g/R)\sin u\,\du,\quad u=Rt/\hbar.
+\]
+故互换概率 $(g/R)^2\sin^2u$，最大 $g^2/R^2$。投到 $\ket S$ 时两系数相减，
+\[
+ P_S=\tfrac12[\cos^2u+(h+g)^2\sin^2u/R^2]
+ =\tfrac12+(hg/R^2)\sin^2u .
+\]
+$2hg\le h^2+g^2$，故达到 1 要求 $h=g$ 且 $u=\pi/2\bmod\pi$。若 $h=-g$，同一时刻得到三重态。见第 \go{6} 页。
+\tpc{B \quad 保留 $s_{12}$，因为 1、2 到 3 的耦合相等}
+$H=J(S_{\rm tot}^2-S_{12}^2-S_3^2)/(2\hbar^2)$。代第 \go{10} 页的基，$A_\pm$ 能量 0，$B_\pm$ 能量 $-J$，$Q_M$ 能量 $J/2$。基态即
+\[
+ B_+=(2\ket{\up\up\dn}-\ket{\up\dn\up}-\ket{\dn\up\up})/\sqrt6,\quad
+ B_-=(\ket{\up\dn\dn}+\ket{\dn\up\dn}-2\ket{\dn\dn\up})/\sqrt6 .
+\]
+$\ket{\up\up\dn}=Q_{1/2}/\sqrt3+\sqrt{2/3}B_+$。两能量 $J/2,-J$ 概率 $1/3,2/3$，均值 $-J/2$，等于两条反平行键各贡献 $-J/4$。返回概率 $|\frac13e^{-iJt/(2\hbar)}+\frac23e^{iJt/\hbar}|^2=1-\frac89\sin^2[3Jt/(4\hbar)]$。
+\tpc{C \quad 主轴相同，频率比改成 2 比 1}
+矩阵 $\smat{5&3\\3&5}$ 本征值 $8,2$，第 \go{21} 页的 $Q,R$ 频率为 $2\nu,\nu$，$\nu=\sqrt2\omega$。$E=\hbar\nu(N+3/2)$，$N=2n_Q+n_R$，$g_N=\lfloor N/2\rfloor+1$。守恒量可取 $a_Q^\dagger a_R^2+(a_R^\dagger)^2a_Q$。记 $v=\hbar/(m\nu)$，则 $\av{x^2}=3v/8,\ \av{xy}=-v/8,\ \av{x^3y}=-9v^2/64$。交叉项反号后两模交换，混合奇次矩反号，能谱不变。
+\tpc{D \quad 线性要三次，平方项保持宇称}
+设 $\alpha=i\lambda f x_0G(t)/\hbar$，$G$ 见第 \go{16} 页。三次上升给 $\sqrt6$，相同时间因子的有序区域占立方体 $1/6$。故 $A_{30}^S=e^{-7i\omega t/2}\alpha^3/\sqrt6+O(\lambda^5)$，$P_{03}^{\rm lead}=|\alpha|^6/6$。平方驱动使 $0\to3$ 恒为零，而 $A_{20}^{I,(1)}(\infty)=-i\sqrt2\lambda k x_0^2/[\hbar(\tau^{-1}-2i\omega)]$。
+\notefoot{最后一问}{长时间最低阶 $P_{02}=2\lambda^2 k^2x_0^4/[\hbar^2(\tau^{-2}+4\omega^2)]$。固定 $\tau$ 的弱扰动下适用。若写成四阶，回到第 \go{20} 页检查一次 $x^2$ 能跨几级。}

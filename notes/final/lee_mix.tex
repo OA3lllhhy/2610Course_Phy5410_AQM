@@ -1,0 +1,33 @@
+% !TeX root = PHY5410_Parity.tex
+\partmark{综合变式 \quad / \quad 角动量相加与干涉}{jade}
+\pg{10}{SYNTHESIS \quad / \quad OPPOSITE-PARITY PARTIAL WAVES}{从两种宇称的叠加算出前后不对称}{合订本第 216 页式 (5.137)、第 232 页例 6.1 \quad · \quad 自拟两态模型}
+\bx{fog}{Challenge}{Fix $j=M=1/2$ for a spin-$1/2$ particle. The $\ell=0,1$ angular states have energies $0,\Delta$ with $\Delta>0$. Couple them by $\lambda g\,\sg\cdot\bm n$ with $\bm n=\bm p/|\bm p|$ and real $\lambda,g$. Find the angular probability density of the lower state, summing over spin. At what order does a forward--backward asymmetry appear?}
+本页只看动量方向，固定 $|\bm p|>0$，$\theta$ 从 $+z$ 轴量起。$\bm n$ 在这里指动量方向。这里 $g$ 有能量单位，$\lambda$ 无量纲。这是练习干涉的简化模型。
+\tpc{1 \quad 按讲义的 CG 相位写出两列波函数}
+取 $\chi_\up=(1,0)^T$、$\chi_\dn=(0,1)^T$。$\ell=1$ 时，$j=3/2,M=1/2$ 的两项系数比为 $\sqrt2:1$，与它正交的 $j=1/2$ 态取 $-1:\sqrt2$。代入球谐函数，
+\[
+ \begin{aligned}
+ \Phi_e&=Y_0^0\chi_\up=\frac1{\sqrt{4\pi}}\vv{1\\0},\\
+ \Phi_o&=-\frac1{\sqrt3}Y_1^0\chi_\up+\sqrt{\frac23}\,Y_1^1\chi_\dn
+ =-\frac1{\sqrt{4\pi}}\vv{\cos\theta\\ \ee^{\ii\phi}\sin\theta}.
+ \end{aligned}
+\]
+这里 $Y_1^0=\sqrt{3/(4\pi)}\cos\theta$，$Y_1^1=-\sqrt{3/(8\pi)}\ee^{\ii\phi}\sin\theta$。两列在球面上正交归一，但同一方向的内积 $\Phi_e^\dagger\Phi_o=-\cos\theta/(4\pi)$ 可以非零。
+\tpc{2 \quad 用题二的螺旋度写出题三的两态矩阵}
+由 $h=\sg\cdot\bm n$ 的第一列可知 $h\Phi_e=-\Phi_o$，再由 $h^2=\id$ 得 $h\Phi_o=-\Phi_e$。以 $(\Phi_e,\Phi_o)$ 为基，令 $D=\sqrt{\Delta^2+4\lambda^2g^2}$，则
+\[
+ H=\vv{0&-\lambda g\\-\lambda g&\Delta},\qquad E_-=\frac{\Delta-D}{2},\qquad
+ \Psi=\frac{\Phi_e+t\Phi_o}{\sqrt{1+t^2}},\quad
+ t=\frac{\lambda g}{\Delta-E_-}=\frac{2\lambda g}{\Delta+D}.
+\]
+$t$ 来自矩阵第二行 $-\lambda g+(\Delta-E_-)t=0$。弱耦合时 $t\simeq\lambda g/\Delta$，而 $E_-\simeq-\lambda^2 g^2/\Delta$。
+\tpc{3 \quad 先把同一自旋分量的振幅相加，再对自旋求和}
+\[
+ \frac{\dd\mathcal P}{\dd\Omega}
+ =\Psi^\dagger\Psi
+ =\frac{(1-t\cos\theta)^2+t^2\sin^2\theta}{4\pi(1+t^2)}
+ =\frac{1+A\cos\theta}{4\pi},\qquad
+ \boxed{A=-\frac{2t}{1+t^2}=-\frac{2\lambda g}{D}} .
+\]
+由题一，半球不对称度为 $A/2\simeq-\lambda g/\Delta$。对整个球面积分时，干涉项为奇函数，故总概率仍为 1。
+\notefoot{为什么是一阶？}{奇态振幅是一阶，它与零阶偶态的交叉项也是一阶。若保留各态概率但去掉相干性，交叉项消失，角分布变为 $1/(4\pi)$。}

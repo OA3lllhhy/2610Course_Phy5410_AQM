@@ -1,0 +1,138 @@
+% !TeX root = PHY5410_Parity.tex
+\section{奇宇称微扰与相反宇称态的混合}
+\bld{Problem 3 \quad Parity mixing in stationary perturbation theory \hfill 25 points}
+
+Let $H(\lambda)=H_0+\lambda V$, where $H_0$ and $V$ are Hermitian and $\lambda$ is real and dimensionless. The parity operator $P=P^\dagger=P^{-1}$ satisfies
+\[
+ [H_0,P]=0,\qquad P^\dagger V P=-V.
+\]
+Use a complete orthonormal basis with $H_0\ket n=E_n^{(0)}\ket n$ and $P\ket n=\pi_n\ket n$, $\pi_n=\pm1$. For (b) and (c), assume that $E_n^{(0)}$ is isolated and nondegenerate and its eigenpair is analytic near $\lambda=0$.
+
+\bld{(a) \quad 4 pts}\quad Derive a parity selection rule for $V_{mn}=\mel mVn$. How does $H(\lambda)$ transform under parity? Is parity conserved for nonzero $\lambda V$?
+
+\bld{(b) \quad 7 pts}\quad Use intermediate normalization $\br n{\psi_n(\lambda)}=1$. Derive the first-order ket and the energy through second order. Explain why all odd powers of $\lambda$ vanish in $E_n(\lambda)$.
+
+\bld{(c) \quad 4 pts}\quad In the perturbed eigenstate, find the probability of measuring parity $-\pi_n$ through order $\lambda^2$. Give the corresponding expectation value of $P$.
+
+\bld{(d) \quad 6 pts}\quad Consider a two-level system with even and odd basis states $\ket e,\ket o$. Let
+\[
+ E_e^{(0)}=E_0,\qquad E_o^{(0)}=E_0+\Delta,\qquad
+ \Delta>0,\qquad v=\mel eVo=|v|\ee^{\ii\phi}\ne0 .
+\]
+Find the exact energies and expand to second order. Obtain the odd-state probability in the lower eigenstate and identify the small parameter.
+
+\bld{(e) \quad 4 pts}\quad Now set $\Delta=0$. Find the adapted zeroth-order kets and the energy gap. Explain why vanishing diagonal elements do not rule out a first-order splitting.
+
+\tpc{(a) \quad 同宇称的矩阵元为什么为零}
+把 $P$ 分别作用到左、右本征态，再用题设中的 $P^\dagger V P=-V$，得到
+\[
+ \pi_m\pi_n V_{mn}=\mel m{P^\dagger VP}n=-V_{mn}
+ \quad\Longrightarrow\quad \boxed{(1+\pi_m\pi_n)V_{mn}=0}.
+\]
+同宇称时括号等于 $2$，所以 $V_{mn}=0$，特别是 $V_{nn}=0$。相反宇称时括号等于 $0$，只说明允许耦合，具体数值仍由 $V$ 决定。
+\[
+ P^\dagger H(\lambda)P=H_0-\lambda V=H(-\lambda).
+\]
+固定 $\lambda V\ne0$ 时，上式与 $H(\lambda)$ 相差 $-2\lambda V$，故 $[H(\lambda),P]\ne0$，宇称不守恒。
+\notefoot{看题先分情况}{目标能级非简并时，直接用 $V_{nn}$ 读一阶能量系数。若有同能伙伴，先写出整个简并空间中的微扰矩阵。讲义见印刷页 174 式 (4.94)、234 式 (6.12)。}
+
+\clearpage
+\submark{8}{非简并微扰、混合概率与期望值}
+\tpc{(b) \quad 非简并能级，分别投影到原态和其他态}
+简记 $\ket n=\ket{\psi_n^{(0)}}$。采用中间归一化，$\br n{\psi_n(\lambda)}=1$ 要求每阶修正满足 $\br n{\psi_n^{(k)}}=0$（$k\ge1$）。写出
+\[
+ \ket{\psi_n}=\ket n+\lambda\ket{\psi_n^{(1)}}+O(\lambda^2),\qquad
+ E_n=E_n^{(0)}+\lambda E_n^{(1)}+\lambda^2 E_n^{(2)}+\cdots .
+\]
+代回 $H\ket{\psi_n}=E_n\ket{\psi_n}$，消去零阶方程，比较 $\lambda$ 的系数，
+\[
+ (H_0-E_n^{(0)})\ket{\psi_n^{(1)}}=(E_n^{(1)}-V)\ket n.
+\]
+\bld{左乘 $\bra n$}\quad 左边为零，右边是 $E_n^{(1)}-V_{nn}$，于是 $E_n^{(1)}=0$。
+
+\bld{左乘 $\bra m$，$m\ne n$}\quad 右边只剩 $-V_{mn}$，把负号移到能量差中，
+\[
+ (E_n^{(0)}-E_m^{(0)})\br m{\psi_n^{(1)}}=V_{mn}
+ \quad\Rightarrow\quad
+ \boxed{\ket{\psi_n^{(1)}}=\sum_{\pi_m=-\pi_n}
+ \frac{V_{mn}}{E_n^{(0)}-E_m^{(0)}}\ket m}.
+\]
+\bld{把一阶态代回能量方程}\quad 用 $\bra n$ 投影完整本征方程，中间归一化使其化成
+\[
+ E_n-E_n^{(0)}=\lambda\mel nV{\psi_n}.
+\]
+右端的 $\lambda^2$ 系数来自 $\ket{\psi_n^{(1)}}$。由 $V_{nm}=V_{mn}^*$，
+\[
+ \boxed{E_n^{(2)}=\mel nV{\psi_n^{(1)}}=
+ \sum_{\pi_m=-\pi_n}\frac{|V_{mn}|^2}{E_n^{(0)}-E_m^{(0)}}}.
+\]
+\bld{为何三阶也消失}\quad $H(-\lambda)P\ket{\psi_n(\lambda)}=E_n(\lambda)P\ket{\psi_n(\lambda)}$。在 $\lambda=0$ 两个态只差 $\pi_n$，且该能级孤立、非简并，附近只有一条对应的能量分支。所有奇次项都消失，
+\[
+ E_n(-\lambda)=E_n(\lambda)
+ \quad\Longrightarrow\quad \boxed{E_n=E_n^{(0)}+\lambda^2 E_n^{(2)}+O(\lambda^4)}.
+\]
+
+\tpc{(c) \quad 态的振幅是一阶，测得相反宇称的概率是二阶}
+相反宇称的投影算符为 $\Pi_{\rm opp}=(\id-\pi_n P)/2$。它消去 $\ket n$，保留整个一阶修正态。将 $P\ket{\psi_n(\lambda)}$ 乘 $\pi_n$ 恢复中间归一化，即得 $\ket{\psi_n(-\lambda)}$，所以相反宇称分量只含奇次项。计入归一化因子后，
+\[
+ q=\frac{\|\Pi_{\rm opp}\ket{\psi_n}\|^2}{\br{\psi_n}{\psi_n}}
+ =\frac{\lambda^2\|\ket{\psi_n^{(1)}}\|^2+O(\lambda^4)}{1+O(\lambda^2)}
+ =\boxed{\lambda^2\sum_{\pi_m=-\pi_n}
+ \frac{|V_{mn}|^2}{(E_n^{(0)}-E_m^{(0)})^2}+O(\lambda^4)}.
+\]
+两种结果的概率为 $1-q$ 和 $q$，故 $\boxed{\av P=\pi_n(1-q)-\pi_n q=\pi_n(1-2q)}$。
+\par\bld{变式 \quad 若测量奇宇称厄米算符 $O$}\quad 零阶对角元为零。把一阶态代入左右两边，交叉项互为复共轭。因 $P^\dagger OP=-O$，期望值随 $\lambda$ 变号，所以
+\[
+ \av O_{\psi_n}=2\lambda\,\operatorname{Re}
+ \sum_{\pi_m=-\pi_n}\frac{O_{nm}V_{mn}}{E_n^{(0)}-E_m^{(0)}}+O(\lambda^3).
+\]
+\notefoot{检查分母}{二阶能移的分母保留正负号，概率的分母要平方。基态的二阶能移非正，混合概率非负。讲义见印刷页 234、236，式 (6.9)--(6.11)、(6.23)--(6.24)、(6.28)。}
+
+\clearpage
+\submark{9}{两能级精确解与简并劈裂}
+\tpc{(d) \quad 两能级精确解，先固定复数矩阵元的位置}
+按 $(\ket e,\ket o)$ 排列基底。题设给的是 $v=\mel eVo$，因此 $V\ket o=v\ket e$、$V\ket e=v^*\ket o$。把作用结果逐列放入矩阵，得到
+\[
+ H=\vv{E_0&\lambda v\\ \lambda v^*&E_0+\Delta},\qquad
+ 0=\det(H-E\id)=(E_0-E)(E_0+\Delta-E)-\lambda^2|v|^2.
+\]
+令 $D=\sqrt{\Delta^2+4\lambda^2|v|^2}$，配方得 $(E-E_0-\Delta/2)^2=D^2/4$。因此
+\[
+ \boxed{E_\pm=E_0+\frac{\Delta\pm D}{2}},\qquad
+ D=\Delta\sqrt{1+4r^2}=\Delta(1+2r^2+O(r^4)),\quad
+ r=\frac{|\lambda v|}{\Delta}\ll1 .
+\]
+展开后 $E_-=E_0-\lambda^2|v|^2/\Delta+O(\Delta r^4)$，$E_+=E_0+\Delta+\lambda^2|v|^2/\Delta+O(\Delta r^4)$。低能级下降、高能级上升，两者之和保持 $2E_0+\Delta$。
+
+\bld{求低能态的奇宇称概率}\quad 写 $\ket{\psi_-}=a\ket e+b\ket o$，从矩阵第二行读出
+\[
+ \lambda v^*a+(E_0+\Delta-E_-)b=0
+ \quad\Rightarrow\quad t\equiv\frac ba=-\frac{2\lambda v^*}{\Delta+D}.
+\]
+故 $\ket{\psi_-}=(\ket e+t\ket o)/\sqrt{1+|t|^2}$。利用 $4\lambda^2|v|^2=(D-\Delta)(D+\Delta)$，
+\[
+ |t|^2=\frac{D-\Delta}{D+\Delta},\qquad
+ \boxed{q_-=\frac{|t|^2}{1+|t|^2}=\frac12\left(1-\frac{\Delta}{D}\right)
+ =r^2+O(r^4)} .
+\]
+这里 $t$ 的首项为 $-\lambda v^*/\Delta$。能量和概率对 $v$ 的相位不敏感，写态矢时仍要保留复共轭。
+
+\tpc{(e) \quad 当能隙消失，必须先选对基底}
+令 $\Delta=0$，上面的 $r$ 已无定义。将 $V$ 限制在整个简并空间中，解一阶方程
+\[
+ \vv{0&v\\v^*&0}\vv{a\\ b}=\mu\vv{a\\ b}
+ \quad\Rightarrow\quad \mu^2=|v|^2,\qquad
+ \frac ba=\frac{\mu}{v}=\pm\ee^{-\ii\phi}.
+\]
+归一化后得到两条按微扰本征值标记的分支。这个模型只有两个态，因此解也是精确的，
+\[
+ \boxed{\ket{\chi_\pm}=\frac{\ket e\pm\ee^{-\ii\phi}\ket o}{\sqrt2},\qquad
+ E_{\chi_\pm}=E_0\pm\lambda |v|,\qquad E_{\rm gap}=2|\lambda v|}.
+\]
+两个对角元虽然都为零，非对角元却能把同能的偶、奇态等权混合。若 $\lambda<0$，$\ket{\chi_+}$ 的能量更低。$\lambda$ 变号时，宇称交换两支，整体能谱不变，每条分支都可以有线性项。
+
+\bld{变式}\quad 若简并空间 $\mathcal D$ 内各态宇称相同，$V$ 在其中的矩阵全为零。一阶不劈裂，二阶要在 $\mathcal D$ 内对角化下式，求和只经过外部的相反宇称态，
+\[
+ W_{ij}=\sum_{m\notin\mathcal D}\frac{V_{im}V_{mj}}{E_{\mathcal D}^{(0)}-E_m^{(0)}},\qquad i,j\in\mathcal D .
+\]
+\notefoot{能隙趋于零}{固定非零耦合再令 $\Delta\to0$，精确的 $q_-\to1/2$，而微扰估计 $r^2$ 发散。讲义见印刷页 233 练习 6.2、239--240 式 (6.44)--(6.52)。}

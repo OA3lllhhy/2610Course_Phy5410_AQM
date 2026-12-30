@@ -1,0 +1,327 @@
+% !TeX program = xelatex
+% From notes/final, run xelatex twice with -output-directory=../../.build/ch5actions
+% and copy the resulting PDF into ../../output/pdf/.
+\input{style}
+\hypersetup{pdftitle={PHY5410 第五章｜角动量算符运算结果表}}
+\renewcommand\footername{算符运算表 \quad /}
+\renewcommand\contentstyle{\fontsize{10.8}{15.4}\selectfont\color{coal}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\axisn}{\boldsymbol n}
+\newcommand{\mket}[1]{\ket{m#1}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\startguide
+\partmark{第五章 \quad / \quad 角动量代数}{jade}
+\pg{1}{01 \quad / \quad ANGULAR MOMENTUM}{角动量算符运算结果表}{合订本 PDF 第 189--194 页 \quad · \quad 式 (5.7)--(5.25)，章末题 1}
+\key{查表}{本页用 $J$ 泛指 $L,S,J$，省略算符帽。单自旋看\toP{2}，轨道与旋转看\toP{3}，双粒子看\toP{4}，自旋轨道耦合与三自旋看\toP{5}，选读看\toP{6}。页脚均用合订本 PDF 阅读器页码。}
+\tpc{01 \quad 作用在一个态上 \quad $\ket m\equiv\ket{j,m}$}
+选定 $j\in\{0,\oh,1,\thh,\ldots\}$，按 $m=j,j-1,\ldots,-j$ 排列。记
+\[
+ C_+(m)=\sqrt{(j-m)(j+m+1)},\quad C_-(m)=\sqrt{(j+m)(j-m+1)},\quad D=j(j+1)-m^2 .
+\]
+\begin{grid}{lXl}
+\bld{算符 $A$} & \bld{$A\ket m$（本表 $C_\pm=C_\pm(m)$）} & \bld{投影的变化}\\\midrule
+$J^2$ & $\hbar^2j(j+1)\ket m$ & $0$\\
+$J_z,\ J_z^2$ & $\hbar m\ket m,\quad\hbar^2m^2\ket m$ & $0$\\
+$J_\pm=J_x\pm iJ_y$ & $\hbar C_\pm\mket{\pm1}$ & $\pm1$\\
+$J_x=(J_++J_-)/2$ & $\tfrac{\hbar}{2}\big(C_+\mket{+1}+C_-\mket{-1}\big)$ & $+1$ 或 $-1$\\
+$J_y=(J_+-J_-)/(2i)$ & $\tfrac{\hbar}{2i}\big(C_+\mket{+1}-C_-\mket{-1}\big)$ & $+1$ 或 $-1$\\
+$J_+J_-,\ J_-J_+$ & $\hbar^2(D+m)\ket m,\quad\hbar^2(D-m)\ket m$ & $0$\\
+$J_zJ_\pm,\ J_\pm J_z$ & $\hbar^2(m\pm1)C_\pm\mket{\pm1},\quad\hbar^2mC_\pm\mket{\pm1}$ & $\pm1$\\
+\end{grid}
+\hot{最右边的算符先作用。} $J_+\ket{j,j}=J_-\ket{j,-j}=0$。取非负升降系数，$J_\pm^\dagger=J_\mp$，所以 $\bra m J_\pm=\hbar C_\mp(m)\bra{m\mp1}$。越界项删去。$J_i^\dagger=J_i$，$J^2=J_x^2+J_y^2+J_z^2$，大小为 $\hbar\sqrt{j(j+1)}$。
+\tpc{02 \quad 对易子与乘积 \quad $[A,B]=AB-BA$}
+\[
+ \begin{aligned}
+ [J_x,J_y]&=i\hbar J_z,\quad [J_y,J_z]=i\hbar J_x,\quad [J_z,J_x]=i\hbar J_y,\quad [J^2,J_i]=[J^2,J_\pm]=0,\\
+ [J_z,J_\pm]&=\pm\hbar J_\pm,\quad [J_+,J_-]=2\hbar J_z,\quad [J_x,J_\pm]=\mp\hbar J_z,\quad [J_y,J_\pm]=-i\hbar J_z,\\
+ J_+J_-&=J^2-J_z^2+\hbar J_z,\qquad J_-J_+=J^2-J_z^2-\hbar J_z .
+ \end{aligned}
+\]
+$\|J_\pm\ket m\|^2=\mel m{J_\mp J_\pm}m=\hbar^2(D\mp m)$。一般地，$J_\pm^r\ket m=\hbar^r\big[\prod_{k=0}^{r-1}C_\pm(m\pm k)\big]\mket{\pm r}$，跨过端点即为零。
+\tpc{03 \quad 二次运算与期望值}
+令 $K=J^2-J_z^2$。下列恒等式可直接代入上表，$J_\pm^2$ 的两次系数要用不同的 $m$。
+\[
+ \begin{aligned}
+ J_x^2&=\tfrac12 K+\tfrac14(J_+^2+J_-^2), &J_y^2&=\tfrac12 K-\tfrac14(J_+^2+J_-^2),\\
+ J_xJ_y&=\tfrac1{4i}(J_+^2-J_-^2)+\tfrac{i\hbar}2J_z, &
+ J_yJ_x&=\tfrac1{4i}(J_+^2-J_-^2)-\tfrac{i\hbar}2J_z .
+ \end{aligned}
+\]
+在 $\ket{j,m}$ 中，只保留最终回到 $m$ 的项。$\av{J_z}=\hbar m$，$(\Delta J_z)^2=0$，$\av{J_x}=\av{J_y}=0$，且
+\[
+ \av{J_x^2}=\av{J_y^2}=(\Delta J_x)^2=(\Delta J_y)^2=\tfrac{\hbar^2}{2}D,\qquad
+ \av{J_xJ_y}=-\av{J_yJ_x}=\tfrac{i\hbar^2m}{2}.
+\]
+$\av{J_zJ_a}=\av{J_aJ_z}=0$（$a=x,y$）。沿极角 $\theta$、方位角 $\phi$ 指定的单位方向 $\axisn$ 有
+\[
+ J_{\axisn}=J_z\cos\theta+\tfrac12\sin\theta\,(e^{-i\phi}J_++e^{i\phi}J_-),\qquad
+ \av{J_{\axisn}}=\hbar m\cos\theta,\qquad
+ (\Delta J_{\axisn})^2=\tfrac{\hbar^2D}{2}\sin^2\theta .
+\]
+\notefoot{写矩阵}{第 $k$ 列就是 $A$ 作用在第 $k$ 个基矢后的坐标。按 $m$ 从大到小排列，$J_+$ 在主对角线上方，$J_-$ 在下方。例如 $\mel{m'}{J_\pm}{m}=\hbar C_\pm(m)\delta_{m',m\pm1}$。}
+
+\partmark{第五章 \quad / \quad 单粒子自旋}{jade}
+\pg{2}{02 \quad / \quad SPIN MATRICES}{单自旋的作用表与任意方向本征态}{合订本 PDF 第 194、200、203、210--211、222--223 页 \quad · \quad 例 5.3、5.4、5.6，章末题 2、3}
+\key{读法}{先按行找输入态，再按列找算符。系数写在表头，例如第一张表的 $2S_y/\hbar$ 一列给出 $i\ket\dn$，即 $S_y\ket\up=(i\hbar/2)\ket\dn$。箭头沿 $z$ 轴。}
+\tpc{01 \quad $s=\oh$ \quad 基底 $(\ket\up,\ket\dn)$，$S_i=\hbar\sigma_i/2$}
+\begin{grid}{lYYYYY}
+\bld{输入} & $2S_x/\hbar$ & $2S_y/\hbar$ & $2S_z/\hbar$ & $S_+/\hbar$ & $S_-/\hbar$\\\midrule
+$\ket\up$ & $\ket\dn$ & $i\ket\dn$ & $\ket\up$ & $0$ & $\ket\dn$\\
+$\ket\dn$ & $\ket\up$ & $-i\ket\up$ & $-\ket\dn$ & $\ket\up$ & $0$\\
+\end{grid}
+\[
+ \sigma_x=\smat{0&1\\1&0},\qquad\sigma_y=\smat{0&-i\\i&0},\qquad\sigma_z=\smat{1&0\\0&-1},\qquad
+ \sigma_i\sigma_j=\delta_{ij}I+i\epsilon_{ijk}\sigma_k .
+\]
+$S^2=\tfrac34\hbar^2I$，每个 $S_i^2=\tfrac14\hbar^2I$，$\{S_i,S_j\}=\tfrac12\hbar^2\delta_{ij}I$，$S_\pm^2=0$，$S_+S_-=\hbar^2\ket\up\bra\up$，$S_-S_+=\hbar^2\ket\dn\bra\dn$。下式中 $\axisn=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$，$c=\cos(\theta/2)$，$d=\sin(\theta/2)$。
+\[
+ S_{\axisn}=\axisn\cdot\bs=\frac{\hbar}{2}\smat{\cos\theta&e^{-i\phi}\sin\theta\\e^{i\phi}\sin\theta&-\cos\theta},\quad
+ \ket{\axisn,+}=\smat{c\\e^{i\phi}d},\quad
+ \ket{\axisn,-}=\smat{-e^{-i\phi}d\\c}.
+\]
+$S_{\axisn}\ket{\axisn,\pm}=\pm\tfrac\hbar2\ket{\axisn,\pm}$，$P_{\axisn,\pm}=(I\pm\axisn\cdot\sg)/2$。从 $\ket{\vct a,+}$ 出发，沿 $\vct b$ 测得 $\pm\hbar/2$ 的概率为 $(1\pm\vct a\cdot\vct b)/2$。
+\tpc{02 \quad $s=1$ \quad 基底 $(\ket+,\ket0,\ket-)=(\ket{1,1},\ket{1,0},\ket{1,-1})$}
+\begin{grid}{lYYYYY}
+\bld{输入} & $\sqrt2 S_x/\hbar$ & $\sqrt2 S_y/\hbar$ & $S_z/\hbar$ & $S_+/(\sqrt2\hbar)$ & $S_-/(\sqrt2\hbar)$\\\midrule
+$\ket+$ & $\ket0$ & $i\ket0$ & $\ket+$ & $0$ & $\ket0$\\
+$\ket0$ & $\ket++\ket-$ & $i(\ket--\ket+)$ & $0$ & $\ket+$ & $\ket-$\\
+$\ket-$ & $\ket0$ & $-i\ket0$ & $-\ket-$ & $\ket0$ & $0$\\
+\end{grid}
+\[
+ S_x=\frac{\hbar}{\sqrt2}\smat{0&1&0\\1&0&1\\0&1&0},\quad
+ S_y=\frac{\hbar}{\sqrt2}\smat{0&-i&0\\i&0&-i\\0&i&0},\quad
+ S_z=\hbar\diag(1,0,-1),\qquad S^2=2\hbar^2 I .
+\]
+\tpc{03 \quad 任意轴的三个本征态 \quad $S_{\axisn}\ket{\axisn,m}=\hbar m\ket{\axisn,m}$}
+\[
+ \ket{\axisn,+1}=\vv{e^{-i\phi}c^2\\\sqrt2 cd\\e^{i\phi}d^2},\qquad
+ \ket{\axisn,0}=\vv{-e^{-i\phi}\sin\theta/\sqrt2\\\cos\theta\\e^{i\phi}\sin\theta/\sqrt2},\qquad
+ \ket{\axisn,-1}=\vv{e^{-i\phi}d^2\\-\sqrt2 cd\\e^{i\phi}c^2}.
+\]
+取 $(\theta,\phi)=(\pi/2,0)$ 或 $(\pi/2,\pi/2)$ 就得到 $S_x$ 或 $S_y$ 的三个本征态。三个零投影态为
+\[
+ X=\frac{\ket--\ket+}{\sqrt2},\qquad Y=\frac{i(\ket++\ket-)}{\sqrt2},\qquad Z=\ket0 .
+\]
+以 $V=(X,Y,Z)$ 为列，$V^\dagger V=I$，$(V^\dagger S_iV)_{ab}=-i\hbar\epsilon_{iab}$。例如 $S_z X=i\hbar Y$。任意自旋 $s$ 的相干态满足 $S_{\axisn}\ket{\axisn}_s=s\hbar\ket{\axisn}_s$，$\av{\bs}=s\hbar\axisn$。
+\notefoot{向列态}{$s=1$ 的 $\ket{\axisn,0}$ 有 $\av{\bs}=0$，但 $\av{S^2}=2\hbar^2$。四极矩 $Q_{ij}=\tfrac12\{S_i,S_j\}-\tfrac13\delta_{ij}S^2$ 在此态的期望值为 $\hbar^2(\delta_{ij}/3-n_in_j)$。}
+
+\partmark{第五章 \quad / \quad 轨道与旋转}{plum}
+\pg{3}{03 \quad / \quad ORBITAL ANGULAR MOMENTUM AND ROTATIONS}{轨道角动量与旋转算符}{合订本 PDF 第 189--190、195--211、222--223 页 \quad · \quad 式 (5.2)--(5.6)、(5.38)--(5.100)、(5.139)--(5.141)}
+\tpc{01 \quad 轨道角动量作用在波函数上}
+$\bl=\vct r\times\vct p=-i\hbar\,\vct r\times\nabla$。$\theta$ 自 $+z$ 轴量起，$\phi$ 是从 $+x$ 向 $+y$ 的方位角。
+\[
+ \begin{aligned}
+ L_x&=yp_z-zp_y=i\hbar(\sin\phi\,\partial_\theta+\cot\theta\cos\phi\,\partial_\phi),\\
+ L_y&=zp_x-xp_z=i\hbar(-\cos\phi\,\partial_\theta+\cot\theta\sin\phi\,\partial_\phi),\\
+ L_z&=xp_y-yp_x=-i\hbar\partial_\phi,\qquad
+ L_\pm=\hbar e^{\pm i\phi}(\pm\partial_\theta+i\cot\theta\,\partial_\phi),\\
+ L^2&=-\hbar^2\left[\frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)
+ +\frac{1}{\sin^2\theta}\partial_\phi^2\right].
+ \end{aligned}
+\]
+径向因子 $f(r)$ 可提出。取 $\ell=0,1,2,\ldots$，球谐函数服从与\toP{1}相同的升降约定。
+\[
+ L^2Y_\ell^m=\hbar^2\ell(\ell+1)Y_\ell^m,\quad L_zY_\ell^m=\hbar mY_\ell^m,\quad
+ L_\pm Y_\ell^m=\hbar\sqrt{(\ell\mp m)(\ell\pm m+1)}\,Y_\ell^{m\pm1}.
+\]
+\key{例 5.1}{$L_z\cos\theta=0$，$L^2\cos\theta=2\hbar^2\cos\theta$。再看横向分量，$L_x(z/r)=-i\hbar y/r$，$L_y(z/r)=i\hbar x/r$。}
+\tpc{02 \quad 位置、动量、自旋与守恒量}
+下式重复的笛卡尔指标求和，$\epsilon_{xyz}=1$。由 $[x_i,p_j]=i\hbar\delta_{ij}I$、$[x_i,x_j]=[p_i,p_j]=0$ 得
+\[
+ [L_i,x_j]=i\hbar\epsilon_{ijk}x_k,\qquad [L_i,p_j]=i\hbar\epsilon_{ijk}p_k,\qquad [L_i,r^2]=[L_i,p^2]=0.
+\]
+无自旋中心势 $H=p^2/(2\mu)+V(r)$ 满足 $[H,L_i]=[H,L^2]=0$。有自旋时 $\bj=\bl+\bs$，$[S_i,x_j]=[S_i,p_j]=[S_i,L_j]=0$。若 $H$ 在任意共同旋转下不变，则 $[H,J_i]=[H,J^2]=0$。
+\tpc{03 \quad 主动旋转 \quad $U=U_{\axisn}(\alpha)=e^{-i\alpha\axisn\cdot\bj/\hbar}$}
+\[
+ \begin{aligned}
+ \ket{\psi'}&=U\ket\psi,\quad \rho'=U\rho U^\dagger,\quad
+ \psi'(\vct r)=\psi(R^{-1}\vct r)\ \text{（无自旋）},\quad U_z(\alpha)\ket{j,m}=e^{-im\alpha}\ket{j,m},\\
+ U^\dagger V_i U&=R_{ij}V_j,\quad [J_i,V_j]=i\hbar\epsilon_{ijk}V_k\ \text{（矢量算符）},\quad
+ U_z^\dagger J_\pm U_z=e^{\pm i\alpha}J_\pm,\\
+ U_z^\dagger J_xU_z&=J_x\cos\alpha-J_y\sin\alpha,\quad
+ U_z^\dagger J_yU_z=J_x\sin\alpha+J_y\cos\alpha,\quad U_z^\dagger J_zU_z=J_z .
+ \end{aligned}
+\]
+在固定 $j$ 的空间，$U_{\axisn}(2\pi)=(-1)^{2j}I$，$U_{\axisn}(4\pi)=I$。自旋 $\oh$ 时，$U$ 和 $-U$ 给出同一个 $R$。
+\[
+ U=\cos\tfrac\alpha2\,I-i\sin\tfrac\alpha2\,\axisn\cdot\sg,\qquad
+ U(\vct a\cdot\sg)U^\dagger=(R\vct a)\cdot\sg,\qquad
+ R_{ij}=\tfrac12\tr(\sigma_iU\sigma_jU^\dagger).
+\]
+\[
+ (\vct a\cdot\sg)(\vct b\cdot\sg)=(\vct a\cdot\vct b)I+i(\vct a\times\vct b)\cdot\sg,\qquad
+ (\axisn\cdot\sg)^2=I .
+\]
+对空间矢量有 $R\vct a=\vct a\cos\alpha+(\axisn\times\vct a)\sin\alpha+\axisn(\axisn\cdot\vct a)(1-\cos\alpha)$。自旋 1 取 $K=\axisn\cdot\bs/\hbar$，由 $K^3=K$ 可得 $U=I-i\sin\alpha\,K+(\cos\alpha-1)K^2$。
+
+旋转最高态得到相干态。用\toP{2}的角度，令 $z_1=e^{-i\phi/2}\cos(\theta/2)$，$z_2=e^{i\phi/2}\sin(\theta/2)$，
+\[
+ U_z(\phi)U_y(\theta)\ket{s,s}=\sum_{m=-s}^s\sqrt{\binom{2s}{s+m}}\,z_1^{s+m}z_2^{s-m}\ket{s,m}.
+\]
+\tpc{04 \quad 一般维数的旋转生成元 \quad $J_{ij}=-J_{ji}=J_{ij}^\dagger$}
+$R=I+\omega+O(\omega^2)$，$\omega^T=-\omega$，$U=I-\frac{i}{2\hbar}\omega_{ij}J_{ij}+O(\omega^2)$。三维时 $J_{ij}=-\epsilon_{ijk}J_k$。
+\[
+ \begin{aligned}
+ [J_{ij},V_k]&=i\hbar(\delta_{jk}V_i-\delta_{ik}V_j),\qquad U^\dagger J_{ij}U=R_{ik}R_{j\ell}J_{k\ell},\\
+ [J_{ij},J_{k\ell}]&=i\hbar(\delta_{jk}J_{i\ell}-\delta_{ik}J_{j\ell}-\delta_{j\ell}J_{ik}+\delta_{i\ell}J_{jk}).
+ \end{aligned}
+\]
+
+\partmark{第五章 \quad / \quad 角动量相加}{rust}
+\pg{4}{04 \quad / \quad ADDITION OF ANGULAR MOMENTA}{直积基与耦合基上的运算}{合订本 PDF 第 211--222、235--236 页 \quad · \quad 式 (5.104)--(5.137)，章末题 5--8}
+\key{选基底}{直积态 $\ket{m_1,m_2}_{\rm p}$ 已知各自的投影。耦合态 $\ket{j,M}_{\rm c}$ 已知总角动量和总投影，可直接套\toP{1}。两套基底都固定 $j_1,j_2$。有非零重叠须满足 $M=m_1+m_2$。}
+\tpc{01 \quad 任意两个角动量}
+$J_a=J_{1a}\otimes I_2+I_1\otimes J_{2a}$，$a=x,y,z,+,-$。不同因子的算符对易，以下省略单位算符。共同旋转为 $U_1\otimes U_2$。令 $C_{a\pm}=\sqrt{(j_a\mp m_a)(j_a\pm m_a+1)}$，下式用直积基。
+\[
+ \begin{aligned}
+ J_z\ket{m_1,m_2}&=\hbar(m_1+m_2)\ket{m_1,m_2},\\
+ J_\pm\ket{m_1,m_2}&=\hbar C_{1\pm}\ket{m_1\pm1,m_2}+\hbar C_{2\pm}\ket{m_1,m_2\pm1},\\
+ J^2&=J_1^2+J_2^2+2J_{1z}J_{2z}+J_{1+}J_{2-}+J_{1-}J_{2+},\\
+ J^2\ket{m_1,m_2}/\hbar^2&=[j_1(j_1+1)+j_2(j_2+1)+2m_1m_2]\ket{m_1,m_2}\\
+ &\quad+C_{1+}C_{2-}\ket{m_1+1,m_2-1}+C_{1-}C_{2+}\ket{m_1-1,m_2+1}.
+ \end{aligned}
+\]
+$[J^2,J_{1z}]=-[J^2,J_{2z}]=2i\hbar(J_{1x}J_{2y}-J_{1y}J_{2x})$，因此 $[J^2,J_z]=0$。耦合基上
+\[
+ \bj_1\cdot\bj_2\ket{j,M}_{\rm c}=\tfrac{\hbar^2}{2}[j(j+1)-j_1(j_1+1)-j_2(j_2+1)]\ket{j,M}_{\rm c}.
+\]
+$j=|j_1-j_2|,\ldots,j_1+j_2$，每隔 1 取一次。每个 $j$ 有 $2j+1$ 态，共 $(2j_1+1)(2j_2+1)$ 态。构造下一组最高态时，在同一 $M$ 下对已知态取正交补，再归一化。若把 CG 系数按列排成 $V_{(m_1,m_2),(j,M)}={}_{\rm p}\!\br{m_1,m_2}{j,M}_{\rm c}$，则 $A_{\rm c}=V^\dagger A_{\rm p}V$。
+\tpc{02 \quad 两个自旋 $\oh$ \quad $A=\uu,\ B=\ud,\ C=\du,\ D=\ddn$}
+\begin{grid}{lYYYY>{\centering\arraybackslash}p{34mm}}
+\bld{输入} & $S_z/\hbar$ & $S_+/\hbar$ & $S_-/\hbar$ & $S^2/\hbar^2$ & $\bs_1\cdot\bs_2/\hbar^2$\\\midrule
+$A$ & $A$ & $0$ & $B+C$ & $2A$ & $A/4$\\
+$B$ & $0$ & $A$ & $D$ & $B+C$ & $-B/4+C/2$\\
+$C$ & $0$ & $A$ & $D$ & $B+C$ & $-C/4+B/2$\\
+$D$ & $-D$ & $B+C$ & $0$ & $2D$ & $D/4$\\
+\end{grid}
+\[
+ T_+=A,\quad T_0=(B+C)/\sqrt2,\quad T_-=D,\qquad F=(B-C)/\sqrt2 .
+\]
+三重态 $T_m$ 的 $S^2=2\hbar^2$，$\bs_1\cdot\bs_2=\hbar^2/4$。单重态 $F$ 的 $S^2=0$，$\bs_1\cdot\bs_2=-3\hbar^2/4$，且 $S_xF=S_yF=S_zF=S_\pm F=0$。交换两个自旋时，$T_m$ 不变，$F$ 变号。
+\tpc{03 \quad 投影测量与交换作用}
+归一态 $\psi=aA+bB+cC+dD$ 测得总自旋 $0$ 的概率为 $|b-c|^2/2$。只测第二个粒子时，
+\[
+ P(S_{2y}=-\hbar/2)=\tfrac12(|a+ib|^2+|c+id|^2).
+\]
+在单重态 $F$ 中，沿单位轴 $\vct a,\vct b$ 分别测两粒子，结果记为 $s_1\hbar/2,s_2\hbar/2$，$s_i=\pm1$。
+\[
+ P(s_1,s_2)=\tfrac14(1-s_1s_2\vct a\cdot\vct b),\qquad
+ \av{S_{1\vct a}S_{2\vct b}}_F=-\tfrac{\hbar^2}{4}\vct a\cdot\vct b .
+\]
+\notefoot{题 8}{$H_{XY}=\tfrac{J}{2\hbar^2}(S_{1+}S_{2-}+S_{1-}S_{2+})$ 使 $B\to JC/2$，$C\to JB/2$，平行态归零。$(T_+,T_0,T_-,F)$ 的能量依次为 $(0,J/2,0,-J/2)$。它与 $S_z,S^2,\bs_1\cdot\bs_2$ 对易，与 $S_x,S_y$ 均不对易（$J>0$）。}
+\partmark{第五章 \quad / \quad 章末应用}{rust}
+\pg{5}{05 \quad / \quad SPIN–ORBIT COUPLING AND THREE SPINS}{自旋轨道耦合与三个自旋的能谱}{合订本 PDF 第 222、235--236 页 \quad · \quad 例 5.10，章末题 4、9}
+\tpc{题 9 \quad 轨道 $\ell$ 与自旋 $s=\oh$ 相加}
+$\bj=\bl+\bs$，$H_{\rm so}=\lambda\bl\cdot\bs=\tfrac{\lambda}{2}(J^2-L^2-S^2)$。固定 $M=m_\ell+m_s$，轨道写在前面。令
+\[
+ X=\ket{M-\oh,\up},\quad Y=\ket{M+\oh,\dn},\qquad
+ u=\sqrt{\frac{\ell+\oh+M}{2\ell+1}},\qquad v=\sqrt{\frac{\ell+\oh-M}{2\ell+1}} .
+\]
+\begin{grid}{lXll}
+\bld{总角动量} & \bld{耦合态 $\ket{j,M}$} & \bld{能量} & \bld{简并度}\\\midrule
+$j=\ell+\oh$ & $uX+vY$ & $\lambda\hbar^2\ell/2$ & $2\ell+2$\\
+$j=\ell-\oh\quad(\ell>0)$ & $-vX+uY$ & $-\lambda\hbar^2(\ell+1)/2$ & $2\ell$\\
+\end{grid}
+只取 $|M|\le j$，系数为零的越界项直接删去。例 5.10 中 $\ell=1,\ M=\oh$，所以 $u=\sqrt{2/3}$，$v=\sqrt{1/3}$。
+\tpc{题 4(a--c) \quad 三个自旋 $\oh$ 的耦合基与等边交换}
+先合粒子 1、2，再加粒子 3。用 $\ket{s_{12};S,M}$ 同时标记 $S_{12}^2,S_{123}^2,S_{123,z}$ 的本征态。设
+\[
+ A_M=\ket{0;\oh,M},\qquad B_M=\ket{1;\oh,M},\qquad Q_M=\ket{1;\thh,M}.
+\]
+$Q_M,B_M$ 分别对应上表第一、二行，其中 $\ell$ 换成 $s_{12}=1$，轨道基换成粒子 1、2 的三重态。记 $A_\pm=A_{\pm1/2}, B_\pm=B_{\pm1/2}$，箭头按粒子 $1,2,3$ 排列。八个归一化本征态为
+\[
+\begin{aligned}
+ A_+&=(\ket{\up\dn\up}-\ket{\dn\up\up})/\sqrt2,&
+ A_-&=(\ket{\up\dn\dn}-\ket{\dn\up\dn})/\sqrt2,\\
+ B_+&=(2\ket{\up\up\dn}-\ket{\up\dn\up}-\ket{\dn\up\up})/\sqrt6,&
+ B_-&=(\ket{\up\dn\dn}+\ket{\dn\up\dn}-2\ket{\dn\dn\up})/\sqrt6,\\
+ Q_{1/2}&=(\ket{\up\up\dn}+\ket{\up\dn\up}+\ket{\dn\up\up})/\sqrt3,&
+ Q_{-1/2}&=(\ket{\dn\dn\up}+\ket{\dn\up\dn}+\ket{\up\dn\dn})/\sqrt3,\\
+ Q_{3/2}&=\ket{\up\up\up},& Q_{-3/2}&=\ket{\dn\dn\dn}.
+\end{aligned}
+\]
+交换算符 $P_{ik}$ 互换第 $i,k$ 个箭头。由 $\bs_i\cdot\bs_k=\tfrac12(S_{ik}^2-\tfrac32\hbar^2 I)=\tfrac{\hbar^2}{2}(P_{ik}-\tfrac12 I)$ 得
+\[
+ H_{\rm H}=\frac{J}{\hbar^2}\sum_{i<k}\bs_i\cdot\bs_k
+ =\frac J2\left(\frac{S_{123}^2}{\hbar^2}-\frac94 I\right),\qquad E_Q=\frac{3J}4,\qquad E_A=E_B=-\frac{3J}4 .
+\]
+$J>0$ 是交换能量。两个能级各四重简并。$H_{\rm H}$ 与 $S_{12}^2,S_{123}^2$ 及总自旋三个分量均对易。
+\tpc{题 4(d) \quad 三个初始方向在赤道上，方位角依次为 $0,2\pi/3,4\pi/3$}
+令 $w=e^{2\pi i/3}$，$\ket{\psi_0}=\bigotimes_{k=0}^{2}[(\ket\up+w^k\ket\dn)/\sqrt2]$。因 $1+w+w^2=0$，投影到 $S=\thh$ 得 $q=(\ket{\up\up\up}+\ket{\dn\dn\dn})/\sqrt8$。取 $\alpha=3Jt/(4\hbar)$，在 $H_{\rm H}$ 下
+\[
+ \ket{\psi(t)}=e^{-i\alpha}q+e^{i\alpha}(\ket{\psi_0}-q),\qquad
+ \av{\bs_1(t)}=\frac{\hbar}{4}(1+\cos 2\alpha)\,\bm e_x .
+\]
+\tpc{题 4(e) \quad 只保留标量手征项}
+\[
+ H_\chi=\frac{\kappa}{\hbar^3}\bs_1\cdot(\bs_2\times\bs_3)
+ =\frac{i\kappa}{4}[P_{12},P_{23}],\qquad [H_\chi,\bs_{123}]=0,\qquad H_\chi Q_M=0 .
+\]
+固定 $M=\pm\oh$，有序基取 $(A_M,B_M)$。此时 $P_{12}=\diag(-1,1)$，$P_{23}=\tfrac12\smat{1&\sqrt3\\ \sqrt3&-1}$，所以
+\[
+ [H_\chi]_{(A_M,B_M)}=\frac{\sqrt3\kappa}{4}\sigma_y,\qquad
+ H_\chi\frac{A_M\pm iB_M}{\sqrt2}=\pm\frac{\sqrt3\kappa}{4}\frac{A_M\pm iB_M}{\sqrt2}.
+\]
+当 $\kappa\ne0$ 时，两支各两态，零能四态。
+\partmark{第五章 \quad / \quad 选读}{plum}
+\pg{6}{06 \quad / \quad MODES AND SPHERICAL TENSORS}{模式算符、旋转矩阵与球张量}{合订本 PDF 第 223--233 页 \quad · \quad \S 5.5，式 (5.144)--(5.179)}
+\key{选读范围}{讲义将 \S 5.5 列为非考试要求。若只查电偶极跃迁，可直接看本页下方的选择定则。}
+\tpc{01 \quad Schwinger 双玻色模式 \quad / \quad 固定总数，转移一个粒子}
+令 $\hat n_a=b_a^\dagger b_a$，$\hat n=\hat n_1+\hat n_2$。占据数态 $\ket{n_1,n_2}$ 对应 $j=(n_1+n_2)/2$，$m=(n_1-n_2)/2$。
+\[
+\begin{aligned}
+J_+\ket{n_1,n_2}&=\hbar b_1^\dagger b_2\ket{n_1,n_2}
+=\hbar\sqrt{(n_1+1)n_2}\ket{n_1+1,n_2-1},\\
+J_-\ket{n_1,n_2}&=\hbar b_2^\dagger b_1\ket{n_1,n_2}
+=\hbar\sqrt{n_1(n_2+1)}\ket{n_1-1,n_2+1}.
+\end{aligned}
+\]
+\[
+J_z=\tfrac{\hbar}{2}(\hat n_1-\hat n_2),\qquad
+J^2=\hbar^2\tfrac{\hat n}{2}\big(\tfrac{\hat n}{2}+1\big),\qquad [\hat n,J_i]=0.
+\]
+\hot{例 5.2 的轨道算符} $L_z=\hbar(\hat N_1-\hat N_2)$。在那对模式中，Schwinger 构造给出 $J_z=L_z/2$。
+\tpc{02 \quad 模式转移与成对产生 \quad / \quad 玻色子和费米子}
+两种统计下，$E_{ab}=d_a^\dagger d_b$ 在单粒子空间满足 $E_{ab}\ket{k}=\delta_{bk}\ket a$。令 $G(A)=\sum_{ab} A_{ab}E_{ab}$，
+\[
+[E_{ab},E_{k\ell}]=\delta_{bk}E_{a\ell}-\delta_{a\ell}E_{kb},\qquad
+[G(A),G(B)]=G([A,B]).
+\]
+若 $H=\sum_a\varepsilon_a E_{aa}$，则 $[H,E_{ab}]=(\varepsilon_a-\varepsilon_b)E_{ab}$。两个费米模式下，$J_+=\hbar c_1^\dagger c_2$ 仅将 $\ket{0,1}$ 变为 $\hbar\ket{1,0}$。真空和满占据态的总角动量均为零。
+\[
+\begin{aligned}
+K_+&=b_1^\dagger b_2^\dagger,& K_z&=(\hat n+1)/2,& [K_+,K_-]&=-2K_z,\\
+\eta_+&=c_1^\dagger c_2^\dagger,& \eta_z&=(\hat n-1)/2,& [\eta_+,\eta_-]&=+2\eta_z .
+\end{aligned}
+\]
+各行的 $\hat n$ 指对应的总粒子数，降算符为升算符的厄米共轭。产生一对使总数增加 2，费米子只能从 $\ket{0,0}$ 升到 $\ket{1,1}$。
+\tpc{03 \quad 从模式旋转到 Wigner 矩阵与特征标}
+对 $U\in\mathrm{SU}(2)$，令 $\mathcal U$ 为对应的态旋转，$\boldsymbol b^\dagger=(b_1^\dagger,b_2^\dagger)$。采取 $z$--$y$--$z$ 欧拉角，
+\[
+\mathcal U\,\boldsymbol b^\dagger\mathcal U^\dagger=\boldsymbol b^\dagger U,\qquad
+\mathcal U\ket{j,m}=\sum_{m'=-j}^{j}D^j_{m'm}(U)\ket{j,m'},\qquad
+D^j(-U)=(-1)^{2j}D^j(U).
+\]
+\[
+D^j_{m'm}(\alpha,\beta,\gamma)=
+\ee^{-\ii m'\alpha}\mel{j,m'}{\ee^{-\ii\beta J_y/\hbar}}{j,m}\ee^{-\ii m\gamma}.
+\]
+\[
+\chi_j(\phi)=\tr D^j(U)=\sum_{m=-j}^j\ee^{-\ii m\phi}
+=\frac{\sin[(j+\oh)\phi]}{\sin(\phi/2)},\qquad
+\chi_{j_1}\chi_{j_2}=\sum_{j=|j_1-j_2|}^{j_1+j_2}\chi_j .
+\]
+$\phi$ 为轴角表示的转角。分母为零时用有限求和式，例如 $\chi_j(2\pi)=(-1)^{2j}(2j+1)$。
+\tpc{04 \quad 球张量 \quad / \quad 先判零，再算矩阵元}
+\[
+[J_z,T_q^{(k)}]=\hbar qT_q^{(k)},\qquad
+[J_\pm,T_q^{(k)}]=\hbar\sqrt{(k\mp q)(k\pm q+1)}\,T_{q\pm1}^{(k)}.
+\]
+Wigner--Eckart 定理将 $m,m',q$ 的依赖归入 CG 系数。$\alpha,\alpha'$ 代表其余量子数，分母用末态 $j'$。
+\[
+\mel{\alpha',j',m'}{T_q^{(k)}}{\alpha,j,m}
+=\frac{\br{j,m\,;\,k,q}{j',m'}}{\sqrt{2j'+1}}\,
+\langle\alpha',j'\Vert T^{(k)}\Vert\alpha,j\rangle .
+\]
+非零矩阵元要求 $m'=m+q$，$j'=|j-k|,\ldots,j+k$。满足这两条时，约化矩阵元仍可能为零。
+\notefoot{电偶极}{无自旋中心势中，$r_0=z$，$r_{\pm1}=\mp(x\pm\ii y)/\sqrt2$。秩 $k=1$ 再加奇宇称，得 $\Delta\ell=\pm1$、$\Delta m=q$。例如 $r_qY_0^0=rY_1^q/\sqrt3$，故在 $1s\to 2p$ 跃迁中，$z$ 分量只连接 $m'=0$ 的末态。}
+\end{document}

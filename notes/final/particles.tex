@@ -1,0 +1,202 @@
+% !TeX root = PHY5410_Final.tex
+\partmark{全同粒子 \quad / \quad 06}{ink}
+\pg{29}{PS2 \quad / \quad Q1--2 \qquad C2 \quad / \quad Q1--2}{相干态和双模玻色子，连接到自旋 1}{L116--117、224--225 \quad · \quad 手写 PS2 第 1--4 页 \quad · \quad C2 详解第 1--5 页}
+\tpc{题 1 \quad 从数态展开推出四个结论}
+$[b,b^\dagger]=1$，$\ket n=(b^\dagger)^n\ket0/\sqrt{n!}$。将产生算符指数展开，先对每项作用 $b$，再把 $n-1$ 换成 $k$，
+\[
+ \ket z=e^{-|z|^2/2}\sum_{n=0}^\infty\frac{z^n}{\sqrt{n!}}\ket n,\quad
+ b\ket z=e^{-|z|^2/2}\sum_{n\ge1}\frac{\sqrt n\,z^n}{\sqrt{n!}}\ket{n-1}=z\ket z .
+\]
+用 $\br nm=\delta_{nm}$ 得 $\br z{z'}=e^{-(|z|^2+|z'|^2)/2+z^*z'}$，故 $|\br z{z'}|^2=e^{-|z-z'|^2}\le1$，只在 $z=z'$ 取等号，也证明归一。完备关系可逐矩阵元验证，
+\[
+ \int\frac{\dd^2z}{\pi}\br nz\br zm
+ =\frac{2\delta_{nm}}{n!}\int_0^\infty r^{2n+1}e^{-r^2}\dd r=\delta_{nm}.
+\]
+固定 $r=|z|>0$ 并均匀随机化相位，会消去所有 $n\ne m$ 的项。两者都有泊松分布 $p_n=e^{-r^2}r^{2n}/n!$。纯态的 $\av b=z$，两正交分量均值为 $\sqrt2(\Re z,\Im z)$，混合态则都为零，纯度 $\sum p_n^2<1$。
+\tpc{题 2(a,b) \quad 先变一个产生算符，再平方}
+按 $(\ket{20},\ket{11},\ket{02})$ 排列，其中 $\ket{20}=(b_1^\dagger)^2\ket0/\sqrt2$。题设 $b_1^\dagger\mapsto u b_1^\dagger-v b_2^\dagger$，$b_2^\dagger\mapsto \bar v b_1^\dagger+\bar u b_2^\dagger$。第一列来自 $(u b_1^\dagger-v b_2^\dagger)^2/\sqrt2$，两项交叉给 $-\sqrt2uv$。三列合成
+\[
+ U_{N=2}=\vv{u^2&\sqrt2u\bar v&\bar v^2\\
+ -\sqrt2uv&|u|^2-|v|^2&\sqrt2\bar u\bar v\\v^2&-\sqrt2\bar u v&\bar u^2}.
+\]
+\tpc{题 2(c) \quad Schwinger 玻色子}
+无量纲 $S_i=b^\dagger\sigma_i b/2$。$[b^\dagger A b,b^\dagger B b]=b^\dagger[A,B]b$ 给 $[S_i,S_j]=i\epsilon_{ijk}S_k$，$[S_3,S^2]=0$。取 $S_+=b_1^\dagger b_2,\ S_-=b_2^\dagger b_1,\ S_3=(n_1-n_2)/2$，则
+\[
+ S^2=S_3^2+\tfrac12[n_1(n_2+1)+n_2(n_1+1)]
+ =\frac N2\left(\frac N2+1\right).
+\]
+\notefoot{连到 PS5}{固定 $N=2$ 就是 $j=1$，上面三个占据态的 $m=1,0,-1$，$S^2=2$。题 2(d) 的相互作用与手写 PS2 Q5 不同，下一页把两种矩阵并排拆解。}
+
+\pg{30}{PS2 \quad / \quad Q5 \qquad C2 \quad / \quad Q2(d), Q6, Q16}{双模 Hubbard，先认出哪一项是常数}{L117--118、123 \quad · \quad 手写 PS2 第 6--7 页 \quad · \quad 3 月期中 Q3}
+\ask{两个模的跃迁都保持 $N=n_1+n_2$。令 $T=b_1^\dagger b_2+b_2^\dagger b_1$。区别在于题 6 同时有在位和跨位相互作用，题 2(d) 只有 $Vn_1n_2$。}
+\tpc{题 6 \quad 相互作用恰好只依赖总数}
+由 $[N,b_i^\dagger]=b_i^\dagger,\ [N,b_i]=-b_i$，有 $[N,T]=0$。合并题中的三项，
+\[
+ H=-tT+Vn_1n_2+\frac V2\sum_i n_i(n_i-1)
+ =-tT+\frac V2N(N-1).
+\]
+取 $b_\pm=(b_1\pm b_2)/\sqrt2$，正交变换保持 $[b_\mu,b_\nu^\dagger]=\delta_{\mu\nu}$。展开得 $T=n_+-n_-$，$N=n_++n_-$。于是
+\[
+ \ket{n_+,n_-}_{\pm}=\frac{(b_+^\dagger)^{n_+}(b_-^\dagger)^{n_-}}{\sqrt{n_+!n_-!}}\ket0,
+ \quad E=-t(n_+-n_-)+VN(N-1)/2 .
+\]
+单粒子 $(\ket{10}\pm\ket{01})/\sqrt2$ 对应 $\mp t$。双粒子按原模基展开如下。
+\[
+\begin{array}{c|c}
+ E & \text{归一本征态}\\\hline
+ V-2t &(\ket{20}+\sqrt2\ket{11}+\ket{02})/2\\
+ V &(\ket{20}-\ket{02})/\sqrt2\\
+ V+2t &(\ket{20}-\sqrt2\ket{11}+\ket{02})/2
+\end{array}
+\]
+若 $t=0$，固定 $N$ 全简并。若 $V=0,t>0$ 且 $N$ 不固定，全部进 $+$ 模，$-tN$ 无下界。
+\tpc{题 2(d) \quad 改成 $H=tT+Vn_1n_2$}
+写 $A=(\ket{20}-\ket{02})/\sqrt2$，$B=(\ket{20}+\ket{02})/\sqrt2$。$A$ 能量零。因 $T\ket{11}=2B$，在 $(B,\ket{11})$ 上
+\[
+ H=\vv{0&2t\\2t&V},\qquad E_\pm=\frac{V\pm\sqrt{V^2+16t^2}}2,\qquad
+ \ket{E_\pm}=\frac{2tB+E_\pm\ket{11}}{\sqrt{4t^2+E_\pm^2}} .
+\]
+\tpc{题 16 \quad 换成三站点开链}
+单粒子矩阵相邻元 $-t$，其余为零。按能量升序本征矢为 $(1,\sqrt2,1)/2,\ (1,0,-1)/\sqrt2,\ (1,-\sqrt2,1)/2$，能量 $-\sqrt2t,0,\sqrt2t$。本征模记 $d_i$，$H=\sum_i E_i d_i^\dagger d_i$。
+\notefoot{基态对照}{两玻色子 $(d_1^\dagger)^2\ket0/\sqrt2$，能量 $-2\sqrt2t$，站点占据 $(1/2,1,1/2)$。两同极化费米子 $d_1^\dagger d_2^\dagger\ket0$，能量 $-\sqrt2t$，占据 $(3/4,1/2,3/4)$。}
+
+\pg{31}{PS2 \quad / \quad Q3, Q7 \qquad C2 \quad / \quad Q3, Q14}{费米子代数，先固定模式顺序}{L117、122 \quad · \quad 手写 PS2 第 4--5、9 页 \quad · \quad C2 详解第 6--8 页}
+\tpc{题 14 \quad 从 $\ket{110}=a_1^\dagger a_2^\dagger\ket0$ 移动粒子}
+费米产生或湮灭第 $j$ 模，符号为 $(-1)^{\sum_{k<j}n_k}$。先做右边的湮灭，更新占据再算左边。玻色子改用 $\sqrt{n_j}$ 和 $\sqrt{n_j+1}$。
+\[
+\begin{array}{c|ccc}
+ &a_3^\dagger a_1&a_3^\dagger a_2&a_2^\dagger a_1\\\hline
+ \text{玻色}&\ket{011}&\ket{101}&\sqrt2\ket{020}\\
+ \text{费米}&-\ket{011}&\ket{101}&0
+\end{array}
+\]
+例如 $a_3^\dagger a_1\ket{110}=a_3^\dagger a_2^\dagger\ket0=-a_2^\dagger a_3^\dagger\ket0$。第二列两次负号抵消。下标标模式，每一列均守恒总数。
+\tpc{题 3(a) \quad 四次项为何消掉}
+取 $E_{ij}=c_i^\dagger c_j$。把 $c_jc_k^\dagger=\delta_{jk}-c_k^\dagger c_j$ 用在 $E_{ij}E_{kl}$，反向相乘同理，两项四次算符通过交换两次变得相同，故
+\[
+ [E_{ij},E_{kl}]=\delta_{jk}E_{il}-\delta_{il}E_{kj}.
+\]
+以 $S_1=-i(E_{23}-E_{32})$ 及循环置换定义 $S_2,S_3$。代入得 $[S_1,S_2]=E_{12}-E_{21}=iS_3$，循环即得代数。
+\tpc{题 3(b--d) \quad 先找低次多项式关系}
+$E_{12}^2=E_{21}^2=0$，所以 $S_3^2=n_1(1-n_2)+n_2(1-n_1)$，是前两模式恰占一个粒子的投影。$S_3$ 只在此处交换占据，故 $S_3^3=S_3$，奇偶次幂分组后
+\[
+ e^{i\theta S_3}=I+i\sin\theta\,S_3+(\cos\theta-1)S_3^2,\qquad
+ e^{i\theta S_3}S_1e^{-i\theta S_3}=S_1\cos\theta-S_2\sin\theta .
+\]
+\tpc{题 3(e) \quad 含配对项，用奇偶性和旁观模式}
+对 $H=E_{12}+E_{21}-n_3+c_3(c_1+c_2)+(c_1^\dagger+c_2^\dagger)c_3^\dagger$，设 $d=(c_1+c_2)/\sqrt2,\ f=(c_1-c_2)/\sqrt2,\ g=c_3$。于是
+\[
+ H=n_d-n_f-n_g+\sqrt2(gd+d^\dagger g^\dagger).
+\]
+在 $(\ket0,d^\dagger g^\dagger\ket0)$ 上是 $\sqrt2\sigma_x$。另有单占 $d,g$ 的本征值 $1,-1$。若 $f$ 也占据，全部再减 1。
+\notefoot{全谱}{偶宇称 $-2,-\sqrt2,0,\sqrt2$，奇宇称 $-1-\sqrt2,-1,-1+\sqrt2,1$。共 $2^3=8$ 个不同本征值，迹为 $-4$。配对项改变量子数 2，故 $( -1)^N$ 守恒。}
+
+\pg{32}{C2 \quad / \quad Q7 \qquad AY2526T1 FINAL Q2 ADAPTED}{Hubbard 链的两套 SU(2) 对称性}{L118--119 题 7 \quad · \quad L110 例 2.22，L225--226 \quad · \quad C2 第 40--41 页}
+\ask{偶数站点二分链，最近邻跨子晶格。记 $c_i=(c_{i\up},c_{i\dn})^T$，$n_i=n_{i\up}+n_{i\dn}$。证明普通自旋与配对赝自旋的对易关系，留意最后究竟是哪个哈密顿量有完整对称性。}
+\[
+ H=U\sum_i n_{i\up}n_{i\dn}
+ -t\sum_{\av{ij}}(c_i^\dagger c_j+c_j^\dagger c_i)
+ \equiv H_U+H_t.
+\]
+\tpc{a \quad 同一个 $A\in U(2)$ 作用在每个站点}
+按第 \go{22} 页参数化 $A$。$c_i\mapsto Ac_i$ 给 $c_i^\dagger c_j\mapsto c_i^\dagger A^\dagger Ac_j=c_i^\dagger c_j$。费米数算符平方等于自身，
+\[
+ n_i^2=n_i+2n_{i\up}n_{i\dn}
+ \quad\Rightarrow\quad n_{i\up}n_{i\dn}=n_i(n_i-1)/2.
+\]
+故相互作用也不变。整体相位给总粒子数 $N$ 守恒，整体自旋旋转给总自旋守恒。不同站点若用不同 $A_i$，跃迁中会留下 $A_i^\dagger A_j$。
+\tpc{b \quad 用上一页的双线性对易公式}
+$S^+=\sum_i c_{i\up}^\dagger c_{i\dn}$，$S^-=(S^+)^\dagger$，$S^z=\sum_i(n_{i\up}-n_{i\dn})/2$。不同站点的双线性算符对易，故 $[S^+,S^-]=2S^z$。又 $[S^+,n_i]=0$。逐项看一条有向键，
+\[
+ [S^+,c_{i\up}^\dagger c_{j\up}]=-c_{i\up}^\dagger c_{j\dn},\quad
+ [S^+,c_{i\dn}^\dagger c_{j\dn}]=+c_{i\up}^\dagger c_{j\dn} .
+\]
+相加为零，故 $[S^+,H]=0$。
+\tpc{c \quad 交错相位使相邻键上的配对项抵消}
+令 $\epsilon_i=(-1)^i$，$\eta_i^+=\epsilon_i c_{i\up}^\dagger c_{i\dn}^\dagger$，$\eta_i^-=(\eta_i^+)^\dagger$，$\eta_i^z=(n_i-1)/2$。$\eta_i^+$ 只把空态变为双占，$\eta^z_i$ 由 $-1/2$ 变到 $+1/2$，故 $[\eta_i^z,\eta_i^\pm]=\pm\eta_i^\pm$，$[\eta_i^+,\eta_i^-]=2\eta_i^z$。双占多花 $U$，所以 $[H_U,\eta^\pm]=\pm U\eta^\pm$，其中 $\eta^a=\sum_i\eta_i^a$。
+\[
+ [c_i^\dagger c_j+c_j^\dagger c_i,\eta^+]
+ =(\epsilon_i+\epsilon_j)(c_{i\up}^\dagger c_{j\dn}^\dagger-c_{i\dn}^\dagger c_{j\up}^\dagger)=0 .
+\]
+\notefoot{最后一行}{由 $[N,\eta^\pm]=\pm2\eta^\pm$ 得 $[H-\tfrac U2N,\eta^a]=0$。自旋作用于单占，赝自旋作用于空、双占，两套代数对易。完整 $SO(4)$ 对应平移后的哈密顿量，$\eta^\pm$ 会跨越不同粒子数。}
+
+
+\pg{33}{C2 \quad / \quad Q13, Q8 \qquad EXCHANGE AND PAIRING}{两站点两电子，为什么单重态更低}{L119、121--122 \quad · \quad L248 例 6.7 \quad · \quad L111--114 配对态}
+\ask{两电子跃迁 $-t$、双占代价 $U\ge0$，固定模式顺序 $L\up,L\dn,R\up,R\dn$。求全谱和强耦合有效交换。此处箭头按站点标记。}
+\tpc{题 13(a,b) \quad 写出六维空间，再算两列关键矩阵元}
+有 $\uu,\ud,\du,\ddn$ 和 $D_L=c_{L\up}^\dagger c_{L\dn}^\dagger\ket0$、$D_R=c_{R\up}^\dagger c_{R\dn}^\dagger\ket0$。定义 $D_\pm=(D_L\pm D_R)/\sqrt2$。由反对易关系，
+\[
+ H_t\ud=-t(D_L+D_R),\qquad H_t\du=+t(D_L+D_R).
+\]
+例如从 $\ud$ 将 $R\dn$ 移到 $L\dn$，湮灭和新产生各跨过 $L\up$ 一次，两负抵消。从 $\du$ 将 $R\up$ 移到 $L\up$ 只跨一次。因此 $T_0$ 抵消，$S$ 相加。平行态由泡利原理不能跃迁，$D_-$ 也与单占脱耦。于是
+\[
+ H\ket{T_m}=0,\quad HD_-=UD_-,\quad
+ H_{(S,D_+)}=\vv{0&-2t\\-2t&U},\quad E_\pm=\frac{U\pm\sqrt{U^2+16t^2}}2.
+\]
+\tpc{题 13(c--e) \quad 基态与强耦合展开}
+基态是 $(2t\ket S-E_-D_+)/\sqrt{4t^2+E_-^2}$。$U=0$ 时能量为 $-2t$，单占与双占权重各半，零能态共四个。一般有
+\[
+ \Delta_{\rm ST}=-E_-\simeq\frac{4t^2}{U},\qquad
+ P_D=\partial_U E_-=\frac12\left(1-\frac{U}{\sqrt{U^2+16t^2}}\right)\simeq\frac{4t^2}{U^2}
+ \quad(U\gg t).
+\]
+用无量纲 $\bm s=\sg/2$，低能 $H_{\rm eff}=(4t^2/U)(\bm s_L\cdot\bm s_R-I/4)$。单重态通过虚双占降能。这一机制与固定轨道下的直接库仑交换有不同的能量来源。
+\tpc{题 8 \quad 两种配对态，第二个湮灭方程差一个号}
+玻色 $\ket{\psi_B}=\sqrt{1-|z|^2}\sum_{n\ge0}z^n\ket{n,n}$，$|z|<1$，单模概率 $(1-|z|^2)|z|^{2n}$。费米 $\ket{\psi_F}=(\ket{00}+z\ket{11})/\sqrt{1+|z|^2}$，两概率为 $(1,|z|^2)/(1+|z|^2)$。对各自的态分别有
+\[
+ a_1\ket\psi=z a_2^\dagger\ket\psi,\qquad
+ a_2\ket\psi=\begin{cases}+z a_1^\dagger\ket\psi&\text{玻色},\\-z a_1^\dagger\ket\psi&\text{费米}.\end{cases}
+\]
+\notefoot{题 8(c)}{四模费米态 $(\ket{1100}+\ket{0011})/\sqrt2$ 的两种占据相差两次搬运，故 $\rho^{(1)}_{ij}=\av{a_j^\dagger a_i}=\delta_{ij}/2$。本征值全为 $1/2$，单一 Slater 行列式应给 $1,1,0,0$。}
+
+\pg{34}{PS2 \quad / \quad Q6 \qquad C2 \quad / \quad Q5, Q9, Q10}{置换、对称化与固定粒子数统计}{L118、120 题 5、9、10 \quad · \quad 手写 PS2 第 8 页 \quad · \quad L90--98}
+\tpc{题 9 \quad 置换槽与替换模式是两件事}
+算符从右往左作用。$P_{13}\ket{aba}=\ket{aba}$，但 $P_{12}\ket{aba}=\ket{baa}$，只对一次交换不变不能作为全对称态。依次写出中间步，
+\[
+ \ket{aba}\xrightarrow{P_{23}}\ket{aab}\xrightarrow{P_{12}}\ket{aab},\qquad
+ \ket{aba}\xrightarrow{P_{12}}\ket{baa}\xrightarrow{P_{23}}\ket{baa}.
+\]
+前者为 $(123)$，后者为 $(132)$，故 $[P_{12},P_{23}]\ket{aba}=\ket{aab}-\ket{baa}$。全对称或全反对称态上，两次交换均给因子 $+1$，差为零。若 $V$ 互换 $a,b$ 两种模式，$V^{\otimes3}\ket{aba}=\ket{bab}$，占据从 $(2,1)$ 变为 $(1,2)$，单纯换槽做不到。
+\tpc{题 5 \quad 构造规范化的全同态}
+$S_\pm=(1/N!)\sum_\pi\chi_\pm(\pi)U(\pi)$，其中 $\chi_+=1$、$\chi_-=\mathrm{sgn}$。令 $\pi\to\pi^{-1}$ 证明自伴，双重求和中每个乘积恰有 $N!$ 种分解，故 $S_\pm^2=S_\pm$。$N\ge2$ 时奇偶置换成对抵消，$S_+S_-=0$。
+\[
+ \ket{n_1,\ldots,n_m}_B
+ =\frac{\sum_{\pi\in S_N}U(\pi)\ket{1^{n_1}\cdots m^{n_m}}}
+ {\sqrt{N!\prod_i n_i!}},\qquad
+ \dim\mathcal H_N^B=\binom{m+N-1}{N},\quad
+ \dim\mathcal H_N^F=\binom mN .
+\]
+玻色相同排列重复 $\prod_i n_i!$ 次，费米只选互异模式。$N=3,m=2$ 的玻色态为 $\ket{30},\ket{21},\ket{12},\ket{03}$，费米空间维数为零。
+\tpc{题 10 \quad 两粒子两能级，$q=e^{-\beta\Delta}$}
+$E=n_2\Delta$，$Z=\sum_k g_k q^k$，$\av{n_2}=q\partial_q\ln Z$。下表 $g$ 按 $k=0,1,2$ 排列。可区分时两个次序均算，玻色只留对称组合，费米只留反对称组合。
+\begin{grid}{lclXl}
+\bld{类型} & $g$ & $Z$ & $\av{n_2}$ & $P(\text{同模})$\\\midrule
+可区分 & $1,2,1$ & $(1+q)^2$ & $2q/(1+q)$ & $(1+q^2)/Z$\\
+玻色 & $1,1,1$ & $1+q+q^2$ & $(q+2q^2)/Z$ & $(1+q^2)/Z$\\
+费米 & $0,1,0$ & $q$ & $1$ & $0$\\
+\end{grid}
+\notefoot{温度与关联}{高温同模概率为 $1/2,2/3,0$，低温为 $1,1,0$。固定 $n_1=2-n_2$ 使协方差等于 $-\mathrm{Var}(n_2)$。玻色方差为 $(q+4q^2)/Z-[(q+2q^2)/Z]^2$。粒子数固定，不能把各模按巨正则独立处理。}
+
+\pg{35}{C2 \quad / \quad Q11, Q12, Q15 \qquad INTERFERENCE}{相同的占据概率能否辨认相干性}{L120--123 \quad · \quad L104--106 例 2.18 与场算符}
+\tpc{题 11 \quad 一体算符看不到相差两次搬运的相位}
+比较 $\ket{\Psi_\phi}=(\ket{20}+e^{i\phi}\ket{02})/\sqrt2$ 和两种占据各半的混合态。在 $(20,11,02)$ 基中
+\[
+ \rho_\phi=\frac12\vv{1&0&e^{-i\phi}\\0&0&0\\e^{i\phi}&0&1},\qquad
+ \rho_{\rm mix}=\tfrac12\diag(1,0,1).
+\]
+纯度依次为 $1,1/2$，占据概率都为 $(1/2,0,1/2)$。因为 $b_j^\dagger b_i$ 不能把 $\ket{02}$ 直接变为 $\ket{20}$，两态 $\rho^{(1)}=I_2$，迹为 2。改测 $A=(b_1^\dagger)^2b_2^2$，$A\ket{02}=2\ket{20}$，所以纯态 $\av A=e^{i\phi}$，$\av{A+A^\dagger}=2\cos\phi$，$\av{-i(A-A^\dagger)}=2\sin\phi$。混合态均为零。
+
+经平衡混合器 $b_{1,2}^\dagger\mapsto(d_1^\dagger\pm d_2^\dagger)/\sqrt2$，纯态输出振幅为
+\[
+ \frac{1}{2\sqrt2}\left(1+e^{i\phi},\,\sqrt2(1-e^{i\phi}),\,1+e^{i\phi}\right)^T.
+\]
+故纯态概率 $((1+\cos\phi)/4,(1-\cos\phi)/2,(1+\cos\phi)/4)$。混合态是 $(1/4,1/2,1/4)$。$\cos\phi=0$ 时两者相同，这次测量也无法确定 $\sin\phi$ 的符号。
+\tpc{题 12 \quad 每个输入端各来一个，考虑内部态的重叠}
+输入 $a_{1,\alpha}^\dagger a_{2,\beta}^\dagger\ket0$ 的两条路径正交，故范数为 1。设 $s=\br\alpha\beta$，$\epsilon=+1$ 为玻色、$-1$ 为费米。输出到同一端的项如 $d_{1,\alpha}^\dagger d_{1,\beta}^\dagger\ket0/2$，利用正则关系其模方为 $(1+\epsilon|s|^2)/4$。因此
+\[
+ P_{20}=P_{02}=(1+\epsilon|s|^2)/4,\qquad P_{11}=(1-\epsilon|s|^2)/2 .
+\]
+内部态相同，玻色聚束、费米分开。正交时均有 $P_{11}=1/2$，费米子即使同端也可占不同内部模式。若独立制备混合态，对纯态分解加权，$|s|^2\to\tr(\rho_1\rho_2)$。两者均为 $I_2/2$ 时，玻色 $P_{11}=1/4$，费米 $3/4$。
+\tpc{题 15 \quad 单粒子的相位在位置概率中可见}
+$\ket f=(a_1^\dagger+e^{i\phi}a_2^\dagger)\ket0/\sqrt2$。作用 $\Psi(x)=\sum_i u_i(x)a_i$ 得 $\Psi(x)\ket f=f(x)\ket0$，$f(x)=(u_1+e^{i\phi}u_2)/\sqrt2$，故 $\av{n(x)}=|f(x)|^2$。
+\notefoot{检查}{相对混合态，多出 $\Re[e^{i\phi}u_1^*(x)u_2(x)]$。正交性只保证这一项积分为零，局部可以非零。总密度积分应为 1。}

@@ -1,0 +1,63 @@
+% !TeX program = xelatex
+\input{style}
+\hypersetup{pdftitle={PHY5410 高等量子力学期末复习宝典 | Chapters 1–6}}
+\renewcommand\footername{\hyperlink{pg1}{题型索引}\enspace / \enspace\hyperlink{pg2}{作业}}
+\startguide
+\partmark{考前导航 \quad / \quad 01}{jade}
+\pg{1}{FINAL REVIEW \quad / \quad CHAPTERS 1--6}{高等量子力学期末复习宝典}{PHY5410 合订本 PDF 10--264 页 \quad · \quad 数字可点击跳转}
+\key{第一遍先练这题}{合上答案，给自己一张白纸，从 $\uu$ 推出另外三个耦合态。接着换成 $XY$ 耦合，写出哪几个量守恒。最后把第三个自旋接上，解释为什么总自旋 $1/2$ 要出现两次。}
+\tpc{看到英文题干，先找要做的那一步}
+\begin{grid}{p{.32\linewidth}Xr}
+\bld{题干关键词} & \bld{起手式与例题} & \bld{页码}\\\midrule
+Addition, CG coefficients & 固定 $M$，降阶，补正交态。两粒子完整推导 & \go{3}、\go{4}\\
+Singlet, joint probability & 先分清测谁、忽略谁。交换对称与纠缠 & \go{5}\\
+$XY$, Heisenberg, exchange & 展成 $S_{1+}S_{2-}$ 或总自旋平方，再分块 & \go{6}、\go{10}\\
+Spin--orbit, wave function & $1\otimes\frac12$ 六个态，$J_i$ 矩阵，$Y_1^m$ & \go{7}、\go{8}\\
+Nematic, three spins & 自旋 1 换基，三自旋、进动和手征项 & \go{9}--\go{11}\\
+Two spin-1, selection rules & 换成两个自旋 1，判断跃迁能否发生 & \go{12}\\\midrule
+Energy shift, degeneracy & 投影到整组简并态。三能级、亮暗态 & \go{13}、\go{14}\\
+$fx$, oscillating force & 静态位移，$0\to 2$ 的两次作用及自由相位 & \go{15}、\go{16}\\
+Dyson, pulse, field gradient & 时序积分、衰减脉冲、三自旋简并微扰 & \go{17}、\go{18}\\
+Ring, dressed states, $x^2$ & 宇称选基，原子光场，改动驱动形式 & \go{19}、\go{20}\\\midrule
+Symmetry, degeneracy & 正常模、$U(d)$、粒子空穴、证明题 & \go{21}--\go{24}\\
+Time evolution, Berry phase & 位移、脉冲、中微子、几何相位、传播子 & \go{25}--\go{28}\\
+Bosons, fermions, Hubbard & 模变换、占据数、配对与交换、干涉 & \go{29}--\go{35}\\
+Gram, BCH, Pauli, entropy & 非正交归一化、共轭变换、偏迹与测量 & \go{36}--\go{40}\\
+\end{grid}
+\tpc{按剩余时间复习}
+\bld{第一轮约 90 分钟}\quad 先做第 \go{4}--\go{7}、\go{10} 页，再做第 \go{15}--\go{16} 页。每道题先独立写出基底、非零矩阵元和一个检查，再翻答案。
+
+\bld{第二轮约 90 分钟}\quad 复做 PS5、PS6 剩余小问，再选第 \go{21}、\go{22}、\go{25}、\go{30}、\go{32}、\go{37} 页。最后用第 \go{41} 页的四道改编题自测，答案在第 \go{42} 页。
+\notefoot{开卷时}{页脚给出讲义出处。按作业找题翻到\toP{2}。本册角动量保留 $\hbar$，第二章的无量纲生成元单独注明。默认正交基、自然对数，矩阵第 $j$ 列是算符作用在第 $j$ 个基矢的坐标。}
+
+\pg{2}{EVIDENCE \quad / \quad PROBLEM SETS}{按作业和往年题找答案}{合订本 L \quad · \quad 分章版 C1 至 C5 \quad · \quad 手写 PS1 至 PS4}
+\bld{编号约定}\quad C5 题 8 指第五章末第 8 题。L236 指合订本阅读器第 236 页，页脚印的是 230。讲义正文另有 Exercise 5.8，题号体系不同。下表按手写稿内容匹配，保留有差异的编号。
+\begin{grid}{p{.2\linewidth}X}
+\bld{实际材料} & \bld{章末题号 $\longrightarrow$ 本册页码}\\\midrule
+PS1，手写 2--15 页 & C1 题 1、6、8 到 \go{36}，题 2--5 到 \go{37}，题 7、10 到 \go{38}，题 9 到 \go{24}。补充题 11--20 见 \go{24}、\go{36}、\go{39}、\go{40}。\\
+PS2，手写 1--9 页 & Q1--7 依次对应 C2 题 1、2、3、4、6、9、14。依次查 \go{29}、\go{29}、\go{31}、\go{5}、\go{30}、\go{34}、\go{31}。其中题 6 在讲义标成 PS3 Q1。\\
+PS3，手写 1--10 页 & 按 C3 编号，题 1、2、3、5、6、7(a,b) 依次查 \go{25}、\go{26}、\go{37}、\go{26}、\go{25}、\go{27}。题 4、8 补在 \go{28}。讲义把前两题标成 PS3 Q2、Q3。\\
+PS4，手写 1--5 页 & C4 题 1 到 \go{21}，题 2 到 \go{23}，题 4、5 到 \go{24}。第 3 题的共同本征基证明也在 \go{24}。\\
+PS5，讲义标注 & Q1 对应 C5 题 3，查 \go{9}。Q2 对应题 4，查 \go{10}、\go{11}。\\
+PS6，讲义标注 & Q1、Q2、选做 Q3 对应 C6 题 2、3、4，查 \go{14}、\go{16}、\go{18}。\\
+\end{grid}
+\tpc{往年期末题在讲义里怎样出现}
+\begin{grid}{p{.24\linewidth}Xr}
+\bld{讲义注明的来源} & \bld{题目与可复用步骤} & \bld{本册}\\\midrule
+AY2526T1 & Q2 改编为 C2 题 7，Q3 并入 C5 题 8，Q4 是 C6 题 5。 & \go{32}、\go{4}、\go{15}\\
+AY2425T2 & Q1 并入 C5 题 8，Q2 是 C6 题 6，Q3 是 C4 题 7，Q4 的 Dyson 部分在 C6 题 7。 & \go{4}、\go{16}、\go{22}、\go{17}\\
+补考 Makeup & Q2 并入 C5 题 8，Q3 是 C6 题 8，Q4 是 C4 题 8。 & \go{4}、\go{16}、\go{22}\\
+\end{grid}
+\hint{来源为 L118--119、188、236、262--263 的题头。合并题不能据此还原每份原卷的逐小问分值。第七、八章不在本册范围内。}
+\tpc{两份期中答案能说明什么}
+2025 年 3 月和 10 月的期中第 2 题都考指数共轭，分别给 $[A,B]=A-B$ 和 $2A+B$。两卷又分别用实、虚位移考谐振子。第 \go{37}、\go{25} 页把两次改动并排解，便于练习改系数、换符号。
+\notefoot{复习优先级}{课堂明确强调角动量相加，因此先做第五章。第六章按题后习题训练。往年有作业改编是备考线索，不能由这几份材料推出本次必考题数或分值。}
+
+\input{angular}
+\input{perturbation}
+\input{symmetry}
+\input{dynamics}
+\input{particles}
+\input{basics}
+\input{practice}
+\end{document}

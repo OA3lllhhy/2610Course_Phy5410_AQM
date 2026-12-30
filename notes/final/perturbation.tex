@@ -1,0 +1,254 @@
+% !TeX root = PHY5410_Final.tex
+\partmark{微扰论 \quad / \quad 03}{rust}
+\pg{13}{C6 \quad / \quad Q1 \qquad QUIZ 3}{微扰第一步，检查要算的能级是否简并}{L237--246、259--261 \quad · \quad 式 (6.118)--(6.120)}
+\ask{$H=H_0+\lambda V$，$\lambda$ 无量纲，$V$ 含能量单位。要算定态能移，看本页。若问指定时间的跃迁振幅，从第 \go{16} 页起。}
+\tpc{题 1 \quad 从投影方程推二阶能量}
+设 $H_0\ket n=E_n^0\ket n$，$\ket n$ 非简并，$V_{mn}=\mel mVn$。取中间归一化 $\br n{\psi_n}=1$，故修正态与 $\ket n$ 正交。写
+\[
+ \ket{\psi_n}=\ket n+\lambda\ket{n^{(1)}}+\cdots,\quad
+ E_n=E_n^0+\lambda E_n^{(1)}+\lambda^2 E_n^{(2)}+\cdots .
+\]
+把本征方程左乘 $\bra n$，$H_0$ 项变成 $E_n^0$，得到 $E_n-E_n^0=\lambda\mel nV{\psi_n}$。再左乘 $\bra m$，$m\ne n$，取一次项，
+\[
+ (E_n^0-E_m^0)\br m{n^{(1)}}=V_{mn}
+ \quad\Rightarrow\quad
+ \ket{n^{(1)}}=\sum_{m\ne n}\frac{V_{mn}}{E_n^0-E_m^0}\ket m.
+\]
+代回第一次投影，利用 $V_{nm}=V_{mn}^*$，
+\[
+ \boxed{E_n=E_n^0+\lambda V_{nn}
+ +\lambda^2\sum_{m\ne n}\frac{|V_{mn}|^2}{E_n^0-E_m^0}+O(\lambda^3).}
+\]
+基态的二阶项非正。常用条件是 $\left|\lambda V_{mn}/(E_n^0-E_m^0)\right|\ll1$，并检查总混合权重也小。要算概率时需把中间归一化态再归一化。
+\tpc{同一个能量有多个态，先在内部判定好基底}
+令 $P$ 投到整个简并空间，$Q=I-P$。消去 $Q$ 分量可得
+\[
+ Q\ket\psi=\lambda(E^0-QH_0Q)^{-1}_{Q} QVP\ket\psi+O(\lambda^2),\quad
+ W=\sum_{k\in Q}\frac{PV\ket k\bra kVP}{E^0-E_k^0}.
+\]
+把上式代入 $P$ 方程，得到 $H_{\rm eff}=E^0P+\lambda PVP+\lambda^2 W$。先对角化 $PVP$。若一阶非简并，二阶取对应 $\av W$。若一阶仍简并，须在残余子空间内对角化 $W$。
+\tpc{看矩阵就能选题}
+$PVP=0$ 但 $QVP\ne0$，看题 10 的亮暗态。$PVP\ne0$ 且有外部耦合，看题 4 的三自旋。$QVP=0$ 表示子空间严格封闭，看题 12 的原子光场。
+\notefoot{最易失分}{判断简并只看目标能量。题 2 的激发态彼此简并，算基态仍能用上方标量公式。写 $E^{(2)}$ 时不含 $\lambda^2$，写二阶实际能移才乘 $\lambda^2$。}
+
+\pg{14}{PS6 \quad / \quad Q1 \qquad C6 \quad / \quad Q2, Q10}{三能级的两种考法，亮态和暗态}{L261 题 2，L264 题 10 \quad · \quad L250 式 (6.68)--(6.70)}
+\ask{一个单态耦合到一对简并态。把耦合向量归一化为亮态，再找一个垂直方向作暗态。两个题的区别在于要追踪哪一侧的能量。}
+\tpc{题 2(a) \quad 受扰基态是非简并的}
+令 $\Delta=E_1^0-E_0^0>0$，$x=\lambda V$，$|x|\ll\Delta$。题给
+\[
+ H=\vv{E_0^0+5x&4x&3x\\4x&E_1^0&0\\3x&0&E_1^0}.
+\]
+一阶读对角，二阶经过 $\ket1,\ket2$，分母都为 $-\Delta$，故
+\[
+ \delta E_0=5x-\frac{(4x)^2+(3x)^2}{\Delta}+O(x^3/\Delta^2)
+ =5x-\frac{25x^2}{\Delta}+O(x^3/\Delta^2).
+\]
+\tpc{题 2(b) \quad 精确对角化复核系数}
+取 $B=(4\ket1+3\ket2)/5$，$D=(-3\ket1+4\ket2)/5$。$D$ 保持能量 $E_1^0$，在 $(\ket0,B)$ 中非对角元为 $5x$。解二次方程得
+\[
+ E_\pm=\frac{E_0^0+5x+E_1^0\pm\sqrt{(\Delta-5x)^2+100x^2}}{2}.
+\]
+根式展开为 $\Delta-5x+50x^2/\Delta+\cdots$。取下支复现上式。混合态可取 $5x\ket0+(E_\pm-E_0^0-5x)B$ 再归一，$x=0$ 时直接用原基。
+\tpc{题 10 \quad 低能两态简并，耦合改成复数}
+$H_0=\diag(E_1,E_1,E_2)$，$\Delta=E_2-E_1>0$。记 $v=a\ket1+b\ket2$，$g=\sqrt{|a|^2+|b|^2}>0$，$V=\ket v\bra3+\ket3\bra v$。若 $|\lambda|g\ll\Delta$，
+\[
+ PVP=0,\quad W=-\frac{\ket v\bra v}{\Delta},\quad
+ B=\frac v g,\qquad D=\frac{-b^*\ket1+a^*\ket2}{g}.
+\]
+$D$ 精确保持 $E_1$。$B$ 的能移为 $-\lambda^2g^2/\Delta$。精确的另两根是 $(E_1+E_2\pm\sqrt{\Delta^2+4\lambda^2g^2})/2$，高能级上移同样大小。逐个对 $\ket1,\ket2$ 用非简并公式会漏掉 $ab^*$。
+\tpc{题 10(b) \quad 题目指定 Schrieffer--Wolff 时}
+按讲义 $H'=e^{i\lambda S_1}He^{-i\lambda S_1}$，选 $S_1=i(\ket v\bra3-\ket3\bra v)/\Delta$，它是厄米的，且 $i[S_1,H_0]=-V$。BCH 展开给 $PH'P=E_1P+\frac{i\lambda^2}{2}P[S_1,V]P+O(\lambda^3)=E_1P+\lambda^2W+O(\lambda^3)$。
+\notefoot{换数字}{若题 2 的 $5,4,3$ 改成实数 $d,a,b$，答案直接变为 $dx-(a^2+b^2)x^2/\Delta$。若两条激发能不同，就必须分开写两个分母，原来的暗态一般也会消失。}
+
+\pg{15}{C6 \quad / \quad Q5 (a--c), Q6 (a--c), Q8 (a--b)}{谐振子静态力，二阶能移为什么与 n 无关}{L262--263 \quad · \quad L243 例 6.3 \quad · \quad C3 题 1、6}
+\ask{$H_0=p^2/(2m)+m\omega^2x^2/2$，$[x,p]=i\hbar$。令 $V=fx$，求 $V_{nk}$ 与二阶能移。题 5、6 要算能量，补考题 8 在矩阵元后转入含时部分。}
+\tpc{a \quad 先给算符和归一化依据}
+令 $x_0=\sqrt{\hbar/(2m\omega)}$，$p_0=\sqrt{m\hbar\omega/2}$，故 $x_0p_0=\hbar/2$。
+\[
+ a=\frac{x}{2x_0}+\frac{ip}{2p_0},\quad a^\dagger=\frac{x}{2x_0}-\frac{ip}{2p_0},
+ \qquad x=x_0(a+a^\dagger),\quad p=ip_0(a^\dagger-a).
+\]
+直接展开 $[a,a^\dagger]=-i[x,p]/(2x_0p_0)=1$。交叉项使 $a^\dagger a=H_0/(\hbar\omega)-1/2$。令 $N=a^\dagger a$，由 $[N,a^\dagger]=a^\dagger$、$[N,a]=-a$ 得到上下相邻的态，且
+\[
+ \|a\ket n\|^2=n,\quad \|a^\dagger\ket n\|^2=n+1,\qquad
+ \ket n=\frac{(a^\dagger)^n}{\sqrt{n!}}\ket0,\quad E_n^0=\hbar\omega(n+\tfrac12).
+\]
+取正系数即 $a\ket n=\sqrt n\ket{n-1}$，$a^\dagger\ket n=\sqrt{n+1}\ket{n+1}$，端点 $a\ket0=0$。
+\tpc{b \quad 右侧的 $k$ 先被作用}
+\[
+ V_{nk}=fx_0\left(\sqrt k\,\delta_{n,k-1}+\sqrt{k+1}\,\delta_{n,k+1}\right).
+\]
+对角元为零，因此 $E_n^{(1)}=0$。也可由 $x$ 奇宇称立即判断。反过来，一阶态修正通常非零，
+\[
+ \ket{n^{(1)}}=\frac{fx_0}{\hbar\omega}
+ \bigl(\sqrt n\ket{n-1}-\sqrt{n+1}\ket{n+1}\bigr).
+\]
+\tpc{c \quad 两个分母恰好反号}
+\[
+ E_n^{(2)}=f^2x_0^2
+ \left[\frac{n}{+\hbar\omega}+\frac{n+1}{-\hbar\omega}\right]
+ =-\frac{f^2}{2m\omega^2}.
+\]
+当 $n=0$ 只保留上方中间态。微扰态展开要求 $|\lambda f|x_0\sqrt{n+1}\ll\hbar\omega$。完成平方可给出更强的精确检验，
+\[
+ H=\frac{p^2}{2m}+\frac{m\omega^2}2\left(x+\frac{\lambda f}{m\omega^2}\right)^2
+ -\frac{\lambda^2 f^2}{2m\omega^2}.
+\]
+\notefoot{改正负号}{静态 $+fx$ 改为 $-fx$，势阱中心和一阶态修正反号，二阶能移相同，所有能级间距仍是 $\hbar\omega$。若问突然打开力后的态随时间怎么变，翻到第 \go{25} 页。}
+
+\pg{16}{PS6 \quad / \quad Q2 \qquad C6 \quad / \quad Q3, Q5, Q6, Q8}{线性驱动从 0 到 2，完整算到概率}{L261--263 \quad · \quad L256--257 例 6.9、6.10 \quad · \quad 式 (6.109)--(6.110)}
+\ask{$H_S(t)=H_0-\lambda f x\cos\Omega t$，从 $\ket0$ 出发，求 $\mel2{U_S(t,0)}0$ 的最低非零项。题 3 用 $\omega_0$，本页将振子频率统一记成 $\omega$。}
+\tpc{01 \quad 把 $\lambda$ 放在一个地方}
+取 $U_0=e^{-iH_0t/\hbar}$，$U_I=U_0^\dagger U_S$，$i\hbar\dot U_I=V_IU_I$。本页 $V_S$ 包含 $\lambda$，因此
+\[
+ V_I(t)=U_0^\dagger V_S(t)U_0=-\lambda f x_0\cos\Omega t
+ (ae^{-i\omega t}+a^\dagger e^{i\omega t}),\qquad x_0=\sqrt{\frac{\hbar}{2m\omega}}.
+\]
+$x$ 一次仅改变量子数 $\pm1$，故 $\mel2{V_I}0=0$。二阶只有 $0\to1\to2$，两次升阶给 $1\cdot\sqrt2$。
+\tpc{02 \quad 先写时序三角形，再化为平方}
+令 $g(u)=e^{i\omega u}\cos\Omega u$，$G(t)=\int_0^t g(u)\,\dd u$。插入中间态后，
+\[
+\begin{aligned}
+ A^I_{20}\big|_{\lambda^2}
+ &=\left(\frac{-i}{\hbar}\right)^2
+ \int_0^t\!\dd t_1\int_0^{t_1}\!\dd t_2\,
+ \mel2{V_I(t_1)}1\mel1{V_I(t_2)}0\\
+ &=-\frac{\sqrt2\,\lambda^2 f^2 x_0^2}{\hbar^2}
+ \int_0^t\!\dd t_1\int_0^{t_1}\!\dd t_2\,g(t_1)g(t_2)
+ =-\frac{\lambda^2 f^2x_0^2}{\sqrt2\,\hbar^2}G(t)^2 .
+\end{aligned}
+\]
+两步能隙相同，交换 $t_1,t_2$ 被积函数不变，三角形积分为正方形的一半。一般时序乘积不能直接这样做。具体积分为
+\[
+ F_t(\nu)=\frac{e^{i\nu t}-1}{i\nu},\quad F_t(0)=t,\qquad
+ G(t)=\frac{F_t(\omega+\Omega)+F_t(\omega-\Omega)}{2}.
+\]
+\tpc{03 \quad 题干写的是 $U_S$，要补末态自由相位}
+因 $U_S=U_0U_I$，$\bra2U_0=e^{-5i\omega t/2}\bra2$。奇数次线性作用不能从偶态到偶态，故定时展开为
+\[
+ \boxed{\mel2{U_S}0=-e^{-5i\omega t/2}
+ \frac{\lambda^2 f^2}{2\sqrt2\,m\hbar\omega}G(t)^2+O(\lambda^4)},\qquad
+ P_{0\to2}=\frac{\lambda^4 f^4|G(t)|^4}{8m^2\hbar^2\omega^2}+O(\lambda^6).
+\]
+\bld{核对阶数}\quad 一阶 $A^I_{10}=i\lambda f x_0G/\hbar$，本题二阶项等于 $(A^I_{10})^2/\sqrt2$。振幅中用复平方，概率中才取模方。
+\notefoot{近共振}{题 5、6、8 给 $\Omega\ne\omega$。若改成共振，$G=(t+F_t(2\omega))/2$，不能直接除零。弱激发要求 $|\lambda f x_0G/\hbar|\ll1$，近共振时小 $\lambda$ 也不能保证任意长时间有效。}
+
+
+\pg{17}{C6 \quad / \quad Q7, Q11 \qquad DYSON SERIES}{从 Dyson 级数到指数衰减脉冲}{L251--257、263--264 \quad · \quad 题 7 只保留第六章所需的极限定义}
+\ask{从相互作用绘景的方程迭代出时序积分。若原题的余弦力改为 $V_S(t)=-\lambda F_0x e^{-t/\tau}$，在 $t=0$ 突然打开，求 $0\to1$ 和 $0\to2$。}
+\tpc{题 7 \quad 把微分方程变成可以迭代的积分方程}
+由 $i\hbar\partial_tU_I=V_I(t)U_I$、$U_I(t_i,t_i)=I$ 积分得
+\[
+ U_I(t,t_i)=I-\frac i\hbar\int_{t_i}^t\dd t_1\,V_I(t_1)U_I(t_1,t_i).
+\]
+把右边的 $U_I(t_1,t_i)$ 换成同一个式子，但上限改为 $t_1$。每代一次多一个相互作用，较晚时刻在左。
+\[
+ U_I=I+\sum_{n\ge1}\left(-\frac i\hbar\right)^n
+ \int_{t_i}^t\dd t_1\int_{t_i}^{t_1}\!\dd t_2\cdots\int_{t_i}^{t_{n-1}}\!\dd t_n\,
+ V_I(t_1)\cdots V_I(t_n).
+\]
+积分有序时不另除 $n!$。若改为整个立方体积分，则放入时间排序符 $\mathcal T$ 并除 $n!$。题 7 末问的形式定义为 $S_{fi}=\lim_{t_i\to-\infty,t_f\to+\infty}\mel f{U_I(t_f,t_i)}i$，须能定义渐近自由入、出态并使极限有意义，例如适当开关相互作用。本册到此为止。
+\tpc{题 11(a,b) \quad 一阶振幅是脉冲在能隙频率的积分}
+取 $x_0=\sqrt{\hbar/(2m\omega_0)}$，$h=\lambda F_0 x_0/\hbar$，有
+\[
+ A_{10}^{I,(1)}(t)=ih\int_0^t e^{(i\omega_0-1/\tau)u}\dd u
+ =ih\,\frac{1-e^{-(1/\tau-i\omega_0)t}}{1/\tau-i\omega_0}.
+\]
+\[
+ P_{01}^{\rm lead}(t)=h^2\frac{1+e^{-2t/\tau}-2e^{-t/\tau}\cos\omega_0t}{\tau^{-2}+\omega_0^2}
+ \ \xrightarrow[t\gg\tau]{}\ \frac{h^2\tau^2}{1+\omega_0^2\tau^2}.
+\]
+脉冲衰减后积分不再积累。短脉冲 $\omega_0\tau\ll1$ 给 $h^2\tau^2$，慢衰减 $\omega_0\tau\gg1$ 给 $h^2/\omega_0^2=\lambda^2F_0^2/(2m\hbar\omega_0^3)$。打开的前沿仍是突变，所以慢关断也有激发。
+\tpc{题 11(c) \quad 两次升阶仍可用同一个积分}
+\[
+ A_{20}^{I,(2)}(\infty)=-\frac{h^2}{\sqrt2(1/\tau-i\omega_0)^2},\qquad
+ P_{02}^{\rm lead}(\infty)=\frac{h^4}{2(\tau^{-2}+\omega_0^2)^2}.
+\]
+\notefoot{检查}{要求 $|h|/\sqrt{\tau^{-2}+\omega_0^2}\ll1$。这里取的是相互作用绘景振幅极限。若换回薛定谔绘景，终态的自由相位还在转动，概率仍然饱和。}
+
+\pg{18}{PS6 \quad / \quad Q3 OPTIONAL \qquad C5 Q4 $\rightarrow$ C6 Q4}{反向磁场，四重简并怎样劈裂}{L262 题 4 \quad · \quad L235 题 4(c) \quad · \quad L246 式 (6.52)}
+\ask{第 \go{10} 页三角形 $J>0$，加 $\lambda V=-\lambda B(S_{1z}-S_{2z})/\hbar$，$B>0,\ |\lambda B|\ll J$。求基态空间到二阶的能移和劈裂。这里 $B$ 已有能量单位。}
+\tpc{01 \quad 先按 $M$ 分成两个相同大小的块}
+基态 $A_\pm,B_\pm$ 的 $E_g=-3J/4$，激发态 $Q_M$ 的 $E_q=3J/4$。因为 $[V,S_z]=0$，只在相同 $M$ 内取矩阵元。固定 $M=\eta/2$，$\eta=\pm1$，写 $A,B_m,Q$ 表示这一层的三个态，用 $B_m$ 以区别场强 $B$。
+
+$D=(S_{1z}-S_{2z})/\hbar$ 作用于前两个箭头，$\ud,\du$ 分别乘 $+1,-1$，平行态乘零。正半层例如
+\[
+ DA_+=\frac{\ket{\up\dn\up}+\ket{\dn\up\up}}{\sqrt2}
+ =-\frac1{\sqrt3}B_++\sqrt{\frac23}Q_{1/2}.
+\]
+负半层用第 \go{10} 页 $B_-$ 的相位，第一项系数变为正。又因 $D$ 在交换 1、2 下为奇，$B_m,Q$ 同为对称，二者矩阵元为零。于是 $(A,B_m,Q)$ 中
+\[
+ V=B\vv{0&\eta/\sqrt3&-\sqrt{2/3}\\
+ \eta/\sqrt3&0&0\\-\sqrt{2/3}&0&0}.
+\]
+\tpc{02 \quad 一阶来自简并空间内部}
+投影到前两维得到 $PVP=\eta B\sigma_x/\sqrt3$。令 $s=\pm1$ 表示一阶能移的符号，归一本征态 $\chi_{\eta,s}=(A+s\eta B_m)/\sqrt2$，对应 $sB/\sqrt3$。每支有两个不同的 $M$。
+\tpc{03 \quad 二阶只允许经过空间外的四重态}
+分母 $E_g-E_q=-3J/2$。每个 $M$ 只有同层的 $Q$ 可以到达，而且只耦合 $A$。
+\[
+ W=\frac{1}{-3J/2}\vv{2B^2/3&0\\0&0}
+ =-\frac{4B^2}{9J}\ket A\bra A,\qquad
+ \av W_{\chi_{\eta,s}}=-\frac{2B^2}{9J}.
+\]
+所以两支到二阶分别为
+\[
+ \boxed{E_s=-\frac{3J}4+s\,\frac{\lambda B}{\sqrt3}
+ -\frac{2\lambda^2B^2}{9J}+O\!\left(\frac{|\lambda B|^3}{J^2}\right)} .
+\]
+\notefoot{劈裂与整体移动}{能隙到二阶为 $2|\lambda|B/\sqrt3$。两支一起下移 $2\lambda^2B^2/(9J)$，因此相减时二阶项消失。若写成 $4B^2/(9J)$，通常是忘了好基态中 $A$ 只占一半。}
+
+\pg{19}{C6 \quad / \quad Q9, Q12 \qquad DEGENERATE LEVELS}{两类简并，宇称选基与光子缀饰态}{L263--264 题 9、12 \quad · \quad 题 12 标注改编自 AY2627T1 期中 Q4}
+\tpc{题 9 \quad 圆环的局域吸引势}
+周长 $L$，$k_n=2\pi n/L$，$\psi_n=e^{ik_nx}/\sqrt L$，$E_n^0=\hbar^2 k_n^2/(2m)$。零模单独存在，$n>0$ 与 $-n$ 成对。加 $\lambda V=-\lambda V_0e^{-x^2/a^2}$，$a\ll L$ 时延长积分上下限。
+\[
+ V_{mn}\simeq-\frac{V_0}{L}\int_{\mathbb R}
+ e^{-x^2/a^2+i(k_n-k_m)x}\dd x
+ =-C\,e^{-a^2(k_n-k_m)^2/4},\qquad C=\frac{\sqrt\pi aV_0}{L}.
+\]
+在 $(\ket n,\ket{-n})$ 内写 $r=e^{-a^2k_n^2}$。非对角元的波数差为 $2k_n$，故
+\[
+ PVP=-C\vv{1&r\\r&1},\quad
+ \begin{cases}
+ \sqrt{2/L}\cos k_nx &: \delta E_{\rm even}=-\lambda C(1+r),\\
+ \sqrt{2/L}\sin k_nx &: \delta E_{\rm odd}=-\lambda C(1-r).
+ \end{cases}
+\]
+$\Pi\psi(x)=\psi(-x)$ 和两部分哈密顿量都对易。双重态中偶、奇各一维，故不用求行列式也能选基。$n=0$ 的一阶能移只有 $-\lambda C$。要求与其他能级的混合很小。
+
+\hint{若陷阱中心改到 $x_c$，非对角元多相位 $e^{-2ik_n x_c}$，驻波改成关于 $x_c$ 的偶、奇态，环上平移不改变能谱。}
+\tpc{题 12 \quad 共振原子与单光模，为什么一阶就精确}
+原子 $g,e$ 能量 $0,\hbar\omega$，光场没有零点能。$V=\hbar\omega(\ket e\bra g\otimes a+\ket g\bra e\otimes a^\dagger)$。$V\ket{e,n}=\hbar\omega\sqrt{n+1}\ket{g,n+1}$，反向系数相同。于是按此顺序，
+\[
+ H_D=\hbar\omega[(n+1)I+\lambda\sqrt{n+1}\,\sigma_x],\qquad
+ \ket{E_{n,\pm}}=\frac{\ket{e,n}\pm\ket{g,n+1}}{\sqrt2}.
+\]
+两能量 $E_{n,\pm}=\hbar\omega(n+1\pm\lambda\sqrt{n+1})$。对角元修正虽为零，非对角元导致一阶劈裂。$Q_DVP_D=0$，因此没有外部虚跃迁，结果精确。
+
+制备 $\ket{e,n}$ 测能量各半，均值 $(n+1)\hbar\omega$，方差 $\lambda^2(\hbar\omega)^2(n+1)$。$\Delta E_1/\Delta E_0=\sqrt2$。真空时 $a^\dagger\ket0=\ket1$ 仍非零，故 $\ket{e,0}$ 和 $\ket{g,1}$ 劈裂，$\ket{g,0}$ 则是孤立的零能态。
+\notefoot{题 12(e)}{制备 $\ket{E_{0,+}}$ 后对光场取迹，$\br01=0$ 消掉交叉项，$\rho_A=(\ket e\bra e+\ket g\bra g)/2$，$\tr\rho_A^2=1/2$。两系统纠缠使约化态混合，整体仍是纯态。}
+
+\pg{20}{C6 \quad / \quad VARIATIONS \qquad HOW THE ORDER CHANGES}{改编时先画允许的跃迁，再决定阶数}{L243 例 6.2、L254--257 \quad · \quad 自拟变式，母题 C6 题 3、5、6、11}
+\ask{在卷面上看到 $x$ 被换成 $x^2$，或末态从 2 改为 1，先算一次作用能走到哪一层。静态能移中的中间态最后要回到原态。}
+\fig{oscillator}
+\tpc{变式一 \quad 仍为线性力，初态改成 $\ket n$}
+用第 \go{16} 页的 $G$，令 $\alpha=i\lambda f x_0G/\hbar$。每次上升的时间因子相同，$r$ 次排序给 $1/r!$，升降系数连乘给阶乘比。以下均为相互作用绘景的最低阶项。
+\[
+ A^I_{n+1,n}=\sqrt{n+1}\alpha,\quad
+ A^I_{n-1,n}=-\sqrt n\,\alpha^*,\quad
+ A^I_{n+r,n}=\sqrt{\frac{(n+r)!}{n!}}\,\frac{\alpha^r}{r!}\quad(r\ge1).
+\]
+若改成正弦驱动，换 $G=[F_t(\omega+\Omega)-F_t(\omega-\Omega)]/(2i)$。若要 $U_S$，再乘 $e^{-iE_{n+r}^0t/\hbar}$。
+\tpc{变式二 \quad 改为 $\lambda kx^2\cos\Omega t$}
+\[
+ x^2=x_0^2[a^2+(a^\dagger)^2+2N+1],\qquad
+ \mel2{x^2}0=\sqrt2x_0^2.
+\]
+因此 $0\to2$ 已有一阶项，$0\to1$ 受宇称禁止到所有阶。令 $G_2=[F_t(2\omega+\Omega)+F_t(2\omega-\Omega)]/2$，
+\[
+ A_{20}^{I,(1)}=-\frac{i\lambda k\sqrt2 x_0^2}{\hbar}G_2,\qquad
+ P_{02}^{\rm lead}=2\left(\frac{\lambda k x_0^2}{\hbar}\right)^2|G_2|^2.
+\]
+若改为静态 $\lambda kx^2$，可直接展开 $\omega'=\sqrt{\omega^2+2\lambda k/m}$。一阶系数 $kx_0^2(2n+1)$，二阶系数 $-\hbar(n+1/2)k^2/(2m^2\omega^3)$，也可用 $n\pm2$ 的中间态验证。
+\tpc{变式三 \quad 若把有限时间概率改问跃迁率}
+恒定扰动的 $i\to f\ne i$ 给 $P_{fi}^{\rm lead}=\lambda^2|V_{fi}|^2t^2\sinc^2[(E_f^0-E_i^0)t/(2\hbar)]/\hbar^2$，$\sinc u=\sin u/u$。对稠密末态求和，谱在峰宽内缓变且初态耗尽可忽略时，才得到黄金规则 $\Gamma=(2\pi/\hbar)\lambda^2|V_{fi}|^2\rho(E_i^0)$，$\rho$ 按单位能量计。
+\notefoot{极限检验}{两孤立简并态耦合 $\lambda g\sigma_x$ 的精确概率是 $\sin^2(\lambda gt/\hbar)$。短时先按 $t^2$ 增长，没有恒定跃迁率。线性驱动的 $0\to2$ 则在短时按 $t^4$ 增长。}

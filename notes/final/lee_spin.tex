@@ -1,0 +1,145 @@
+% !TeX root = PHY5410_Parity.tex
+\section{自旋与动量耦合中的旋转对称性和宇称}
+\label{lee:spin}
+\bld{Problem 2 \quad Rotations, parity and helicity \hfill 25 points}
+
+Consider a spin-$1/2$ particle moving in three dimensions. Let $m>0$ and let $\lambda$ be a fixed, real, nonzero coupling constant. The Hamiltonian and angular momenta are
+\[
+ \hat H=\frac{\hat{\bm p}^{\,2}}{2m}+\lambda\,\sg\cdot\hat{\bm p},\qquad
+ \hat{\bl}=\hat{\bm x}\times\hat{\bm p},\qquad
+ \hat{\bs}=\frac{\hbar}{2}\sg,\qquad \hat{\bj}=\hat{\bl}+\hat{\bs}.
+\]
+Here $\sigma_i$ are the Pauli matrices acting on the spin space. Identity operators on the other factor are implicit.
+
+\bld{(a) \enspace 4 pts}\quad Determine whether $\hat H$ is invariant under parity and under simultaneous proper rotations of the orbital and spin degrees of freedom. Explain the difference.
+
+\bld{(b) \enspace 7 pts}\quad Starting from the canonical commutators and the Pauli algebra, evaluate $[\hat H,\hat L_i]$, $[\hat H,\hat S_i]$ and $[\hat H,\hat J_i]$. Which angular momenta are conserved?
+
+\bld{(c) \enspace 4 pts}\quad For nonzero momentum, define the dimensionless helicity operator $\hat h=\sg\cdot\hat{\bm p}/|\hat{\bm p}|$. Show that $\hat h$ is conserved and find its eigenvalues.
+
+\bld{(d) \enspace 7 pts}\quad For a fixed momentum $\bm p=p(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$ with $p>0$, find both energies and the corresponding normalized spinors in the ordered $S_z$ basis $(\ket{\up},\ket{\dn})$.
+
+\bld{(e) \enspace 3 pts}\quad How does parity act on the momentum and helicity labels of an eigenstate? Does the transformed state have the same energy? Discuss $\bm p=0$ separately.
+
+\tpc{(a) \quad 空间反演与同时旋转有何不同？}
+沿用讲义的约定，变换后的可观测量写成 $U^\dagger O U$。动量是极矢量，自旋是轴矢量。在空间反演下，
+\[
+ \hat P^\dagger\hat{\bm p}\hat P=-\hat{\bm p},\qquad
+ \hat P^\dagger\sg\hat P=\sg,\qquad
+ \boxed{\hat P^\dagger\hat H\hat P=\frac{\hat{\bm p}^{\,2}}{2m}-\lambda\,\sg\cdot\hat{\bm p}\ne\hat H.}
+\]
+动能不变，耦合项变号，所以固定 $\lambda\ne0$ 时宇称不守恒。对任意正旋转 $R\in SO(3)$，两者都乘以同一个 $R$。由 $R^{T}R=I$，
+\[
+ (R\sg)\cdot(R\hat{\bm p})=\sigma_j(R^TR)_{jk}\hat p_k
+ =\sigma_j\hat p_j,\qquad (R\hat{\bm p})^2=\hat{\bm p}^{\,2}.
+\]
+因此哈密顿量具有旋转对称性。这里及下页对重复的笛卡尔指标求和。
+
+\bld{一眼判断}\quad 取 $\bm p$ 沿 $+z$，自旋向上。若只反演空间，动量指向 $-z$，自旋仍向上。若绕 $y$ 轴旋转 $\pi$，动量和自旋一起反向。前者令点积变号，后者不改变点积。
+\par\bld{变式 \quad 若还问时间反演}\quad 对真实自旋，时间反演 $T$ 使 $\hat{\bm p}$ 和 $\hat{\bs}$ 都变号。实常数 $\lambda$ 保持不变，故 $T^{-1}\hat H T=\hat H$。时间反演下螺旋度保持不变，空间反演下螺旋度变号。
+\notefoot{对照例 4.12}{把 $\sg\cdot\hat{\bm p}$ 换成 $\sg\cdot\hat{\bl}$ 时，$\hat{\bl}$ 和自旋在反演下都不变。两种耦合都保持正旋转对称性，只有前者破坏宇称。}
+
+\clearpage
+\submark{5}{角动量对易子与螺旋度守恒}
+\phantomsection\label{lee:spin-comm}
+\bld{Problem 2 \quad 角动量和螺旋度的守恒性 \hfill (b)–(c)}
+
+\tpc{(b) \quad 先分开算轨道与自旋，再把两个对易子相加}
+记 $\hat K=\sigma_j\hat p_j$。轨道算符与自旋算符作用在不同的空间，因而 $[\hat L_i,\sigma_j]=[\hat S_i,\hat p_j]=0$。从 $\hat L_i=\epsilon_{iab}\hat x_a\hat p_b$ 和 $[\sigma_i,\sigma_j]=2\ii\epsilon_{ijk}\sigma_k$ 得
+\[
+ \begin{aligned}
+ [\hat L_i,\hat p_j]
+ &=\epsilon_{iab}\big(\hat x_a[\hat p_b,\hat p_j]+[\hat x_a,\hat p_j]\hat p_b\big)
+ =\ii\hbar\epsilon_{iab}\delta_{aj}\hat p_b=\ii\hbar\epsilon_{ijk}\hat p_k,\\
+ [\hat S_i,\sigma_j]&=\tfrac{\hbar}{2}[\sigma_i,\sigma_j]=\ii\hbar\epsilon_{ijk}\sigma_k.
+ \end{aligned}
+\]
+先去掉动能项。显然 $[\hat S_i,\hat{\bm p}^{\,2}]=0$。轨道部分中，$j,k$ 对称的乘积与反对称张量缩并为零，
+\[
+ [\hat L_i,\hat{\bm p}^{\,2}]
+ =[\hat L_i,\hat p_j]\hat p_j+\hat p_j[\hat L_i,\hat p_j]
+ =\ii\hbar\epsilon_{ijk}(\hat p_k\hat p_j+\hat p_j\hat p_k)=0 .
+\]
+再算耦合项。第二行最后一步交换两个求和指标 $j\leftrightarrow k$，使 $\epsilon_{ijk}$ 变号。
+\[
+ \begin{aligned}
+ [\hat L_i,\hat K]&=\sigma_j[\hat L_i,\hat p_j]=+\ii\hbar\epsilon_{ijk}\sigma_j\hat p_k,\\
+ [\hat S_i,\hat K]&=[\hat S_i,\sigma_j]\hat p_j
+ =\ii\hbar\epsilon_{ijk}\sigma_k\hat p_j=-\ii\hbar\epsilon_{ijk}\sigma_j\hat p_k .
+ \end{aligned}
+\]
+题目把 $\hat H$ 放在左边，交换括号次序还要再取负号。
+\[
+ \boxed{\begin{aligned}
+ [\hat H,\hat L_i]&=-\ii\hbar\lambda(\sg\times\hat{\bm p})_i,\\
+ [\hat H,\hat S_i]&=+\ii\hbar\lambda(\sg\times\hat{\bm p})_i,\\
+ [\hat H,\hat J_i]&=[\hat H,\hat L_i]+[\hat H,\hat S_i]=0.
+ \end{aligned}}
+\]
+例如取 $i=z$，$[\hat H,\hat L_z]=-\ii\hbar\lambda(\sigma_x\hat p_y-\sigma_y\hat p_x)$，与 $[\hat H,\hat S_z]$ 相消。
+
+由 $\dot O=(\ii/\hbar)[\hat H,O]$，轨道角动量和自旋的变化率恰好相反。分别看时两个矢量一般都不守恒，总角动量的每一分量都守恒。
+
+\bld{若还问平方}\quad $[\hat H,\hat J^2]=0$，因为 $[\hat H,\hat J_i]=0$。$\hat S^2=3\hbar^2I_2/4$ 也守恒，即使单个自旋分量随时间改变。$\hat L^2$ 一般不守恒，例如第 \go{10} 页的耦合把 $\ell=0$ 态变为 $\ell=1$ 态。
+
+\tpc{(c) \quad 自旋矢量不守恒，沿动量方向的投影为何守恒？}
+由于 $[\hat p_i,\hat p_j]=[\hat p_i,\sigma_j]=0$，有 $[\hat{\bm p}^{\,2},\hat K]=0$。因此在 $p>0$ 的动量空间，$\hat H$ 和 $\hat h$ 都只由彼此对易的 $\hat K$ 与 $|\hat{\bm p}|$ 构成，故 $[\hat H,\hat h]=0$。再用泡利矩阵乘法公式，
+\[
+ \hat K^2=(\delta_{ij}I_2+\ii\epsilon_{ijk}\sigma_k)\hat p_i\hat p_j
+ =\hat{\bm p}^{\,2}I_2,\qquad \hat h^2=I_2.
+\]
+固定 $\bm p\ne0$ 后，$\hat h$ 是迹为零的二阶厄米矩阵。两个本征值平方均为 $1$，且总和为零，故为 $+1,-1$。
+\notefoot{单位检查}{若题目把螺旋度定义为 $\hat{\bs}\cdot\hat{\bm p}/|\hat{\bm p}|=(\hbar/2)\hat h$，本征值为 $\pm\hbar/2$，归一化旋量不变。}
+
+\clearpage
+\submark{6}{能谱、归一化旋量与反演后的能量}
+\phantomsection\label{lee:spin-spectrum}
+\bld{Problem 2 \quad 能谱、旋量与宇称作用 \hfill (d)–(e)}
+
+\tpc{(d) \quad 固定动量，按自旋基底写成二阶矩阵}
+每个 $\hat p_i$ 都与 $\hat H$ 对易。取动量本征态 $\ket{\bm p}$，写 $\bm n=\bm p/p$。在该动量下，$\hat{\bm p}$ 用本征值 $\bm p$ 代替。由 $\sigma_x,\sigma_y,\sigma_z$ 逐项相加，
+\[
+ H(\bm p)=\frac{p^2}{2m}I_2+\lambda p\,h(\bm n),\qquad
+ h(\bm n)=\vv{\cos\theta & \ee^{-\ii\phi}\sin\theta\\
+ \ee^{\ii\phi}\sin\theta & -\cos\theta}.
+\]
+若 $h(\bm n)\chi_\eta=\eta\chi_\eta$，$\eta=\pm1$，则 $H(\bm p)$ 作用在同一旋量上直接给出能量
+\[
+ \boxed{E_\eta(p)=\frac{p^2}{2m}+\eta\lambda p.}
+ \qquad E_+(p)-E_-(p)=2\lambda p .
+\]
+这里的 $\pm$ 标记螺旋度。若 $\lambda<0$，正螺旋度态的能量更低。
+
+\bld{求正螺旋度态}\quad 写 $\chi_+=(a,b)^T$。在 $0<\theta<\pi$ 时，第一行给出
+\[
+ (\cos\theta-1)a+\ee^{-\ii\phi}\sin\theta\,b=0
+ \quad\Longrightarrow\quad
+ \frac ba=\ee^{\ii\phi}\frac{1-\cos\theta}{\sin\theta}
+ =\ee^{\ii\phi}\tan\frac\theta2 .
+\]
+选 $a>0$，由 $1=|a|^2+|b|^2=a^2(1+\tan^2(\theta/2))$ 得 $a=\cos(\theta/2)$。
+
+\bld{求负螺旋度态}\quad 厄米矩阵的另一支与 $\chi_+$ 正交。取 $(-b^*,a^*)^T$，其范数仍为 $1$。令 $c=\cos(\theta/2)$、$s=\sin(\theta/2)$，则
+\[
+ \boxed{\chi_+=\vv{c\\ \ee^{\ii\phi}s},\qquad
+ \chi_-=\vv{-\ee^{-\ii\phi}s\\c}.}
+ \qquad \ket{\bm p,\eta}=\ket{\bm p}\otimes\chi_\eta(\bm n).
+\]
+当 $\theta=0,\pi$ 时，直接代入 $h=\pm\sigma_z$ 即可核对。极点处任选 $\phi$ 只影响整体相位。
+
+\bld{与讲义式 (5.97) 对照}\quad 先绕 $y$ 轴转 $\theta$，再绕 $z$ 轴转 $\phi$，给出的两列分别是
+\[
+ U_z(\phi)U_y(\theta)\ket{\up}=\ee^{-\ii\phi/2}\chi_+,\qquad
+ U_z(\phi)U_y(\theta)\ket{\dn}=\ee^{+\ii\phi/2}\chi_- .
+\]
+对固定方向，每列只差一个整体相位，测量概率相同。
+
+\tpc{(e) \quad 反演后动量反向，自旋方向保持不变}
+由 $h(-\bm n)=-h(\bm n)$，同一旋量在反向动量下的螺旋度变号。因此，略去整体相位，
+\[
+ \hat P\ket{\bm p,\eta}\ \propto\ \ket{-\bm p,-\eta},\qquad
+ E_{-\eta}(p)-E_\eta(p)=-2\eta\lambda p .
+\]
+给定 $p>0$ 和 $\lambda\ne0$，反演后的态是另一能量本征态。$\bm p=0$ 时 $H(\bm 0)=0$，两个自旋态简并，任意归一化旋量都是本征态。此时动量方向未定义，不能给态指定螺旋度。
+\par\bld{若初态自旋向上且 $p>0$}\quad 测螺旋度得到 $+1$ 的概率为 $|\chi_+^\dagger\ket\up|^2=\cos^2(\theta/2)$。也可用投影算符 $\Pi_+=(I_2+h)/2$ 直接算 $\mel\up{\Pi_+}\up=(1+\cos\theta)/2$。
+\notefoot{常见误判}{色散只依赖 $p=|\bm p|$，能保证同一螺旋度分支在相反动量处等能。宇称操作会交换两支，因此只看 $E_\eta(|-\bm p|)=E_\eta(|\bm p|)$ 无法判断宇称守恒。}

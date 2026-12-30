@@ -1,0 +1,81 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sheet}[2026/12/18 PHY5410 formula sheet]
+\RequirePackage{fontspec,xeCJK}
+\defaultCJKfontfeatures{}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\RequirePackage{amsmath,amssymb,bm,booktabs,tabularx,multicol,xcolor,fancyhdr}
+\RequirePackage[margin=11mm,top=17mm,headheight=16pt,headsep=4mm]{geometry}
+\RequirePackage{hyperref,bookmark}
+\hypersetup{hidelinks,pdftitle={PHY5410 | 公式与解题思路}}
+\definecolor{ink}{HTML}{17344D}
+\definecolor{jade}{HTML}{006A66}
+\definecolor{rust}{HTML}{964016}
+\definecolor{muted}{HTML}{456074}
+\definecolor{mist}{HTML}{EAF2F3}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{ink}PHY5410\quad
+  {\color{jade}ADVANCED QUANTUM MECHANICS}}
+\fancyhead[R]{\sffamily\bfseries\color{ink}公式与解题思路\quad
+  {\color{jade}\thepage}}
+\renewcommand{\headrulewidth}{.55pt}
+\setlength{\columnsep}{7mm}
+\setlength{\multicolsep}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+
+% 题目与定义各自编号，共用分栏和标题样式。单条内容不要超过一整栏。
+\newcounter{problem}
+\newcounter{definition}
+% 参数依次为计数器、编号前缀、标题底色、编号颜色、标题、来源。
+\newenvironment{sheetentry}[6]{%
+  \par\addvspace{8pt}\noindent
+  \begin{minipage}[t]{\linewidth}
+  \setlength{\parskip}{2.5pt}
+  \relpenalty=10000
+  \binoppenalty=10000
+  \setlength{\abovedisplayskip}{4pt}
+  \setlength{\belowdisplayskip}{4pt}
+  \setlength{\abovedisplayshortskip}{3pt}
+  \setlength{\belowdisplayshortskip}{3pt}
+  \stepcounter{#1}%
+  \pdfbookmark[0]{#2\arabic{#1}\space #5}{#1.\arabic{#1}}%
+  \begingroup
+    \setlength{\fboxsep}{4pt}%
+    \colorbox{#3}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\bfseries\color{ink}%
+      {\color{#4}#2\ifnum\value{#1}<10 0\fi\arabic{#1}}\quad
+      #5\hfill{\normalfont\sffamily\footnotesize\color{muted}#6}}}%
+  \endgroup\par\nobreak
+}{\par\end{minipage}\par}
+\newenvironment{problem}[2]{%
+  \begin{sheetentry}{problem}{}{mist}{jade}{#1}{#2}%
+}{\end{sheetentry}}
+\newenvironment{definition}[2]{%
+  \begin{sheetentry}{definition}{定义 }{rust!8}{rust}{#1}{#2}%
+}{\end{sheetentry}}
+\newcommand{\sheetlabel}[3]{\par{\sffamily\bfseries\color{#1}#2}\enspace #3}
+\newcommand{\cue}[1]{\sheetlabel{ink}{题眼}{#1}}
+\newcommand{\how}[1]{\sheetlabel{jade}{思路}{#1}}
+\newcommand{\verify}[1]{\sheetlabel{rust}{验算}{#1}}
+\newenvironment{lookup}{%
+  \par\small\renewcommand{\arraystretch}{1.22}%
+  \tabularx{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+}{\bottomrule\endtabularx\par}
+
+% 与课程复习笔记一致的量子力学简写
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\br}[2]{\langle #1\vert #2\rangle}
+\newcommand{\mel}[3]{\langle #1\vert #2\vert #3\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\comm}[2]{\left[#1,#2\right]}
+\newcommand{\up}{\uparrow}
+\newcommand{\dn}{\downarrow}
+\newcommand{\uu}{\ket{\up\up}}
+\newcommand{\ud}{\ket{\up\dn}}
+\newcommand{\du}{\ket{\dn\up}}
+\newcommand{\ddn}{\ket{\dn\dn}}
+\DeclareMathOperator{\tr}{Tr}

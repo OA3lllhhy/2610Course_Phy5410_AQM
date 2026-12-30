@@ -1,0 +1,322 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice from notes/final with the course style in this directory.
+\input{style}
+\ifdefined\ChFiveCollectionTitle
+  \hypersetup{pdftitle={\ChFiveCollectionTitle},pdfsubject={Three spins, spin measurement and spin-orbit coupling}}
+\else
+  \hypersetup{pdftitle={PHY5410 第五章第 4 题｜三个自旋 1/2 与海森堡模型},
+    pdfsubject={Problem Set 5, Problem 2. Coupled basis, exchange, dynamics and scalar chirality.}}
+\fi
+\renewcommand{\partnamehere}{第五章 \enspace / \enspace 习题 4}
+\renewcommand{\footername}{PS5 \enspace Q2\qquad}
+\newcommand{\sourcepage}{合订讲义第 228--229 页（PDF 第 234--235 页）}
+\newcommand{\pairket}[2]{\ket{1,#1}_{12}\ket{\oh,#2}_3}
+\newcommand{\coupled}[3]{\ket{#1;#2,#3}}
+\newcommand{\sone}{\ket{\up\up\dn}}
+\newcommand{\stwo}{\ket{\up\dn\up}}
+\newcommand{\sthree}{\ket{\dn\up\up}}
+\newcommand{\rone}{\ket{\dn\dn\up}}
+\newcommand{\rtwo}{\ket{\dn\up\dn}}
+\newcommand{\rthree}{\ket{\up\dn\dn}}
+\newcommand{\allup}{\ket{\up\up\up}}
+\newcommand{\alldn}{\ket{\dn\dn\dn}}
+\newcommand{\HH}{H_{\mathrm H}}
+\newcommand{\Hc}{H_{\chi}}
+\newcommand{\psep}{\enspace$\cdot$\enspace}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\result}[1]{\par\begingroup\setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \centering\color{ink}\(\displaystyle #1\)}}\endgroup\par}
+\newcommand{\compactmath}{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}%
+  \setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\startguide
+\pg{1}{CHAPTER 5 \quad / \quad PROBLEM 4 \qquad (a) \quad 两自旋耦合}
+{三个自旋 1/2 粒子与海森堡模型}
+{\sourcepage \psep 第五章第 4 题 (a)}
+\hint{Three Spin-1/2 Particles and Heisenberg Model \qquad Problem Set 5, Problem 2}\par
+\bx{fog}{题设}{三个粒子可区分，均有 $s_i=\oh$。按 $1,2,3$ 的顺序写张量积，单粒子取 $S_z$ 基
+$\ket{\up}_i=\ket{\oh,+\oh}_i$、$\ket{\dn}_i=\ket{\oh,-\oh}_i$，$S_{ia}=\hbar\sigma_a/2$ 作用在第 $i$ 个因子上。}
+\tpc{先合成粒子 1 和 2}
+定义 $\bs_{12}=\bs_1\otimes I_2+I_1\otimes\bs_2$。下文省略算符在其他粒子上的单位因子。耦合态满足
+\[
+ \bs_{12}^{\,2}\ket{s_{12},m_{12}}_{12}
+ =\hbar^2s_{12}(s_{12}+1)\ket{s_{12},m_{12}}_{12},\qquad
+ S_{12,z}\ket{s_{12},m_{12}}_{12}=\hbar m_{12}\ket{s_{12},m_{12}}_{12}.
+\]
+由角动量相加规则，$s_{12}$ 从 $|s_1-s_2|$ 到 $s_1+s_2$ 每次增加 1，故 $s_{12}=0,1$。投影量子数满足
+$m_{12}=m_1+m_2$。两个自旋都向上时 $m_{12}=1$，由此确定最高态 $\ket{1,1}_{12}=\uu$。
+\tpc{降一次得到对称组合，再由正交性确定单重态}
+取正的降阶系数。对任一角动量 $J$，
+\[
+ J_-\ket{j,m}=\hbar\sqrt{(j+m)(j-m+1)}\ket{j,m-1}.
+\]
+单粒子满足 $S_{i-}\ket{\up}_i=\hbar\ket{\dn}_i$，$S_{i-}\ket{\dn}_i=0$。在两个粒子上分别作用，
+\[
+ \begin{aligned}
+ \sqrt2\hbar\ket{1,0}_{12}
+   &=S_{12,-}\uu=(S_{1-}+S_{2-})\uu=\hbar(\du+\ud),\\
+ \sqrt2\hbar\ket{1,-1}_{12}
+   &=S_{12,-}\frac{\ud+\du}{\sqrt2}
+   =\frac{\hbar}{\sqrt2}(\ddn+\ddn).
+ \end{aligned}
+\]
+在 $m_{12}=0$ 子空间写 $a\ud+b\du$。与 $\ket{1,0}_{12}$ 正交给出 $a+b=0$，归一化给出
+$|a|^2+|b|^2=1$。选 $a>0$ 得到单重态。
+\tpc{两粒子的正交归一耦合基}
+\begin{grid}{C{.14\linewidth}C{.21\linewidth}C{.34\linewidth}X}
+\bld{态} & $\boldsymbol{(s_{12},m_{12})}$ & \bld{乘积基展开} & \bld{交换粒子 1、2}\\\midrule
+$\ket{T_+}$ & $(1,+1)$ & $\uu$ & 对称\\
+$\ket{T_0}$ & $(1,0)$ & $(\ud+\du)/\sqrt2$ & 对称\\
+$\ket{T_-}$ & $(1,-1)$ & $\ddn$ & 对称\\
+$\ket{S}$ & $(0,0)$ & $(\ud-\du)/\sqrt2$ & 反对称\\
+\end{grid}
+\notefoot{同为 $m_{12}=0$}{对 $\ket{T_0}$ 和 $\ket S$ 测量 $S_{12,z}$ 均得到零，测量 $\bs_{12}^2$ 却分别得到 $2\hbar^2$ 和 $0$。第 \go{2}--\go{3} 页据此构造两组二重态，完整八态表见第 \go{4} 页。}
+
+\pg{2}{(b) \quad COUPLED BASIS \qquad 总自旋与中间量子数}
+{加入第三个自旋，构造四重态和第一组二重态}
+{\sourcepage \psep 第五章第 4 题 (b)}
+令 $\bs=\bs_{123}=\bs_{12}\otimes I_3+I_1\otimes I_2\otimes\bs_3$，记 $s=s_{123}$、$M=m_{123}$。
+用 $\ket{s_{12};s,M}$ 标记 $\bs_{12}^2,\bs^2,S_z$ 的共同本征态。由 $s_3=\oh$，
+\[
+ |s_{12}-\oh|\le s\le s_{12}+\oh\quad\text{（步长为 1）},
+ \qquad M=m_{12}+m_3.
+\]
+\begin{grid}{C{.09\linewidth}C{.09\linewidth}C{.25\linewidth}C{.21\linewidth}X}
+$\boldsymbol{s_{12}}$ & $\boldsymbol{s}$ & \bld{允许的 $M$} & \bld{记号} & \bld{维数与来源}\\\midrule
+$0$ & $\oh$ & $+\oh,-\oh$ & $\ket{A_+},\ket{A_-}$ & 2，来自单重态\\
+$1$ & $\thh$ & $+\thh,+\oh,-\oh,-\thh$ & $\ket{Q_M}$ & 4，来自三重态\\
+$1$ & $\oh$ & $+\oh,-\oh$ & $\ket{B_+},\ket{B_-}$ & 2，来自三重态\\
+\end{grid}
+两条耦合路径都给出 $s=\oh$。在 $s_{12}=0$ 路径上它是唯一允许值，在 $s_{12}=1$ 路径上它是最小允许值 $|1-\oh|$。因此需要保留 $s_{12}$ 来区分两个二重态。
+\[
+ (\oh\otimes\oh)\otimes\oh=(0\oplus1)\otimes\oh
+ =\underbrace{\oh}_{s_{12}=0}\ \oplus\ \underbrace{\thh\oplus\oh}_{s_{12}=1}.
+\]
+\tpc{第一组二重态 \quad $s_{12}=0,\ s=\oh$}
+前两粒子的 $m_{12}=0$，第三个自旋直接决定总投影 $M$。用第 \go{1} 页的单重态，
+\[
+ \begin{aligned}
+ \ket{A_+}&=\coupled{0}{\oh}{+\oh}=\ket{0,0}_{12}\ket{\oh,+\oh}_3
+ =\frac{\stwo-\sthree}{\sqrt2},\\
+ \ket{A_-}&=\coupled{0}{\oh}{-\oh}=\ket{0,0}_{12}\ket{\oh,-\oh}_3
+ =\frac{\rthree-\rtwo}{\sqrt2}.
+ \end{aligned}
+\]
+\tpc{四重态 \quad $s_{12}=1,\ s=\thh$}
+令 $\ket{Q_M}=\coupled{1}{\thh}{M}$。投影 $M=\thh$ 只有全向上态能达到，故 $\ket{Q_{3/2}}=\allup$。
+总降算符 $S_-=S_{1-}+S_{2-}+S_{3-}$ 每一项只翻转一个向上箭头。第一次降阶给出
+\[
+ \sqrt3\hbar\ket{Q_{1/2}}=S_-\allup=\hbar(\sone+\stwo+\sthree).
+\]
+再降一次，三个初始项各产生两项。每个两向下的态都出现两次，故
+\[
+ \begin{aligned}
+ 2\hbar\ket{Q_{-1/2}}
+ &=\frac{\hbar}{\sqrt3}\big[(\rtwo+\rthree)+(\rone+\rthree)+(\rone+\rtwo)\big],\\
+ \ket{Q_{-1/2}}&=\frac{\rone+\rtwo+\rthree}{\sqrt3},\qquad
+ S_-\ket{Q_{-1/2}}=\sqrt3\hbar\,\alldn.
+ \end{aligned}
+\]
+于是 $\ket{Q_{-3/2}}=\alldn$。四个 $\ket{Q_M}$ 在任意交换下都保持不变。
+\notefoot{维数检查}{三个自旋共有 $2^3=8$ 个基矢。上面已得到 $2+4=6$ 个，余下两个分别位于 $M=+\oh$ 和 $M=-\oh$ 子空间，且前两个粒子的 $s_{12}$ 都为 1。}
+
+\pg{3}{(b) \quad CLEBSCH--GORDAN COEFFICIENTS \qquad 第二组二重态}
+{最后两个基矢的量子数与系数}
+{\sourcepage \psep 第五章第 4 题 (b)}
+\compactmath
+\bx{fog}{固定量子数}{$s_1=s_2=s_3=\oh$，$s_{12}=1$，$s=s_{123}=\oh$。以下 $\ket{B_\pm}=\coupled{1}{\oh}{\pm\oh}$。
+每个态的 $M$ 确定，$m_{12}$ 与 $m_3$ 在各分量中分别取值。}
+\tpc{按 $M=m_{12}+m_3$ 列出所有允许分量}
+在 $s_{12}=1$ 中，$m_{12}=1,0,-1$，而 $m_3=\pm\oh$。下表列出 $M=\pm\oh$ 的四种组合。
+另外两种组合给出 $M=\pm\thh$，对应第 \go{2} 页的全平行态。
+\begin{grid}{C{.08\linewidth}C{.09\linewidth}C{.09\linewidth}C{.26\linewidth}X}
+$M$ & $m_{12}$ & $m_3$ & $\ket{s_{12},m_{12}}_{12}\ket{s_3,m_3}_3$ & \bld{按粒子 $1,2,3$ 展开}\\\midrule
+$+\oh$ & $1$ & $-\oh$ & $\pairket{1}{-\oh}$ & $\sone$\\
+$+\oh$ & $0$ & $+\oh$ & $\pairket{0}{+\oh}$ & $(\stwo+\sthree)/\sqrt2$\\
+$-\oh$ & $0$ & $-\oh$ & $\pairket{0}{-\oh}$ & $(\rthree+\rtwo)/\sqrt2$\\
+$-\oh$ & $-1$ & $+\oh$ & $\pairket{-1}{+\oh}$ & $\rone$\\
+\end{grid}
+\tpc{正投影 \quad 用正交性和归一化构造 $\ket{B_+}$}
+把表中前两行依次记为 $\ket u,\ket v$。由第 \go{2} 页，$\ket{Q_{1/2}}=(\ket u+\sqrt2\ket v)/\sqrt3$。
+设 $\ket{B_+}=a\ket u+b\ket v$。$\ket{A_+}$ 的 $s_{12}=0$，已与这两个方向正交。故只需满足
+\[
+ \br{Q_{1/2}}{B_+}=\frac{a+\sqrt2b}{\sqrt3}=0,\qquad
+ |a|^2+|b|^2=1.
+\]
+取 $a>0$，得 $a=\sqrt{2/3},\ b=-1/\sqrt3$。于是
+\[
+ \begin{aligned}
+ \ket{B_+}=\coupled{1}{\oh}{+\oh}
+ &=\sqrt{\frac23}\pairket{1}{-\oh}
+   -\frac{1}{\sqrt3}\pairket{0}{+\oh}\\
+ &=\frac{2\sone-\stwo-\sthree}{\sqrt6}.
+ \end{aligned}
+\]
+\tpc{负投影 \quad 用 $S_-$ 确定 $\ket{B_-}$ 的相对相位}
+因 $s=M=\oh$，$S_-\ket{B_+}=\hbar\ket{B_-}$。将 $S_-=S_{12,-}+S_{3,-}$ 分别作用在两项上，
+\[
+ \begin{aligned}
+ S_-\ket u/\hbar&=\sqrt2\pairket{0}{-\oh},\\
+ S_-\ket v/\hbar&=\sqrt2\pairket{-1}{+\oh}+\pairket{0}{-\oh}.
+ \end{aligned}
+\]
+$\ket{1,0}_{12}\ket{\dn}_3$ 的系数为 $\sqrt{2/3}\sqrt2-1/\sqrt3=1/\sqrt3$，$\ket{1,-1}_{12}\ket{\up}_3$ 的系数为 $-\sqrt{2/3}$。故
+\[
+ \begin{aligned}
+ \ket{B_-}=\coupled{1}{\oh}{-\oh}
+ &=\frac{1}{\sqrt3}\pairket{0}{-\oh}
+   -\sqrt{\frac23}\pairket{-1}{+\oh}\\
+ &=\frac{\rthree+\rtwo-2\rone}{\sqrt6}.
+ \end{aligned}
+\]
+\notefoot{检验总自旋}{$S_+\ket{B_+}=\hbar(2-1-1)\allup/\sqrt6=0$。因此 $M=+\oh$ 已是最高投影，确认 $s=\oh$。由 $S_-$ 得到的 $\ket{B_-}$ 保持同一个 $s$。}
+
+\pg{4}{(c) \quad HEISENBERG MODEL \qquad 等边三角形的交换作用}
+{守恒量、能谱与八个正交归一本征态}
+{合订讲义第 229 页 \psep 式 (5.186) \psep 第五章第 4 题 (b)--(c)}
+\compactmath
+三对粒子的交换能量均为 $J>0$。将 $\bs=\bs_1+\bs_2+\bs_3$ 平方，每个点积出现两次，故
+\[
+ \begin{aligned}
+ \HH&=\frac{J}{\hbar^2}\big(\bs_1\cdot\bs_2+\bs_2\cdot\bs_3+\bs_3\cdot\bs_1\big)\\
+ &=\frac{J}{2\hbar^2}\left(\bs^2-\sum_{i=1}^3\bs_i^{\,2}\right)
+ =\frac J2\left(\frac{\bs^2}{\hbar^2}-\frac94 I\right).
+ \end{aligned}
+\]
+最后一步用了 $\bs_i^{\,2}=\hbar^2 s_i(s_i+1)I=\tfrac34\hbar^2 I$。
+\tpc{守恒量}
+对 $a=x,y,z$，角动量代数给出 $[\bs^2,S_a]=0$，所以 $[\HH,S_a]=[\HH,\bs^2]=0$。又有
+\[
+ [\bs_{12}^{\,2},S_a]=[\bs_{12}^{\,2},S_{12,a}]+[\bs_{12}^{\,2},S_{3a}]=0+0.
+\]
+第一项由角动量代数为零，第二项中的算符作用在不同粒子上。于是 $\bs_{12}^{\,2}$ 与 $\sum_a S_a^2$ 对易，
+即 $[\HH,\bs_{12}^{\,2}]=0$。以上算符均无显式时间依赖，因而都守恒。
+\tpc{把总自旋量子数代入能量公式}
+\[
+ E_s=\frac J2\left[s(s+1)-\frac94\right],
+ \qquad E_{1/2}=\frac J2\left(\frac34-\frac94\right)=-\frac{3J}{4},
+ \qquad E_{3/2}=\frac J2\left(\frac{15}{4}-\frac94\right)=+\frac{3J}{4}.
+\]
+下表的每一行都按粒子 $1,2,3$ 的顺序展开。三列量子数对应 $\bs_{12}^{\,2},\bs^2,S_z$ 的共同本征态。
+\begin{grid}{C{.12\linewidth}C{.07\linewidth}C{.07\linewidth}C{.08\linewidth}Xr}
+\bld{基矢} & $s_{12}$ & $s$ & $M$ & \bld{在自旋 $z$ 乘积基中的展开} & \bld{能量}\\\midrule
+$\ket{A_+}$ & $0$ & $\oh$ & $+\oh$ & $(\stwo-\sthree)/\sqrt2$ & $-3J/4$\\
+$\ket{A_-}$ & $0$ & $\oh$ & $-\oh$ & $(\rthree-\rtwo)/\sqrt2$ & $-3J/4$\\
+$\ket{B_+}$ & $1$ & $\oh$ & $+\oh$ & $(2\sone-\stwo-\sthree)/\sqrt6$ & $-3J/4$\\
+$\ket{B_-}$ & $1$ & $\oh$ & $-\oh$ & $(\rthree+\rtwo-2\rone)/\sqrt6$ & $-3J/4$\\\midrule
+$\ket{Q_{3/2}}$ & $1$ & $\thh$ & $+\thh$ & $\allup$ & $+3J/4$\\
+$\ket{Q_{1/2}}$ & $1$ & $\thh$ & $+\oh$ & $(\sone+\stwo+\sthree)/\sqrt3$ & $+3J/4$\\
+$\ket{Q_{-1/2}}$ & $1$ & $\thh$ & $-\oh$ & $(\rone+\rtwo+\rthree)/\sqrt3$ & $+3J/4$\\
+$\ket{Q_{-3/2}}$ & $1$ & $\thh$ & $-\thh$ & $\alldn$ & $+3J/4$\\
+\end{grid}
+同一 $M$ 内，$\ket{A_\pm}$ 与另外两态的 $s_{12}$ 不同，$\ket{B_\pm}$ 与 $\ket{Q_{\pm1/2}}$ 的 $s$ 不同。不同 $M$ 的态由 $S_z$ 的厄米性自动正交。八个归一态张成整个自旋空间。
+\notefoot{简并度与能隙}{基态的两个二重态 $A,B$ 共给出 $2+2=4$ 个态。激发态是一个四重态 $Q$。两个能级的能隙 $\Delta E=E_{3/2}-E_{1/2}=3J/2$ 决定第 \go{5} 页中自旋的振荡频率。}
+
+\pg{5}{(d) \quad TIME EVOLUTION \qquad 自旋方向相隔 120 度}
+{初态的能量投影与第一个自旋的运动}
+{合订讲义第 229 页 \psep 式 (5.186)--(5.187) \psep 第五章第 4 题 (d)}
+\compactmath
+三个自旋在 $xy$ 平面中分别指向方位角 $\phi_1=0,\ \phi_2=2\pi/3,\ \phi_3=4\pi/3$。每个自旋沿自身方向的投影为 $+\hbar/2$。取 $\ket{\bm n,+}=(\ket\up+\ee^{i\phi}\ket\dn)/\sqrt2$，设 $w=\ee^{2\pi i/3}$，则
+\[
+ \ket{\psi_0}=\frac{1}{\sqrt8}
+ (\ket\up+\ket\dn)_1\otimes(\ket\up+w\ket\dn)_2\otimes(\ket\up+w^2\ket\dn)_3,
+ \qquad 1+w+w^2=0.
+\]
+\tpc{投影到两个能量子空间}
+按向下箭头的个数展开初态。粒子 $1,2,3$ 的向下分量依次带有因子 $1,w,w^2$，且 $w^3=1$，故
+\[
+ \begin{aligned}
+ \sqrt8\,\ket{\psi_0}={}&\allup+\alldn\\
+ &+w^2\sone+w\stwo+\sthree\\
+ &+w\rone+w^2\rtwo+\rthree.
+ \end{aligned}
+\]
+第二行和第三行的系数之和各为零。与第 \go{4} 页的等权叠加态取内积，
+\[
+ \br{Q_{1/2}}{\psi_0}=\frac{w^2+w+1}{\sqrt{24}}=0,\qquad
+ \br{Q_{-1/2}}{\psi_0}=\frac{w+w^2+1}{\sqrt{24}}=0.
+\]
+令 $P_s$ 表示投影到总自旋 $s$ 的算符。四重态中只有 $M=\pm\thh$ 的分量保留下来，
+\[
+ \ket{\psi_Q}=P_{3/2}\ket{\psi_0}=\frac{\allup+\alldn}{\sqrt8},\qquad
+ \ket{\psi_D}=P_{1/2}\ket{\psi_0}=\ket{\psi_0}-\ket{\psi_Q}.
+\]
+两部分的模平方分别是 $1/4$ 和 $3/4$。写 $\alpha=3Jt/(4\hbar)$，$g=\ee^{-i\alpha}$，$h=\ee^{i\alpha}$，按第 \go{4} 页能谱演化，
+\result{\ket{\psi(t)}=g\ket{\psi_Q}+h\ket{\psi_D}
+      =h\ket{\psi_0}+(g-h)\frac{\allup+\alldn}{\sqrt8}.}
+\tpc{按第一个箭头分组，计算 $\av{\bs_1\otimes I_2\otimes I_3}_t$}
+令 $C_{\sigma k}=\br{\sigma,k}{\psi(t)}$，$\sigma$ 标记粒子 1，$k$ 标记粒子 2、3。表内为 $\sqrt8\,C_{\sigma k}$。
+\begin{grid}{X*{4}{C{.13\linewidth}}}
+\bld{粒子 1 \quad / \quad 粒子 2、3} & $\uu$ & $\ud$ & $\du$ & $\ddn$\\\midrule
+$\ket{\up}$ & $g$ & $w^2 h$ & $w h$ & $h$\\
+$\ket{\dn}$ & $h$ & $w^2 h$ & $w h$ & $g$\\
+\end{grid}
+两行概率各为 $1/2$，故 $\av{S_{1z}}_t=0$。$S_{1+}=\hbar\ket{\up}\bra{\dn}\otimes I_2\otimes I_3$ 只翻转第一个箭头，故
+\[
+ \frac{\av{S_{1+}}_t}{\hbar}=\sum_k C_{\up k}^*C_{\dn k}
+ =\frac{g^*h+1+1+h^*g}{8}=\frac{1+\cos(2\alpha)}4 .
+\]
+由 $S_{1+}=S_{1x}+iS_{1y}$，取实部和虚部，得到
+\result{\av{\bs_1}_t=\frac{\hbar}{4}\left[1+\cos\!\left(\frac{3Jt}{2\hbar}\right)\right]\bm e_x.}
+\hint{$t=0$ 时恢复 $\hbar\bm e_x/2$。两能量分量的相对相位以 $\Delta E/\hbar=3J/(2\hbar)$ 的角频率变化。}
+
+\pg{6}{(e) \quad SCALAR CHIRALITY \qquad 交换算符法}
+{标量手征项的守恒量与本征态}
+{合订讲义第 229 页 \psep 式 (5.188)--(5.189) \psep 第五章第 4 题 (e)}
+\compactmath
+本问取 $\Hc=\kappa\,\bs_1\cdot(\bs_2\times\bs_3)/\hbar^3$，$\kappa\in\mathbb R$。固定叉积顺序为 $2,3$。
+\tpc{把标量三重积写成两次交换的对易子}
+记 $P_{ij}$ 为交换第 $i,j$ 个自旋的算符。$\bs_i\cdot\bs_j=(\bs_{ij}^{\,2}-\bs_i^{\,2}-\bs_j^{\,2})/2$
+在三重态和单重态上分别取 $\hbar^2/4$ 和 $-3\hbar^2/4$，对应交换本征值 $+1,-1$，故
+\[
+ P_{ij}=\frac{2}{\hbar^2}\bs_i\cdot\bs_j+\frac12 I .
+\]
+不同粒子的算符对易，只有共用的粒子 2 贡献对易子。最后一步交换求和指标 $b,c$，
+\[
+ \begin{aligned}
+ [\bs_1\cdot\bs_2,\bs_2\cdot\bs_3]
+ &=\sum_{a,b} S_{1a}[S_{2a},S_{2b}]S_{3b}
+   =i\hbar\sum_{a,b,c}\epsilon_{abc} S_{1a}S_{2c}S_{3b}\\
+ &=-i\hbar\,\bs_1\cdot(\bs_2\times\bs_3).
+ \end{aligned}
+\]
+故 $\Hc=(i\kappa/4)[P_{12},P_{23}]$。任意交换只重排 $\bs_1+\bs_2+\bs_3$ 中的项，故
+$[P_{ij},S_a]=0$，进而 $[\Hc,S_a]=0$ 对 $a=x,y,z$ 均成立。于是 $\bs$ 和 $\bs^2$ 守恒。
+\tpc{固定 $s,M$，计算两个二重态之间的矩阵元}
+四重态完全对称，$P_{12}\ket{Q_M}=P_{23}\ket{Q_M}=\ket{Q_M}$，所以 $\Hc\ket{Q_M}=0$。
+对 $s=\oh,\ M=+\oh$，按 $(\sone,\stwo,\sthree)$ 排列坐标。由第 \go{4} 页，
+\[
+ A_+=\frac{(0,1,-1)^{\mathsf T}}{\sqrt2},\qquad B_+=\frac{(2,-1,-1)^{\mathsf T}}{\sqrt6}.
+\]
+交换第 2、3 个箭头会互换前两个坐标。把得到的向量投影回 $(\ket{A_+},\ket{B_+})$，两列分别为
+\[
+ \begin{aligned}
+ P_{23}\ket{A_+}&\ \longleftrightarrow\ (1,0,-1)^{\mathsf T}/\sqrt2
+ &\quad &\Rightarrow\quad \tfrac12\ket{A_+}+\tfrac{\sqrt3}{2}\ket{B_+},\\
+ P_{23}\ket{B_+}&\ \longleftrightarrow\ (-1,2,-1)^{\mathsf T}/\sqrt6
+ &&\Rightarrow\quad \tfrac{\sqrt3}{2}\ket{A_+}-\tfrac12\ket{B_+}.
+ \end{aligned}
+\]
+例如，第 1 列的下方元素是
+\[
+ \mel{B_+}{P_{23}}{A_+}
+ =\frac{(2,-1,-1)\cdot(1,0,-1)}{\sqrt6\sqrt2}=\frac{\sqrt3}{2}.
+\]
+$P_{12}$ 按 $s_{12}=0,1$ 分别给 $-1,+1$。又因 $[P_{ij},S_-]=0$，对 $M=-\oh$ 得到相同的矩阵。
+\[
+ P_{12}=\vv{-1&0\\0&1},\quad
+ P_{23}=\frac12\vv{1&\sqrt3\\\sqrt3&-1},\quad
+ \Hc=\frac{i\kappa}{4}[P_{12},P_{23}]
+     =\frac{\sqrt3\kappa}{4}\vv{0&-i\\i&0}.
+\]
+\tpc{归一化本征基与能谱}
+取 $\mu=+,-$ 分别标记 $M=+\oh,-\oh$，再取 $\eta=\pm1$ 标记两个手征本征值。
+由 $\sigma_y(1,i\eta)^{\mathsf T}=\eta(1,i\eta)^{\mathsf T}$ 得
+\result{\ket{\chi_{\eta,\mu}}=\frac{\ket{A_\mu}+i\eta\ket{B_\mu}}{\sqrt2},
+       \qquad E_{\eta}=\eta\,\frac{\sqrt3\kappa}{4},
+       \qquad E(Q_M)=0.}
+$\kappa\ne0$ 时，两条手征分支各有 2 个态，加上零能的 4 个 $\ket{Q_M}$，共 8 个正交归一态。
+$\kappa=0$ 时整个八维空间的能量均为零。
+% When included in the collection, return to the next question.
+\ifdefined\ChFiveCollectionTitle\endinput\fi
+\end{document}

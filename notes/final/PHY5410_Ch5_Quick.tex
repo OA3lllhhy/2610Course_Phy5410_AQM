@@ -1,0 +1,124 @@
+% !TeX program = xelatex
+\input{style}
+\geometry{left=13mm,right=13mm,top=15mm,bottom=14mm,headheight=13pt,headsep=4mm,footskip=8mm}
+\hypersetup{pdftitle={第五章 角动量算符运算结果},pdfauthor={PHY5410}}
+\fancyhf{}\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\sffamily\color{ink}\bfseries\fontsize{9.2}{11}\selectfont PHY5410 \quad {\color{jade}/} \quad ADVANCED QUANTUM MECHANICS}
+\fancyhead[R]{\sffamily\bfseries\small\color{jade}第五章 \quad 角动量}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\sect}[2]{\par\noindent{\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{ink}{\color{jade}#1}\enspace #2}\par\nobreak\vspace{4pt}}
+\newcommand{\highlight}[1]{\par\begingroup\setlength{\fboxsep}{6pt}\noindent\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{ink}#1}}\par\endgroup}
+\newcommand{\rowname}[1]{\textsf{\bfseries\color{ink}#1}}
+\newcommand{\eqn}[1]{\par\noindent\makebox[\linewidth][c]{$\displaystyle #1$}\par}
+\newsavebox{\colA}
+\newsavebox{\colB}
+\newlength{\colw}
+\setlength{\colw}{\dimexpr(\textwidth-9mm)/2\relax}
+\begin{document}
+\color{coal}
+\fontsize{11.9}{16.8}\selectfont
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\jot}{5.5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont 角动量算符运算结果}\hfill{\sffamily\color{muted}\small ANGULAR MOMENTUM}\par
+\vspace{15pt}
+\begin{lrbox}{\colA}\begin{minipage}[t]{\colw}
+\sect{01}{任意角动量 $J$}
+对 $J,L,S$ 均适用。简记 $\ket m=\ket{j,m}$，定义
+\par\vspace{5pt}
+\eqn{\begin{aligned}
+C_+&=\sqrt{(j-m)(j+m+1)},\\
+C_-&=\sqrt{(j+m)(j-m+1)}.
+\end{aligned}}
+\vspace{7pt}
+{\renewcommand{\arraystretch}{1.77}
+\begin{tabular*}{\linewidth}{@{\hspace{3pt}\extracolsep{\fill}}cl@{\hspace{6pt}}}
+\toprule
+\rowname{算符} & \rowname{作用在 $\ket{j,m}$ 上的结果}\\
+\midrule
+$J^2$ & $\hbar^2j(j+1)\ket m$\\
+$J_z$ & $\hbar m\ket m$\\
+$J_z^2$ & $\hbar^2m^2\ket m$\\
+$J_+$ & $\hbar C_+\ket{m+1}$\\
+$J_-$ & $\hbar C_-\ket{m-1}$\\
+$J_x$ & $\frac{\hbar}{2}\big(C_+\ket{m+1}+C_-\ket{m-1}\big)$\\
+$J_y$ & $\frac{\hbar}{2i}\big(C_+\ket{m+1}-C_-\ket{m-1}\big)$\\
+$J_+J_-$ & $\hbar^2(j+m)(j-m+1)\ket m$\\
+$J_-J_+$ & $\hbar^2(j-m)(j+m+1)\ket m$\\
+\bottomrule
+\end{tabular*}\par}
+\vspace{8pt}
+\highlight{\bld{端点}\qquad $J_+\ket{j,j}=J_-\ket{j,-j}=0$}
+\vspace{25pt}
+\sect{02}{对易关系}
+\vspace{4pt}
+\eqn{\begin{aligned}
+[J_x,J_y]&=i\hbar J_z,\\
+[J_y,J_z]&=i\hbar J_x,\\
+[J_z,J_x]&=i\hbar J_y,\\[2pt]
+[J^2,J_i]&=0,\\
+[J^2,J_\pm]&=0,\\[2pt]
+[J_z,J_\pm]&=\pm\hbar J_\pm,\\
+[J_+,J_-]&=2\hbar J_z.
+\end{aligned}}
+\vspace{13pt}
+\highlight{$\displaystyle\begin{aligned}
+J_+J_-&=J^2-J_z^2\mathbin{\color{rust}+}\hbar J_z,\\
+J_-J_+&=J^2-J_z^2\mathbin{\color{rust}-}\hbar J_z.
+\end{aligned}$}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\colB}\begin{minipage}[t]{\colw}
+\sect{03}{单个自旋 $\tfrac12$}
+{\renewcommand{\arraystretch}{1.62}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc}
+\toprule
+\rowname{算符} & $\ket\up$ & $\ket\dn$\\
+\midrule
+$S_x$ & $\frac{\hbar}2\ket\dn$ & $\frac{\hbar}2\ket\up$\\
+$S_y$ & $\frac{i\hbar}2\ket\dn$ & $-\frac{i\hbar}2\ket\up$\\
+$S_z$ & $\frac{\hbar}2\ket\up$ & $-\frac{\hbar}2\ket\dn$\\
+$S_+$ & $0$ & $\hbar\ket\up$\\
+$S_-$ & $\hbar\ket\dn$ & $0$\\
+$S^2$ & $\frac34\hbar^2\ket\up$ & $\frac34\hbar^2\ket\dn$\\
+\bottomrule
+\end{tabular*}\par}
+\vspace{7pt}
+\eqn{S_x^2=S_y^2=S_z^2=\frac{\hbar^2}4 I,\qquad S_+^2=S_-^2=0.}
+\vspace{21pt}
+\sect{04}{两个自旋 $\tfrac12$}
+\eqn{\begin{aligned}
+A&=\uu,\qquad &B&=\ud,\\
+C&=\du, &D&=\ddn .
+\end{aligned}}
+\vspace{4pt}
+{\renewcommand{\arraystretch}{1.42}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc}
+\toprule
+\rowname{输入态} & $S_z/\hbar$ & $S_+/\hbar$ & $S_-/\hbar$ & $S^2/\hbar^2$\\
+\midrule
+$A$ & $A$ & $0$ & $B+C$ & $2A$\\
+$B$ & $0$ & $A$ & $D$ & $B+C$\\
+$C$ & $0$ & $A$ & $D$ & $B+C$\\
+$D$ & $-D$ & $B+C$ & $0$ & $2D$\\
+\bottomrule
+\end{tabular*}\par}
+\vspace{7pt}
+\highlight{$\begin{aligned}
+S_z\ud&=0,\\
+S^2\ud&=\hbar^2(\ud+\du).
+\end{aligned}$\par\vspace{3pt}
+\small 总投影为零，并不能推出总自旋为零。}
+\vspace{21pt}
+\sect{05}{角动量相加}
+\eqn{\bj=\bj_1+\bj_2,\qquad J_\pm=J_{1\pm}+J_{2\pm}.}
+\vspace{6pt}
+\eqn{\begin{aligned}
+J^2={}&J_1^2+J_2^2+2J_{1z}J_{2z}\\
+&+J_{1+}J_{2-}+J_{1-}J_{2+}.
+\end{aligned}}
+\vspace{6pt}
+\highlight{$\displaystyle\bj_1\cdot\bj_2=\frac12(J^2-J_1^2-J_2^2)$}
+\end{minipage}\end{lrbox}
+\typeout{HEIGHT LEFT \the\dimexpr\ht\colA+\dp\colA\relax RIGHT \the\dimexpr\ht\colB+\dp\colB\relax TOTAL \the\textheight}
+\noindent\usebox{\colA}\hfill\usebox{\colB}\par
+\end{document}

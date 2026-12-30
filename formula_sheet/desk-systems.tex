@@ -1,0 +1,165 @@
+% !TeX root = PHY5410_Desk.tex
+\topline{全同粒子与二次量子化}{FOCK SPACE \& HUBBARD}{第 2 章}
+\pair{
+\itemhead{置换、计数与归一化}{L92\enspace L97\enspace L120\enspace R34}
+$N$ 个粒子、$d$ 个正交归一单粒子模式，含自旋标签。交换粒子只换槽位，模式占据数不变。对称化投影为
+\[
+ \mathcal P_\pm=\frac1{N!}\sum_{\pi}\chi_\pm(\pi)U_\pi,\qquad
+ \chi_+=1,\quad \chi_-=\mathrm{sgn}\,\pi .
+\]
+投影后除以范数。玻色子对全部 $N!$ 项求和时，重复排列给分母 $\sqrt{N!\prod_i n_i!}$。费米子轨道互异时用 Slater 行列式除 $\sqrt{N!}$，有重复则为零。
+\[
+ \dim\mathcal H_N^B=\binom{N+d-1}N,\qquad
+ \dim\mathcal H_N^F=\binom dN .
+\]
+可区分时维数 $d^N$。费米子放开 $N$ 后总维数 $2^d$。
+
+\itemhead{占据态与费米符号}{L101\enspace L102\enspace L122\enspace R31}
+按 $1,2,\ldots,d$ 排列 $\prod_j(a_j^\dagger)^{n_j}\ket0/\sqrt{\prod_j n_j!}$。玻色 $[b_i,b_j^\dagger]=\delta_{ij}$，费米 $\{c_i,c_j^\dagger\}=\delta_{ij}$。同类产生算符之间对应的括号为零。
+\[
+ \begin{array}{c|cc}
+ \text{第 }j\text{ 模} & n_j\to n_j-1&n_j\to n_j+1\\\hline
+ b&\sqrt{n_j}&\sqrt{n_j+1}\\
+ c&(-1)^{N_{<j}}n_j&(-1)^{N_{<j}}(1-n_j)
+ \end{array}
+\]
+$N_{<j}=\sum_{k<j}n_k$。\care{从右往左，每步更新占据}。
+\[
+ c_3^\dagger c_1\ket{110}=c_3^\dagger c_2^\dagger\ket0=-\ket{011},
+ \qquad c_2^\dagger c_1\ket{110}=0 .
+\]
+
+\itemhead{换模式与场算符}{L104\enspace L105\enspace L176\enspace R35}
+若 $\ket{\alpha}=\sum_i u_{i\alpha}\ket i$，则 $d_\alpha^\dagger=\sum_i u_{i\alpha}a_i^\dagger$，$\bm d=u^\dagger\bm a$。因此 $\bm a^\dagger h\bm a=\bm d^\dagger(u^\dagger hu)\bm d$。选 $h$ 本征矢作列，对角化后按统计填能级。
+\[
+ \Psi(x)=\sum_i\phi_i(x)a_i,\qquad n(x)=\Psi^\dagger(x)\Psi(x).
+\]
+一体密度矩阵 $\rho^{(1)}_{ij}=\av{a_j^\dagger a_i}$，迹为 $\av N$。只差一次搬运的态可由一体算符干涉。$\ket{20}$ 与 $\ket{02}$ 的相位需测 $(b_1^\dagger)^2 b_2^2$ 的实部或虚部。
+
+\itemhead{双模配对态}{L111\enspace L113\enspace L119\enspace R33}
+\[
+ \ket{\psi_B}=\sqrt{1-|z|^2}\sum_{n\ge0}z^n\ket{n,n},\quad |z|<1 ,
+\]
+\[
+ \ket{\psi_F}=(\ket{00}+z\ket{11})/\sqrt{1+|z|^2}.
+\]
+对各自的态有 $a_1\ket\psi=za_2^\dagger\ket\psi$，而 $a_2\ket\psi=\pm za_1^\dagger\ket\psi$。下号来自费米算符跨过 $c_1^\dagger$。
+
+\itemhead{平衡分束器}{L121\enspace R35}
+每个输入端一粒子，内部纯态重叠 $s$。分居两端的概率 $P_{11}=(1\mp|s|^2)/2$，上号玻色，下号费米。独立混合内态换成 $|s|^2\to\tr(\rho_1\rho_2)$。
+}{
+\itemhead{双线性对易与守恒量}{L117\enspace L224\enspace R29\enspace R31}
+令 $E_{ij}=a_i^\dagger a_j$。玻色和费米在双线性算符之间都用普通对易子，四次项抵消。
+\[
+ \begin{aligned}
+ [E_{ij},E_{kl}]&=\delta_{jk}E_{il}-\delta_{il}E_{kj},\\
+ [a^\dagger A a,a^\dagger B a]&=a^\dagger[A,B]a .
+ \end{aligned}
+\]
+$[N,a_i^\dagger]=a_i^\dagger$，$[N,a_i]=-a_i$。若有配对项，$N$ 可变 $\pm2$，仍可按 $(-1)^N$ 分块。
+\par\hi{Schwinger 双模} 无量纲 $s_i=b^\dagger\sigma_i b/2$，$s_+=b_1^\dagger b_2$，$s_z=(n_1-n_2)/2$。给定 $N$ 时 $j=N/2$，$m=(n_1-n_2)/2$，$s^2=j(j+1)$。
+
+\itemhead{双模玻色子，先认相互作用}{M5\enspace L117\enspace L118\enspace R30}
+$T=b_1^\dagger b_2+b_2^\dagger b_1$。取 $N=2$，按 $\ket{20},\ket{11},\ket{02}$ 排列。跃迁到双占的系数为 $\sqrt2$。
+\[
+ H=-tT+\tfrac U2\sum_i n_i(n_i-1)+Vn_1n_2 ,
+\]
+\[
+ H=\mat{U&-\sqrt2t&0\\-\sqrt2t&V&-\sqrt2t\\0&-\sqrt2t&U}.
+\]
+令 $D_\pm=(\ket{20}\pm\ket{02})/\sqrt2$。$D_-$ 能量 $U$，在 $(D_+,\ket{11})$ 上只剩 $\sm{U&-2t\\-2t&V}$。
+\[
+ E_\pm=\tfrac12\big[U+V\pm\sqrt{(U-V)^2+16t^2}\big].
+\]
+\hi{只含同格排斥} 取 $V=0$。若 $U=V$，任意 $N$ 下相互作用都是常数。取 $b_\pm=(b_1\pm b_2)/\sqrt2$，
+\[
+ E=-t(n_+-n_-)+UN(N-1)/2 .
+\]
+
+\itemhead{电子 Hubbard 与配对对称性}{F3\enspace L119\enspace R32}
+二分格实跃迁只连异子格，$\epsilon_i=\pm1$ 交错。令 $c_i$ 为两自旋湮灭列，$n_i=n_{i\up}+n_{i\dn}$，
+\[
+ H=-t\sum_{\av{ij}}(c_i^\dagger c_j+c_j^\dagger c_i)+U\sum_i n_{i\up}n_{i\dn}.
+\]
+$n_{i\up}n_{i\dn}=n_i(n_i-1)/2$，故全局 $c_i\to u c_i$，$u\in U(2)$ 保持 $H$。总自旋与 $N$ 守恒。
+\[
+ \eta^+=\sum_i\epsilon_i c_{i\up}^\dagger c_{i\dn}^\dagger,\quad
+ \eta^-=(\eta^+)^\dagger,\quad \eta^z=\tfrac12\sum_i(n_i-1).
+\]
+$[\eta^+,\eta^-]=2\eta^z$。每条键上 $\epsilon_i+\epsilon_j=0$，故跃迁项贡献零。双占多付 $U$，粒子数多 2，故
+\[
+ [H,\eta^\pm]=\pm U\eta^\pm,\quad [H-UN/2,\eta^\pm]=0 .
+\]
+自旋只在单占态上非平凡，赝自旋只混合空态和双占态，两套生成元对易。写配对守恒前，检查哈密顿量里有没有 $-UN/2$。
+}
+\finishpage{两站点两电子}{\numref{R33}\enspace 三重态能量为零，单重态与对称双占的块为 $\sm{0&-2t\\-2t&U}$。$U\gg|t|$ 时单重态降低约 $4t^2/U$。}
+
+\topline{时间演化与对称性}{DYNAMICS \& SYMMETRY}{第 3、4 章}
+\pair{
+\itemhead{演化算符与绘景}{L127\enspace L131\enspace L156\enspace R26}
+$t\ge t_0$ 时，$U(t,t_0)=\mathcal T\exp[-\frac i\hbar\int_{t_0}^t H(u)\dd u]$。不同时刻的 $H$ 两两对易时可去掉 $\mathcal T$。分段演化\hi{晚时在左}，逆演化 $U(t_0,t)=U^\dagger(t,t_0)$。
+\[
+ O_H=U^\dagger O_SU,\qquad
+ \dot O_H=U^\dagger\!\left(\partial_t O_S+\tfrac i\hbar[H,O_S]\right)U.
+\]
+脉冲 $H=K\delta(t-t_p)$ 给 $U_p=e^{-iK/\hbar}$。每周期在 $(n+\half)T$ 加 $K=-hZ$，跳点外从零到 $t$ 的有向次数 $N=\lfloor t/T+\half\rfloor$，总脉冲因子 $e^{ihNZ/\hbar}$。
+\par\hi{两态振荡} 初态对两个能量本征态的权重为 $\cos^2\theta,\sin^2\theta$，先加各自的相位振幅，再取模方。
+\[
+ P_{\rm stay}=1-\sin^2(2\theta)\sin^2[(E_2-E_1)t/(2\hbar)].
+\]
+
+\itemhead{相干态与突然加力}{L111\enspace L156\enspace L158\enspace R25}
+$D(z)=e^{za^\dagger-z^*a}$，$D^\dagger aD=a+z$，$DaD^\dagger=a-z$。
+\[
+ \ket z=D(z)\ket0=e^{-|z|^2/2}\sum_{n\ge0}\frac{z^n}{\sqrt{n!}}\ket n,\quad a\ket z=z\ket z.
+\]
+$|\br z{z'}|^2=e^{-|z-z'|^2}$，$N$ 呈泊松分布，均值和方差均为 $|z|^2$。$x_0=\sqrt{\hbar/(2m\omega)}$，$p_0=m\omega x_0$，
+\[
+ \av x=2x_0\Re z(t),\qquad \av p=2p_0\Im z(t).
+\]
+\hi{移动初态} $\ket z$ 在 $H_0$ 下变成 $e^{-i\omega t/2}\ket{ze^{-i\omega t}}$。若在 $DH_0D^\dagger$ 下，$\ket z$ 是本征态，均值固定。
+\par\hi{移动势阱} 从原 $\ket0$ 突加 $-fx$，则 $z(t)=\frac{fx_0}{\hbar\omega}(1-e^{-i\omega t})$。验 $\av{p(0)}=0$，$\dd\av p/\dd t|_0=f$。
+
+\itemhead{绝热相位与规范}{L147\enspace L150\enspace L159\enspace R27}
+孤立非简并能级，缓慢光滑变化，检查 $m\ne n$ 时 $\hbar|\mel m{\dot H}n|/|E_m-E_n|^2\ll1$。闭路回到初始射线，末态相位为 $-\int E_n\dd t/\hbar+\gamma_n$。
+\[
+ A=i\bra n\dd\ket n,\quad
+ \gamma_n=\int_C A+\arg\br{n(0)}{n(T)} .
+\]
+$\ket n\to e^{i\chi}\ket n$ 时 $A\to A-\dd\chi$，端点项补偿。若 $H=-\hbar\omega_B\nn\cdot\sig/2$，$\omega_B>0$，沿场态能量较低，北极规范下 $A_\phi=-\sin^2(\theta/2)$。故 $\gamma_+=-\Omega_C/2$，反向支取反。$\Omega_C$ 为有向立体角。
+
+\itemhead{传播子与路径积分}{L135\enspace L145\enspace L159\enspace R28}
+在 $\mel{x'}{U(\tau)}{x}$ 中插动量完备关系，配方做高斯积分。一维自由粒子在 $\tau>0$ 时
+\[
+ K_0(x',x;\tau)=\sqrt{\frac{m}{2\pi i\hbar\tau}}\,
+ e^{im(x'-x)^2/(2\hbar\tau)} .
+\]
+短时间片再乘 $e^{-iV(x)\Delta t/\hbar}$，插位置完备关系做卷积，累积相位为 $S[x]/\hbar$。推迟核 $\Theta(\tau)K_0$ 满足的薛定谔方程右侧多 $i\hbar\delta(\tau)\delta(x'-x)$。
+}{
+\itemhead{证明守恒或简并}{L165\enspace L177\enspace L188\enspace R24}
+$U(\epsilon)=e^{-i\epsilon G/\hbar}$。微分 $U^\dagger U=I$ 和 $[U,H]=0$，得 $G=i\hbar U'(0)$ 自伴且 $[G,H]=0$。若显含时，还要验左栏 $\dot G_H=0$。
+\par\hi{共同本征基} 有限维厄米 $A,B$ 对易。由 $A(B\ket a)=aB\ket a$ 知每个 $A$ 本征空间在 $B$ 下不变，在各空间内单独对角化 $B$ 即可。
+\par\hi{两个线性对称} $[H,X]=[H,Y]=0$。若 $[X,Y]\ne0$，则至少一个能级简并，否则两者在能量基都对角。若另有 $X^2=Y^2=I$ 且 $XY=-YX$，则 $Y$ 在每个能量空间内把 $X=\pm1$ 两部分一一互换，每级偶重。
+
+\itemhead{宇称、反演与 Bloch 态}{L163\enspace L179\enspace L181\enspace R23}
+\hi{选择定则} $[G,O]=qO$ 时夹在 $\bra f,\ket i$ 间。若矩阵元非零，则 $g_f-g_i=q$。对宇称，须 $\pi_f\pi_O\pi_i=+1$。位置、动量为奇，$\bm L,\svec$ 为偶，故 $\svec\cdot\bm p$ 为奇。
+\par\hi{时间反演} 反幺正 $\Theta$ 令 $i\to-i$。实势无自旋取复共轭，非简并态可取实。若 $[H,\Theta]=0$ 且 $\Theta^2=-I$，则任一能量本征态 $\ket\psi$ 与 $\Theta\ket\psi$ 同能正交。
+\par\hi{晶格平移} $T_a\psi(x)=\psi(x-a)=e^{-ika}\psi(x)$，故 $\psi(x)=e^{ikx}u_k(x)$，$u_k(x+a)=u_k(x)$，$k$ 模 $2\pi/a$。
+
+\itemhead{耦合振子与简并计数}{L187\enspace L188\enspace R21\enspace R22}
+若 $2V/(m\omega^2)=A(x^2+y^2)+2Bxy$，$A>|B|$，取 $(x\pm y)/\sqrt2$ 为新坐标，动量同转。频率 $\omega_\pm=\omega\sqrt{A\pm B}$，各模基态方差 $\hbar/(2m\omega_\pm)$。
+\par PS4 取 $(A,B)=(5,4)$，有 $E=\hbar\omega(N+2)$，$N=3n_++n_-$，$g_N=\lfloor N/3\rfloor+1$。此时 $[H,a_+^\dagger a_-^3]=0$。基态为零均值高斯，令 $u=\hbar/(m\omega)$，$a=\av{x^2}=\av{y^2}=u/3$，$b=\av{xy}=-u/6$，则 $\av{x^4}=3a^2$，$\av{x^3y}=3ab$，$\av{x^2y^2}=a^2+2b^2$。
+\par\hi{等频 $d$ 维} $N=\sum_i n_i$，$E=\hbar\omega(N+d/2)$，$g_N=\binom{N+d-1}{d-1}$。$\bm a\to u^\dagger\bm a$ 保持对易关系和总数，故模对称为 $U(d)$，有 $d^2$ 个实参数，空间正旋转子群 $SO(d)$ 有 $d(d-1)/2$ 个。
+\[
+ U(2)\ni e^{i\alpha}\mat{e^{i\beta}\cos\theta&e^{i\gamma}\sin\theta\\
+ -e^{-i\gamma}\sin\theta&e^{-i\beta}\cos\theta}.
+\]
+
+\itemhead{粒子空穴变换}{L187\enspace R23}
+若 $Cf_iC^\dagger=f_{\pi(i)}^\dagger$，则 $n_i\to1-n_{\pi(i)}$。例如
+\[
+ H=V(n_3+n_4-n_1-n_2).
+\]
+原位置取空穴使 $H\to-H$，再交换两组使 $H\to H$。全 Fock 空间中 $E/V=-2,-1,0,1,2$ 的简并度为 $1,4,6,4,1$。固定两粒子则只剩 $-2,0,2$，简并度 $1,4,1$。
+}
+\finishpage{Landau}{\numref{L157}\enspace \numref{R28}\enspace 对称规范、$qB>0$，$\bm\pi=\bm p-q\bm A$，$\bm Q=\bm p+q\bm A$。湮灭算符分别正比于 $\pi_x+i\pi_y$ 与 $Q_x-iQ_y$。}

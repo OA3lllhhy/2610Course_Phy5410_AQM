@@ -1,0 +1,186 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX from notes/final. Q4 supplies the shared preamble and pages 1--6.
+\newcommand{\ChFiveCollectionTitle}{PHY5410 第五章习题 4、5、9｜自旋耦合、测量与自旋轨道相互作用}
+\input{PHY5410_Ch5_Q4}
+
+\partmark{第五章 \enspace / \enspace 习题 5}{jade}
+\renewcommand{\footername}{Quiz 2 \enspace Q1\qquad}
+\pg{7}{CHAPTER 5 \quad / \quad PROBLEM 5 \qquad SPIN ADDITION AND MEASUREMENT}
+{只测第二个粒子的自旋分量}
+{合订讲义第 229 页（PDF 第 235 页）\psep 式 (5.190)--(5.191) \psep 第五章第 5 题}
+\compactmath
+两个自旋 $\oh$ 粒子处于归一化态，箭头均指 $z$ 方向。按粒子 $1,2$ 的顺序写成
+\[
+ \ket\psi=a\uu+b\ud+c\du+d\ddn,\qquad
+ |a|^2+|b|^2+|c|^2+|d|^2=1.
+\]
+\bld{求} 测量 $I_1\otimes S_{2y}$ 得到 $-\hbar/2$ 的概率。对粒子 1 的结果求和，允许 $a,b,c,d$ 为复数。
+
+\tpc{求粒子 2 沿 $y$ 轴的负投影态}
+在有序基 $(\ket{\up},\ket{\dn})$ 中，$S_y=\hbar\sigma_y/2$。令 $\ket{-y}=u\ket{\up}+v\ket{\dn}$，则
+\[
+ \vv{0&-i\\ i&0}\vv{u\\v}=-\vv{u\\v}
+ \quad\Longrightarrow\quad -iv=-u,\quad iu=-v
+ \quad\Longrightarrow\quad v=-iu .
+\]
+由 $|u|^2+|v|^2=1$，选 $u=1/\sqrt2$，取共轭转置得到
+\[
+ \ket{-y}=\frac{\ket{\up}-i\ket{\dn}}{\sqrt2},\qquad
+ \bra{-y}=\frac{\bra{\up}+i\bra{\dn}}{\sqrt2}.
+\]
+故 $\br{-y}{\up}=1/\sqrt2$，$\br{-y}{\dn}=i/\sqrt2$。振幅中的正号来自 bra 的复共轭。
+
+\tpc{投影到整个 $-\hbar/2$ 本征子空间}
+粒子 1 可以处于任意自旋态。对应的投影为 $\Pi_-=I_1\otimes\ket{-y}_2\bra{-y}_2$。先将初态按第一个箭头分组，
+\[
+ \ket\psi=\ket{\up}_1(a\ket{\up}_2+b\ket{\dn}_2)
+          +\ket{\dn}_1(c\ket{\up}_2+d\ket{\dn}_2).
+\]
+对第二个因子取内积，投影后得到
+\[
+ \Pi_-\ket\psi=
+ \frac{a+ib}{\sqrt2}\ket{\up}_1\ket{-y}_2+
+ \frac{c+id}{\sqrt2}\ket{\dn}_1\ket{-y}_2 .
+\]
+两项的第一个因子正交，求模平方时交叉项为零。同一分量内部的交叉项仍需保留，例如
+\[
+ |a+ib|^2=(a^*-ib^*)(a+ib)=|a|^2+|b|^2-2\operatorname{Im}(a^*b).
+\]
+对 $c+id$ 作相同展开，将两个正交分量的概率相加，再利用初态的归一化条件，得到
+\result{P\!\left(S_{2y}=-\frac{\hbar}{2}\right)
+ =\|\Pi_-\ket\psi\|^2
+ =\frac{|a+ib|^2+|c+id|^2}{2}
+ =\frac12-\operatorname{Im}(a^*b+c^*d).}
+
+\tpc{用两个确定结果检查相位}
+取粒子 1 向上，粒子 2 为 $\ket{-y}$。代入 $a=1/\sqrt2,\ b=-i/\sqrt2,\ c=d=0$，有 $a+ib=\sqrt2$，故 $P_-=1$。
+若改取 $\ket{+y}=(\ket{\up}+i\ket{\dn})/\sqrt2$，则 $b=i/\sqrt2$，有 $a+ib=0$，故 $P_-=0$。
+\notefoot{简并测量}{同一个粒子 1 分量内，先叠加粒子 2 的两个振幅。对粒子 1 的两个正交分量，再相加模平方。用 $I_1\otimes(I_2-\sigma_y)/2$ 计算同一投影也得到上述结果。}
+
+\partmark{第五章 \enspace / \enspace 习题 9}{jade}
+\renewcommand{\footername}{Spin--Orbit Coupling\qquad}
+\newcommand{\Hso}{H_{\mathrm{so}}}
+\newcommand{\pstate}[2]{\ket{#1,#2}_{\mathrm p}}
+\newcommand{\spinorbitref}{合订讲义第 230 页（PDF 第 236 页）\psep 式 (5.197)}
+\pg{8}{CHAPTER 5 \quad / \quad PROBLEM 9 \qquad (a)--(b) \quad SPIN--ORBIT COUPLING}
+{自旋与轨道角动量耦合的能谱}
+{\spinorbitref \psep 第五章第 9 题 (a)--(b)}
+\bx{fog}{题设}{轨道角动量量子数为 $\ell$，自旋量子数为 $s=\oh$，张量积按轨道、自旋的顺序排列。$\lambda$ 为非零实数，量纲为能量除以角动量平方。求能量和磁简并度，并说明旋转对称性保证的简并。}
+\tpc{(a) \quad 利用总角动量平方改写哈密顿量}
+\[
+ \Hso=\lambda\sum_{a=x,y,z} L_a\otimes S_a,\qquad
+ \bj=\bl\otimes I_{\rm spin}+I_{\rm orb}\otimes\bs .
+\]
+轨道与自旋算符作用在不同的因子上，交叉项 $ (L_a\otimes I)(I\otimes S_a)$ 与反向乘积都等于 $L_a\otimes S_a$。
+对三个分量平方求和，
+\[
+ \bj^2=\bl^2\otimes I_{\rm spin}+I_{\rm orb}\otimes\bs^2+2\sum_a L_a\otimes S_a.
+\]
+\result{\Hso=\frac{\lambda}{2}\big(\bj^2-\bl^2\otimes I_{\rm spin}-I_{\rm orb}\otimes\bs^2\big).}
+角动量相加要求 $|\ell-\oh|\le j\le\ell+\oh$，相邻允许值相差 1。故 $\ell>0$ 时 $j=\ell+\oh,\ell-\oh$；
+$\ell=0$ 时上下限均为 $\oh$，只有一组 $j=\oh$。
+\tpc{(b) \quad 固定 $\ell$ 求两支能量}
+在共同本征态 $\ket{\ell,\oh;j,M}$ 上，$\bj^2,\bl^2,\bs^2$ 的本征值分别为 $\hbar^2$ 乘以
+$j(j+1),\ell(\ell+1),3/4$。因此
+\[
+ E_j=\frac{\lambda\hbar^2}{2}
+       \left[j(j+1)-\ell(\ell+1)-\frac34\right].
+\]
+\begin{grid}{C{.17\linewidth}X C{.23\linewidth} C{.14\linewidth}}
+$j$ & $j(j+1)$ & \bld{能量 $E_j$} & \bld{维数 $2j+1$}\\\midrule
+$\ell+\oh$ & $(\ell+\oh)(\ell+\thh)=\ell^2+2\ell+\tfrac34$ & $\lambda\hbar^2\ell/2$ & $2\ell+2$\\
+$\ell-\oh$ & $(\ell-\oh)(\ell+\oh)=\ell^2-\tfrac14$ & $-\lambda\hbar^2(\ell+1)/2$ & $2\ell$\\
+\end{grid}
+第二行仅适用于 $\ell>0$。两支能量差为 $E_{\ell+1/2}-E_{\ell-1/2}=\lambda\hbar^2(2\ell+1)/2$。
+当 $\lambda>0$ 时，较小的 $j$ 能量较低。当 $\lambda<0$ 时，较大的 $j$ 能量较低。
+\tpc{同一个 $j$ 内的磁简并}
+$\bj^2,\bl^2,\bs^2$ 均与 $J_a$ 对易，故 $[\Hso,J_a]=0$。用 $J_\pm$ 改变 $M$ 时能量保持不变，旋转不变性保证给定 $j$ 的 $M=-j,\ldots,j$ 共 $2j+1$ 个态等能。不同 $j$ 的两支可有不同能量。
+\notefoot{维数与边界}{当 $\ell>0$，$(2\ell+2)+2\ell=2(2\ell+1)$，与轨道维数乘自旋维数相符。当 $\ell=0$，$E_{1/2}=0$，两个自旋态简并。}
+
+\pg{9}{(c) \quad HIGHEST WEIGHTS \qquad 轨道与自旋的积基}
+{轨道角动量为 1 时的两个最高权态}
+{合订讲义例 5.10（PDF 第 222 页）\psep 式 (5.137)、(5.197) \psep 第五章第 9 题 (c)}
+\compactmath
+固定 $\ell=1,\ s=\oh$。用带箭头的 $\pstate{m_\ell}{\sigma}=\ket{1,m_\ell}_{\rm orb}\otimes\ket{\sigma}_{\rm spin}$ 表示乘积态，
+用 $\ket{j,M}$ 表示耦合态。这里 $M=m_\ell+m_s$。按 $M$ 排列全部六个乘积态，
+\begin{grid}{C{.13\linewidth} C{.29\linewidth} X C{.15\linewidth}}
+$M$ & $(m_\ell,m_s)$ & \bld{乘积态} & \bld{可取的 $j$}\\\midrule
+$+\thh$ & $(1,+\oh)$ & $\pstate{1}{\up}$ & $\thh$\\
+$+\oh$ & $(0,+\oh),\ (1,-\oh)$ & $\pstate{0}{\up},\ \pstate{1}{\dn}$ & $\thh,\oh$\\
+$-\oh$ & $(-1,+\oh),\ (0,-\oh)$ & $\pstate{-1}{\up},\ \pstate{0}{\dn}$ & $\thh,\oh$\\
+$-\thh$ & $(-1,-\oh)$ & $\pstate{-1}{\dn}$ & $\thh$\\
+\end{grid}
+\tpc{四重态的最高权态与第一次降阶}
+总升降算符为 $J_\pm=L_\pm\otimes I+I\otimes S_\pm$。记 $K_\pm=J_\pm/\hbar$，则
+\[
+ K_\pm\ket{j,M}=\sqrt{(j\mp M)(j\pm M+1)}\ket{j,M\pm1}.
+\]
+最大投影 $M=3/2$ 只有一种取法。轨道和自旋各自都达到最高投影，故
+\[
+ \ket{\thh,\thh}=\pstate{1}{\up},\qquad K_+\pstate{1}{\up}=0.
+\]
+轨道项 $L_-/\hbar$ 将 $m_\ell=1$ 降到 $0$，系数是 $\sqrt{(1+1)(1-1+1)}=\sqrt2$。
+自旋项 $S_-/\hbar$ 将 $\ket\up$ 降到 $\ket\dn$，系数是 $\sqrt{(\oh+\oh)(\oh-\oh+1)}=1$。两项相加得到
+\[
+ \sqrt3\ket{\thh,\oh}=K_-\pstate{1}{\up}
+ =\sqrt2\pstate{0}{\up}+\pstate{1}{\dn}.
+\]
+\tpc{二重态的最高权态与相位选择}
+在同一个 $M=\oh$ 子空间中，设
+$\ket{\oh,\oh}=a\pstate{0}{\up}+b\pstate{1}{\dn}$。与刚得到的 $\ket{\thh,\oh}$ 正交并归一化，
+\[
+ \frac{\sqrt2a+b}{\sqrt3}=0,\qquad |a|^2+|b|^2=1 .
+\]
+按例 5.10 的相位约定，取最大 $m_\ell$ 分量的系数 $b>0$，得到 $a=-1/\sqrt3,\ b=\sqrt{2/3}$。
+\result{\ket{\oh,\oh}=\frac{-\pstate{0}{\up}+\sqrt2\pstate{1}{\dn}}{\sqrt3}.}
+分别作用 $K_+$，第一项升轨道，第二项升自旋。两项给同一乘积态，系数相消，
+\[
+ K_+\ket{\oh,\oh}
+ =\frac{-\sqrt2\pstate{1}{\up}+\sqrt2\pstate{1}{\up}}{\sqrt3}=0.
+\]
+\notefoot{最高权的检验}{对归一态，$K_+\ket\psi=0$ 且 $J_z\ket\psi=\hbar M\ket\psi$ 给出
+$\bj^2\ket\psi=(J_-J_++J_z^2+\hbar J_z)\ket\psi=\hbar^2 M(M+1)\ket\psi$。两支的 $j$ 分别为 $\thh,\oh$。}
+
+\pg{10}{(c) \quad LOWERING AND SPECTRUM \qquad 逐次作用总降算符}
+{完整的六个耦合态与能量}
+{\spinorbitref \psep 第五章第 9 题 (c) \psep 相位同例 5.10}
+\compactmath
+沿用第 \go{9} 页的积基。$K_-=J_-/\hbar$ 的轨道项将 $1\to0$ 或 $0\to-1$ 时都带系数 $\sqrt2$。
+自旋项将 $\up\to\dn$ 时带系数 1。任何分量降到下界后，再降一次就给零。
+\tpc{四重态 \quad 从 $M=+\oh$ 降至 $-\thh$}
+第 \go{9} 页已给出 $\ket{\thh,\oh}$。这一步总降阶系数为 $\sqrt{(\thh+\oh)(\thh-\oh+1)}=2$，所以
+\[
+ \begin{aligned}
+ 2\ket{\thh,-\oh}
+ &=\frac{\sqrt2 K_-\pstate{0}{\up}+K_-\pstate{1}{\dn}}{\sqrt3}\\
+ &=\frac{\sqrt2\big(\sqrt2\pstate{-1}{\up}+\pstate{0}{\dn}\big)+\sqrt2\pstate{0}{\dn}}{\sqrt3}\\
+ &=\frac{2\pstate{-1}{\up}+2\sqrt2\pstate{0}{\dn}}{\sqrt3}.
+ \end{aligned}
+\]
+再降一步，$\pstate{-1}{\up}$ 只能降自旋，$\pstate{0}{\dn}$ 只能降轨道，
+\[
+ \sqrt3\ket{\thh,-\thh}=K_-\ket{\thh,-\oh}
+ =\frac{\pstate{-1}{\dn}+2\pstate{-1}{\dn}}{\sqrt3}
+ =\sqrt3\pstate{-1}{\dn}.
+\]
+\tpc{二重态 \quad 从 $M=+\oh$ 降至 $-\oh$}
+此时总降阶系数为 1。保留第 \go{9} 页最高态的相位，逐项作用得到
+\[
+ \begin{aligned}
+ \ket{\oh,-\oh}=K_-\ket{\oh,\oh}
+ &=\frac{-\sqrt2\pstate{-1}{\up}-\pstate{0}{\dn}+2\pstate{0}{\dn}}{\sqrt3}
+ =\frac{-\sqrt2\pstate{-1}{\up}+\pstate{0}{\dn}}{\sqrt3}.
+ \end{aligned}
+\]
+\tpc{六个归一化本征态 \quad $\pstate{m_\ell}{\sigma}=\ket{1,m_\ell}_{\rm orb}\ket{\sigma}_{\rm spin}$}
+\begin{grid}{C{.10\linewidth}C{.12\linewidth} X C{.17\linewidth}}
+$j$ & $M$ & \bld{耦合态 $\ket{j,M}$ 的乘积基展开} & \bld{能量}\\\midrule
+$\thh$ & $+\thh$ & $\pstate{1}{\up}$ & $\lambda\hbar^2/2$\\
+$\thh$ & $+\oh$ & $(\sqrt2\pstate{0}{\up}+\pstate{1}{\dn})/\sqrt3$ & $\lambda\hbar^2/2$\\
+$\thh$ & $-\oh$ & $(\pstate{-1}{\up}+\sqrt2\pstate{0}{\dn})/\sqrt3$ & $\lambda\hbar^2/2$\\
+$\thh$ & $-\thh$ & $\pstate{-1}{\dn}$ & $\lambda\hbar^2/2$\\\midrule
+$\oh$ & $+\oh$ & $(-\pstate{0}{\up}+\sqrt2\pstate{1}{\dn})/\sqrt3$ & $-\lambda\hbar^2$\\
+$\oh$ & $-\oh$ & $(-\sqrt2\pstate{-1}{\up}+\pstate{0}{\dn})/\sqrt3$ & $-\lambda\hbar^2$\\
+\end{grid}
+\notefoot{与第 4 题对照}{将 $\ket{1,m_\ell}_{\rm orb}$ 换成前两自旋的 $\ket{1,m_{12}}_{12}$，将 $\ket{\sigma}_{\rm spin}$ 换成第三个自旋。上表前四行对应第 \go{4} 页的 $Q_M$，后两行对应第 \go{3} 页的 $B_\pm$。两题都在耦合 $1\otimes\oh$。}
+\end{document}

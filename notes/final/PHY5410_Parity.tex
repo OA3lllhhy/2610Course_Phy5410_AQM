@@ -1,0 +1,84 @@
+% !TeX program = xelatex
+\input{style}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\hypersetup{pdftitle={PHY5410 宇称不守恒｜三道开卷模拟题与逐步解答}}
+\renewcommand\go[1]{\hyperlink{page.#1}{\textsf{\bfseries\color{jade}#1}}}
+\renewcommand\footername{\hyperlink{page.1}{速查}\quad / \quad\hyperlink{page.2}{题一}\quad
+ / \quad\hyperlink{page.4}{题二}\quad / \quad\hyperlink{page.7}{题三}\quad / \quad\hyperlink{page.10}{综合}}
+\newcommand\checkleaf[1]{\ifnum\value{page}=#1\else\typeout{PAGINATION ALERT: #1 printed at \thepage}\fi}
+\newcommand\leehead[4]{\partmark{#2}{#3}\checkleaf{#1}\contentstyle\gdef\where{#4}}
+\renewcommand{\section}[1]{\refstepcounter{section}\pdfbookmark[0]{\thepage\space #1}{problem\thesection}%
+{\sffamily\bfseries\color{accent}\fontsize{17}{22}\selectfont #1}\par\vspace{2pt}}
+\newcommand{\submark}[2]{\checkleaf{#1}\pdfbookmark[1]{#1\space #2}{part#1}}
+\newcommand{\entry}[3]{\par\noindent{\color{#1}\rule[-1pt]{3.1pt}{11pt}}\enspace
+{\sffamily\bfseries\color{#1}\fontsize{12.4}{16}\selectfont #2}\hfill{\sffamily\small #3}\par\nobreak}
+\startguide
+\partmark{第 4--6 章 \quad / \quad 开卷速查}{jade}
+\pg{1}{PARITY VIOLATION \quad / \quad PRACTICE PROBLEMS}{宇称不守恒｜三道模拟题与逐步解答}{讲义 PDF 页码 = 印刷页码 + 6 \quad · \quad 点击数字或页脚跳转}
+\hint{纪念\href{https://tdllib.sjtu.edu.cn/info/1761/16782.htm}{李政道诞辰百年}与\href{https://doi.org/10.1103/PhysRev.104.254}{李政道、杨振宁论文发表七十周年}。题目和分值均为自拟，三题的参数独立定义。}
+\tpc{先认变换 \quad 空间反演把三个坐标同时取反}
+\begin{minipage}[c]{.425\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round]
+\foreach \x in {0,3.85}{
+ \draw[densely dashed,muted!65] (\x,-1.16) -- (\x,0);
+ \draw[->,jade,line width=1.25pt] (\x,0) -- (\x,1.32) node[above] {$\bm n$};
+ \fill[ink] (\x,0) circle (1.8pt);
+}
+\draw[->,ink,line width=1.25pt] (0,0) -- (1.16,.85) node[right] {$\bm p$};
+\draw[->,ink,line width=1.25pt] (3.85,0) -- (2.69,-.85) node[below] {$-\bm p$};
+\draw[rust,thick] (0,.56) arc (90:36.2:.56);
+\node[rust] at (.39,.79) {$\theta$};
+\draw[rust,thick] (3.85,.57) arc (90:216.2:.57);
+\node[rust] at (2.79,.45) {$\pi-\theta$};
+\draw[->,muted,thick] (1.37,0) -- (2.37,0) node[midway,above] {$P$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.565\linewidth}
+\begin{grid}{@{}Xl}
+\bld{算符或方向} & \bld{反演后}\\\midrule
+极矢量 $\bm r,\bm p$ & 变号\\
+轴矢量 $\bl,\bs,\bj,\sg$，极化轴 $\bm n$ & 不变\\
+标量 $\bl\cdot\bs,\ p^2$ & 不变\\
+赝标量 $\sg\cdot\bm p,\ \bm n\cdot\bm p$ & 变号\\
+\end{grid}
+\end{minipage}
+\par\vspace{4pt plus 1fil}
+\entry{jade}{01 \quad Polarized decay \quad 极化与角分布}{宇称证明 \go{2} \quad 计数与效率 \go{3}}
+令 $u=\cos\theta=\bm n\cdot\bm p/|\bm p|$。反演使 $u\to-u$。若初态在反演下不变且宇称守恒，$W(\theta)=W(\pi-\theta)$。对 $W=\dd\Gamma/\dd\Omega=C(1+Au)$，于是 $A=0$。只要求非负则 $|A|\le1$。
+\[
+ C=\frac{\Gamma}{4\pi},\qquad
+ \frac{W(0^\circ)-W(180^\circ)}{W(0^\circ)+W(180^\circ)}=A,\qquad
+ \frac{F-B}{F+B}=\frac A2\quad\text{（完整前后半球）}.
+\]
+\par\vspace{3pt plus 1fil}
+\entry{plum}{02 \quad Helicity \quad 螺旋度与总角动量}{题目 \go{4} \quad 对易子 \go{5} \quad 旋量 \go{6}}
+对 $H=p^2/(2m)+\lambda\sg\cdot\bm p$，$\bj=\bl+\bs$。动量与自旋共同旋转，故 $[J_i,H]=0$。反演只翻转动量，$P^\dagger H(\lambda)P=H(-\lambda)$。对 $p=|\bm p|>0$，
+\[
+ h=\frac{\sg\cdot\bm p}{p},\qquad h^2=\id,\qquad
+ E_\pm=\frac{p^2}{2m}\pm\lambda p,\qquad \Pi_\pm=\frac{\id\pm h}{2}.
+\]
+\par\vspace{3pt plus 1fil}
+\entry{rust}{03 \quad Odd perturbation \quad 奇宇称微扰}{选择定则 \go{7} \quad 展开 \go{8} \quad 简并 \go{9}}
+$P\ket n=\pi_n\ket n$，$P^\dagger VP=-V$，故 $(1+\pi_m\pi_n)V_{mn}=0$。
+目标能级孤立、非简并时，记 $\Delta_{nm}=E_n^{(0)}-E_m^{(0)}$，下式均为含 $\lambda$ 的实际修正。
+\[
+ \delta\ket n_{\text{一阶}}=\lambda\!\sum_{\pi_m=-\pi_n}
+ \frac{V_{mn}}{\Delta_{nm}}\ket m,\qquad
+ \delta E_{\text{一阶}}=0,\qquad
+ \delta E_{\text{二阶}}=\lambda^2\!\sum_{\pi_m=-\pi_n}
+ \frac{|V_{mn}|^2}{\Delta_{nm}} .
+\]
+\hot{分母为零时，先处理简并。}在整个简并空间内对角化 $V$ 的限制矩阵。异宇称态可在一阶劈裂。
+\par\bld{两态模型}\quad 取 $v=\mel eVo$、$\Delta=E_o^{(0)}-E_e^{(0)}\ge0$。精确能隙 $D=\sqrt{\Delta^2+4\lambda^2|v|^2}$。
+若 $D>0$，低能态测得奇宇称的概率为 $(1-\Delta/D)/2$。$\Delta=0$ 时能隙为 $2|\lambda v|$。
+\notefoot{综合变式 \quad 第 \go{10} 页}{相同 $j,M$ 的 $s$ 波和 $p$ 波如何混合？从 CG 系数推出角分布，解释为什么能移从二阶起，前后不对称却能在一阶出现。}
+\leehead{2}{01 \quad / \quad 极化核的衰变 \quad · \quad 20 分}{jade}{合订本第 173--174 页 \quad · \quad 例 4.12，式 (4.89)--(4.94) 与 Remark}
+\input{lee_wu}
+\leehead{4}{02 \quad / \quad 自旋与动量 \quad · \quad 25 分}{plum}{合订本第 173、192--193、204、216 页 \quad · \quad 第五章章末题 9}
+\input{lee_spin}
+\leehead{7}{03 \quad / \quad 定态微扰 \quad · \quad 25 分}{rust}{合订本第 174、232--240 页 \quad · \quad 式 (4.94)，例 6.1，第 6.1.3 节}
+\input{lee_pert}
+\input{lee_mix}
+\end{document}

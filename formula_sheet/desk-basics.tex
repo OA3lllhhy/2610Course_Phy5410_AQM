@@ -1,0 +1,190 @@
+% !TeX root = PHY5410_Desk.tex
+\topline{开卷快查}{OPERATOR TOOLKIT}{第 1 至 6 章}
+\pair{
+\itemhead{按题干找第一步}{题型索引\enspace R1\enspace R2}
+\route{1}{Gram / conjugation}{先写内积，或给指数加参数}
+\route{2}{discard / trace out}{分清忘记结果与丢掉子系统}
+\route{3}{Fock / hopping}{定模式顺序，再判粒子数守恒}
+\route{4}{evolution / symmetry}{先算对易子，找不变子空间}
+\route{5}{addition / singlet}{固定 $M$，用降阶和正交补}
+\route{6}{nematic / triangle}{换笛卡尔基，或先合前两粒子}
+\route{7}{energy shift / splitting}{检查目标能级是否简并}
+\route{8}{amplitude / rate}{找最短非零路径，再做积分}
+\hi{页码} 对应各册 PDF 阅读器。合订电子版可点页签和下列带字母的页码，附录页右上角可返回。
+\par\mbox{\numref{L7}\enspace 讲义合订本}\hfill\mbox{\numref{R1}\enspace 中文复习册}\par
+\mbox{\numref{F1}\enspace 25/26 T1 期末}\hfill\mbox{\numref{M1}\enspace 26/27 T1 期中}
+
+\itemhead{线性无关与非正交基}{L42\enspace L70\enspace R36}
+写 $\ket\psi=\sum_i c_i\ket{e_i}$，$G_{ij}=\br{e_i}{e_j}$。要证线性无关，证 $\|\psi\|^2=c^\dagger Gc>0$ 对一切 $c\ne0$ 成立。归一化时除以 $\sqrt{c^\dagger Gc}$。
+\[
+ \begin{aligned}
+ A\ket{e_j}=\sum_i M_{ij}\ket{e_i}&\ \Rightarrow\ Mc=\lambda c,\\
+ B_{ij}=\mel{e_i}A{e_j}&\ \Rightarrow\ Bc=\lambda Gc .
+ \end{aligned}
+\]
+$B=GM$。自伴条件 $M^\dagger G=GM$。基底完备时有
+\[
+ I=\sum_{ij}\ket{e_i}(G^{-1})_{ij}\bra{e_j}.
+\]
+\hi{三态等重叠} 归一、两两内积实数 $s$，则
+\[
+ c^\dagger Gc=(1-s)\sum_i|c_i|^2+s\Big|\sum_i c_i\Big|^2 .
+\]
+全同方向的本征值 $1+2s$，正交补为 $1-s$。故 $-\half<s<1$ 时独立。$s=\half$ 时 $(1,1,1)^T$ 除 $\sqrt6$。
+
+\itemhead{换基、直和与张量积}{L32\enspace L42\enspace L47}
+两套正交归一基之间，\hi{新基用旧坐标按列排成 $U$}。
+\[
+ c'=U^\dagger c,\qquad A'=U^\dagger AU,\qquad A'_{ij}=\mel{u_i}A{u_j}.
+\]
+直和 $\mathcal H_A\oplus\mathcal H_B$ 的维数相加，复合系统 $\mathcal H_A\otimes\mathcal H_B$ 的维数相乘。局部算符写 $A\otimes I$ 和 $I\otimes B$，两者对易。若复合态的系数排成矩阵 $C_{ij}$，则 $U\otimes V$ 主动作用后 $C'=UCV^T$。
+
+\itemhead{常用对易子}{L44\enspace L46\enspace R37}
+由 $[x,p]=i\hbar I$ 和乘积法则逐项展开多项式，
+\[
+ [x,f(p)]=i\hbar f'(p),\qquad [p,g(x)]=-i\hbar g'(x).
+\]
+$\{A,B\}=0$ 时，若有共同本征矢，作用上去得 $2ab=0$。若 $B$ 可逆，$B\ket a$ 就是 $A$ 的 $-a$ 本征态。
+}{
+\itemhead{指数共轭与 BCH}{L45\enspace L71\enspace L156\enspace R37}
+\hi{微分法} 设 $F(t)=e^{tA}Be^{-tA}$，$F(0)=B$，
+\[
+ F'=[A,F],\quad F(t)=\sum_{n\ge0}\frac{t^n}{n!}\,\mathrm{ad}_A^n B ,
+\]
+其中 $\mathrm{ad}_A X=[A,X]$。先用 $[A,BC]=[A,B]C+B[A,C]$ 算两层，观察重复结构。
+\[
+ \begin{array}{c|l}
+ [A,B] & F(t)\\ \hline
+ uA+vB & B+\dfrac{e^{vt}-1}{v}(uA+vB)\\
+ C,\ [A,C]=0 & B+tC\\
+ B^2 & B(I-tB)^{-1}
+ \end{array}
+\]
+首行 $v=0$ 取极限。末行用 $[A,B^n]=nB^{n+1}$，按形式级数或在收敛域内求和。
+\par\hi{要求比系数} 找 $A^pBA^q$。直接乘指数得 $(-1)^q t^{p+q}/(p!q!)$。嵌套对易子展开为
+\[
+ \mathrm{ad}_A^n B=\sum_{k=0}^n(-1)^k\binom nk A^{n-k}BA^k .
+\]
+取 $n=p+q,\ k=q$，乘 $t^n/n!$ 即得同一系数。
+\par\care{合并指数} 若 $[A,B]$ 与二者均对易，才可直接用
+\[
+ e^Ae^B=e^{A+B+[A,B]/2}=e^Be^Ae^{[A,B]} .
+\]
+
+\itemhead{二阶厄米矩阵}{L72\enspace R38}
+$X=\sm{0&1\\1&0},\ Y=\sm{0&-i\\i&0},\ Z=\sm{1&0\\0&-1}$，记 $\sig=(X,Y,Z)$。$\sigma_i\sigma_j=\delta_{ij}I+i\epsilon_{ijk}\sigma_k$。
+\[
+ \begin{aligned}
+ H&=\mat{a&z\\z^*&d}=h_0I+\bm h\cdot\sig,\quad h_0=\tfrac{a+d}{2},\\
+ \bm h&=(\Re z,-\Im z,\tfrac{a-d}2),\qquad r=|\bm h|,\\
+ E_\pm&=h_0\pm r,\qquad P_\pm=\tfrac12(I\pm\bm h\cdot\sig/r).
+ \end{aligned}
+\]
+$r>0$ 时取 $P_\pm$ 任一非零列归一化即本征态。$r=0$ 时全简并。若 $H$ 定常，从第一基矢到第二基矢
+\[
+ P_{1\to2}(t)=\frac{|z|^2}{r^2}\sin^2(rt/\hbar)\quad(r>0).
+\]
+
+\itemhead{求谱投影或算符函数}{L40\enspace L43\enspace L72\enspace R36}
+有限维厄米 $H$，乘积只遍历\hi{互异}能量。简并时保留整块。
+\[
+ P_a=\prod_{b\ne a}\frac{H-E_b I}{E_a-E_b},\qquad
+ f(H)=\sum_a f(E_a)P_a .
+\]
+因此 $e^{-iHt/\hbar}=\sum_a e^{-iE_at/\hbar}P_a$，演化时只给各投影分量乘相位，最后加振幅。
+\par 若 $h_i$ 实，$H=\sum_i h_i\Gamma_i$，$\{\Gamma_i,\Gamma_j\}=2\delta_{ij}I$，则 $H^2=|\bm h|^2 I$。用维数与 $\tr H$ 定两支简并度。
+}
+\finishpage{验算}{换基后迹和谱不变。共轭式先验 $F(0)=B$、$F'(0)=[A,B]$。求简并投影要验 $P^2=P$、$\tr P=g$。}
+
+\topline{测量与纠缠}{MEASUREMENT \& ENTANGLEMENT}{第 1 章}
+\pair{
+\itemhead{四条公设怎样落到计算}{L11\enspace L21\enspace L27\enspace L29\enspace M2}
+\hi{State} 纯态是一条射线，归一代表 $\ket\psi$ 只差整体相位。$\rho=\ket\psi\bra\psi$，混合态 $\rho=\sum_i w_i\ket i\bra i$，$w_i\ge0$ 且 $\sum_i w_i=1$，制备态不必正交。两者均有 $\rho=\rho^\dagger\ge0$，$\tr\rho=1$。
+\par\hi{Observable} 可观测量为自伴算符。离散谱 $A=\sum_a aP_a$，$P_aP_b=\delta_{ab}P_a$，$\sum_aP_a=I$。
+\[
+ \av A=\tr(\rho A),\quad(\Delta A)^2=\av{A^2}-\av A^2 .
+\]
+\hi{Measurement} 理想投影测量，已知结果 $a$ 且 $p_a>0$，
+\[
+ \begin{array}{c|cc}
+ &p_a&\text{条件态}\\\hline
+ \ket\psi&\|P_a\ket\psi\|^2&P_a\ket\psi/\sqrt{p_a}\\[2pt]
+ \rho&\tr(P_a\rho)&P_a\rho P_a/p_a
+ \end{array}
+\]
+\hi{Evolution} 封闭系统按幺正 $U$ 演化。$i\hbar\dot U=HU$ 给出
+\[
+ \rho(t)=U\rho(0)U^\dagger,\qquad i\hbar\dot\rho=[H,\rho].
+\]
+
+\itemhead{先测、再测、忘记结果}{L54\enspace L77\enspace M3\enspace R39}
+先测 $\{P_a\}$ 再测 $\{Q_b\}$，无中间演化时
+\[
+ p(a,b)=\tr(Q_bP_a\rho P_a),\qquad
+ p(b|a)=\frac{p(a,b)}{p_a}.
+\]
+\hi{Discard the record} 保留所有系统，输出 $\rho'=\sum_aP_a\rho P_a$。在测量基里删掉不同本征值之间的元，保留同一简并块内的相干。
+\par 若初态列为 $(a,b,c)^T$，粗测只分 $\{1,2\}$ 与 $\{3\}$，细测逐一分辨。两者丢记录后
+\[
+ \rho'_{\rm coarse}=\mat{|a|^2&ab^*&0\\a^*b&|b|^2&0\\0&0&|c|^2},
+ \quad \rho'_{\rm fine}=\diag(|a|^2,|b|^2,|c|^2).
+\]
+测 $X_{12}=\ket1\bra2+\ket2\bra1$，均值之差 $2\Re(a^*b)$。测 $Y_{12}=-i\ket1\bra2+i\ket2\bra1$ 则差 $2\Im(a^*b)$。期中取 $a=1/2,b=i/2$，后者的两均值为 $1/2$ 和 $0$。
+
+\itemhead{量子比特与热态}{L53\enspace L56\enspace R40}
+$\rho=(I+\bm r\cdot\sig)/2$，$r_i=\tr(\rho\sigma_i)$，$|\bm r|\le1$。
+\[
+ p(\pm\nn)=\tfrac{1\pm\bm r\cdot\nn}{2},\quad
+ \lambda_\pm=\tfrac{1\pm|\bm r|}{2},\quad
+ \tr\rho^2=\tfrac{1+|\bm r|^2}{2}.
+\]
+$\rho_\beta=e^{-\beta H}/Z$，$Z=\tr e^{-\beta H}$，对固定 $H$ 有
+\[
+ \av H=-\partial_\beta\ln Z,\qquad S=\ln Z+\beta\av H.
+\]$g$ 重基态的正则零温极限为 $P_g/g$。
+
+\itemhead{不确定关系}{L47}
+令 $\delta A=A-\av A I$，对 $\delta A\ket\psi,\delta B\ket\psi$ 用柯西不等式，取内积的虚部，得
+$\Delta A\,\Delta B\ge|\av{[A,B]}|/2$。
+}{
+\itemhead{偏迹、Schmidt 分解与熵}{L58\enspace L60\enspace L77\enspace R39}
+\hi{Trace out B} 在正交积基，给被丢掉的指标取同值并求和。若 $\ket\psi=\sum_{ij}C_{ij}\ket i_A\ket j_B$，
+\[
+ (\rho_A)_{ik}=\sum_j\rho_{ij,kj},\quad
+ \rho_A=CC^\dagger,\quad \rho_B=C^T\bar C .
+\]
+$C=U\Sigma V^\dagger$ 时，$\ket\psi=\sum_r s_r\ket{u_r}\ket{v_r^*}$，$s_r=\Sigma_{rr}$。两侧非零谱同为 $s_r^2$，\care{右侧 ket 要共轭}。
+\[
+ S(\rho)=-\sum_r\lambda_r\ln\lambda_r,\qquad 0\ln0=0.
+\]
+合态纯时，纠缠 $\Leftrightarrow \mathrm{rank}\,C>1\Leftrightarrow \tr\rho_A^2<1$。两比特可直接验 $\det C\ne0$。已归一时
+\[
+ \lambda_\pm=\tfrac12\big(1\pm\sqrt{1-4|\det C|^2}\big).
+\]互信息 $S_A+S_B-S_{AB}$，纯态为 $2S_A$，混态也可有经典关联。
+
+\itemhead{环境重叠决定干涉}{L67\enspace M4\enspace R40}
+$\ket\Psi=a\ket0\ket{E_0}+b\ket1\ket{E_1}$，环境态归一，记 $c=\br{E_1}{E_0}$。偏迹只给交叉项乘重叠。
+\[
+ \rho_S=\mat{|a|^2&ab^*c\\a^*bc^*&|b|^2},\quad
+ \tr\rho_S^2=1-2|ab|^2(1-|c|^2).
+\]
+$a=b=1/\sqrt2$ 时，测 $X$ 得 $p_\pm=(1\pm\Re c)/2$。$c=0$ 时干涉消失，$|c|=1$ 时系统仍纯。
+
+\itemhead{量子信道与衰减}{L67\enspace L69\enspace L75\enspace R40}
+$\mathcal E(\rho)=\sum_jK_j\rho K_j^\dagger$。用循环迹验 $\sum_jK_j^\dagger K_j=I$。记录结果 $j$ 时，该项的迹是其概率，用该迹归一化。
+\par\hi{去相位} 非对角元乘 $\eta=e^{-\gamma t}$，布居不变。
+\par\hi{振幅阻尼} $\ket1\to\ket0$ 的概率 $p=1-e^{-\Gamma t}$。$\rho_{11}\to(1-p)\rho_{11}$，$\rho_{01}\to\sqrt{1-p}\rho_{01}$，迹守恒。对应的两个 Kraus 算符为
+\[
+ K_0=\diag(1,\sqrt{1-p}),\qquad K_1=\sqrt p\,\ket0\bra1 .
+\]
+\hi{Lindblad 方程} 看清系数是否已经吸收进 $L_j$。
+\[
+ \dot\rho=-\tfrac i\hbar[H,\rho]+\sum_j\gamma_j
+ \big(L_j\rho L_j^\dagger-\tfrac12\{L_j^\dagger L_j,\rho\}\big).
+\]
+上两种耗散分别取 $(L,\gamma_j)=(Z,\gamma/2)$、$(\ket0\bra1,\Gamma)$。
+
+\itemhead{CHSH 游戏}{L73\enspace R39}
+均匀输入，胜利条件 $a\oplus b=xy$。四式异或矛盾，经典至多 $3/4$。$\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$ 配实旋转基 $\ket{\theta}=(\cos\theta,\sin\theta)^T$ 时，$p_{\rm same}=\cos^2(\alpha-\beta)$。取 $\alpha=0,\pi/4$，$\beta=\pi/8,-\pi/8$，前三组求同，末组求异，胜率 $\cos^2(\pi/8)$。相同的两个结果各占 $\cos^2(\alpha-\beta)/2$，相异的两个结果各占 $\sin^2(\alpha-\beta)/2$。
+}
+\finishpage{快速判断}{若问某个结果，先投影再归一。若只问某个子系统，先做偏迹。若只问均值，可直接算 $\tr[\rho_{AB}(A\otimes I)]$。}

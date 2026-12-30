@@ -1,0 +1,198 @@
+% !TeX root = PHY5410_Desk.tex
+\topline{定态微扰与能级劈裂}{ENERGY SHIFTS}{第 6 章}
+\pair{
+\itemhead{先看目标能级}{L237\enspace L240\enspace L259\enspace R13}
+$H=H_0+\lambda V$，$V_{mn}=\mel mVn$，$\Delta_{nm}=E_n^0-E_m^0$。若目标态非简并且总混合权重 $\sum_{m\ne n}|\lambda V_{mn}/\Delta_{nm}|^2\ll1$，用下式。若耦合与小能隙同阶，保留原劈裂，把近简并态放进同一块对角化。
+\par\hi{投影推导} 取中间归一 $\br n{\psi_n}=1$。将本征方程分别左乘 $\bra n$ 和 $\bra m$，$m\ne n$，得
+\[
+ \begin{aligned}
+ E_n-E_n^0&=\lambda\mel nV{\psi_n},\\
+ (E_n-E_m^0)\br m{\psi_n}&=\lambda\mel mV{\psi_n}.
+ \end{aligned}
+\]
+第二式取最低阶，再代回第一式。写 $\ket{\psi_n}=\ket n+\lambda\ket{n^{(1)}}+\cdots$，$E_n=E_n^0+\lambda E_n^{(1)}+\lambda^2 E_n^{(2)}+\cdots$，
+\[
+ \ket{n^{(1)}}=\sum_{m\ne n}\frac{V_{mn}}{\Delta_{nm}}\ket m,\qquad E_n^{(1)}=V_{nn},
+\]
+\[
+ E_n^{(2)}=\sum_{m\ne n}\frac{|V_{mn}|^2}{\Delta_{nm}} .
+\]
+\care{看清所求} 系数 $E_n^{(2)}$ 本身不带 $\lambda^2$。若要求归一态，到二阶还要给 $\ket n$ 补上 $-\lambda^2\br{n^{(1)}}{n^{(1)}}/2$ 的系数。
+
+\itemhead{简并时先保留整个子空间}{L244\enspace L245\enspace R13}
+令 $P$ 投影到 $E^0$ 的整个空间 $D$，$Q=I-P$。中间态只从外面取。到二阶，
+\[
+ \begin{aligned}
+ W&=\sum_{k\notin D}\frac{PV\ket k\bra kVP}{E^0-E_k^0},\\
+ H_{\rm eff}&=E^0P+\lambda PVP+\lambda^2W .
+ \end{aligned}
+\]
+\hi{1\quad 选基} 在 $D$ 内解 $PVP\ket\alpha=v_\alpha\ket\alpha$。一阶实际能移 $\lambda v_\alpha$。对角元全零时仍须查非对角元。
+\par\hi{2\quad 算能量} 若 $v_\alpha$ 非简并，则 $E_\alpha^{(2)}=W_{\alpha\alpha}$。一阶仍简并时，仅在剩余的同 $v$ 子空间内对角化 $W$。
+\par\hi{3\quad 算态} 一阶态修正可同时有内外两种分量，
+\[
+ \br k{\alpha^{(1)}}=\frac{V_{k\alpha}}{E^0-E_k^0},\qquad
+ \br\beta{\alpha^{(1)}}=\frac{W_{\beta\alpha}}{v_\alpha-v_\beta}
+\]
+分别要求 $k\notin D$、$\beta\in D$ 且 $v_\beta\ne v_\alpha$。若 $QVP=0$，原块严格封闭，一阶对角化已经精确。
+
+\itemhead{共振原子与光场 · 缀饰态}{M7\enspace L264\enspace R19}
+取 $H_0=\hbar\omega(\ket e\bra e+a^\dagger a)$，$V=\hbar\omega(\ket e\bra g\,a+\ket g\bra e\,a^\dagger)$，省略恒等因子。总激发数守恒。在 $(\ket{e,n},\ket{g,n+1})$ 内
+\[
+ H/(\hbar\omega)=(n+1)I+\lambda\sqrt{n+1}\,X .
+\]
+两态加减后除 $\sqrt2$ 得本征态，能量为 $\hbar\omega(n+1\pm\lambda\sqrt{n+1})$，偏迹皆给原子 $I/2$。若制备 $\ket{e,n}$，两能量各半，方差 $\lambda^2\hbar^2\omega^2(n+1)$。$\ket{g,0}$ 单独为零能态。
+}{
+\itemhead{三能级，低能单态与高能双态}{L261\enspace R14}
+PS6 第 1 题。$\Delta=E_1^0-E_0^0>0$，$x=\lambda V$，$|x|\ll\Delta$。激发态彼此简并不妨碍算非简并基态。
+\[
+ H=\mat{E_0^0+5x&4x&3x\\4x&E_1^0&0\\3x&0&E_1^0},\qquad
+ \delta E_0\simeq5x-\frac{25x^2}{\Delta}.
+\]
+\hi{精确检验} 在高能双态内取
+\[
+ B=(4\ket1+3\ket2)/5,\quad D=(-3\ket1+4\ket2)/5 .
+\]
+$B$ 与基态耦合为 $5x$，$D$ 脱耦。余下两根为
+\[
+ E_\pm=\frac{E_0^0+5x+E_1^0\pm\sqrt{(\Delta-5x)^2+100x^2}}{2}.
+\]
+根式为 $\Delta-5x+50x^2/\Delta+\cdots$，下支复现基态能移。
+
+\itemhead{低能双态的亮态与暗态}{L250\enspace L264\enspace R14}
+现在 $E_2-E_1=\Delta>0$。低能双态内无耦合，记 $V_{13}=a,\ V_{23}=b$，耦合列 $v=(a,b)^T$，$g=\|v\|>0$，$|\lambda|g\ll\Delta$，$PVP=0$。
+\[
+ W=-\frac{vv^\dagger}{\Delta},\quad
+ B=\frac1g\mat{a\\b},\quad D=\frac1g\mat{-b^*\\a^*}.
+\]
+暗态满足 $v^\dagger D=0$，能量精确不变。亮态至二阶下移 $\lambda^2g^2/\Delta$。复耦合要保留交叉元 $ab^*$。
+\par\hi{Schrieffer--Wolff} 若指定 $H'=e^{i\lambda S_1}He^{-i\lambda S_1}$，令 $i[S_1,H_0]=-V_{\rm off}$。异能块间取 $(S_1)_{nm}=-iV_{nm}/(E_n^0-E_m^0)$，同块置零，得 $S_1=S_1^\dagger$。本题中 $V$ 只有块间耦合，因此
+\[
+ S_1=\tfrac{i}{\Delta}(\ket v\bra3-\ket3\bra v),\quad
+ W=\tfrac i2 P[S_1,V]P.
+\]
+
+\itemhead{基态二阶上界与 Stark 效应}{L243\enspace L244}
+激发能隙至少为 $\Delta_{\min}>0$。用完备性求和，含连续谱，
+\[
+ 0\le -E_0^{(2)}\le\frac{\av{V^2}_0-\av V_0^2}{\Delta_{\min}} .
+\]
+氢 $1s$ 态受 $e\mathcal E z$，奇宇称令一阶为零，二阶写 $-\alpha\mathcal E^2/2$。用 $\av{z^2}=a_0^2$ 和 $E_2-E_1=3|E_1|/4$，得 $\alpha\le(16/3)(4\pi\epsilon_0)a_0^3$。这是上界。真正贡献的是 $\ell=1,m_\ell=0$ 的束缚和连续态。
+
+\itemhead{环上的局域阱}{L263\enspace R19}
+$V=-V_0 e^{-x^2/a^2}$，$a\ll L$。记 $C=V_0\sqrt\pi\,a/L$，$k=2\pi n/L$。在 $\ket{\pm n}$ 内，$PVP=-C(I+e^{-k^2a^2}X)$，$n>0$ 时余弦、正弦态的能移分别为 $-\lambda C(1\pm e^{-k^2a^2})$。$n=0$ 只有 $-\lambda C$。指数中的 $k^2a^2$ 来自动量差 $2\hbar k$，
+\[
+ \int_{-\infty}^{\infty} e^{-x^2/a^2}e^{2ikx}\dd x=\sqrt\pi\,a e^{-k^2a^2}.
+\]
+}
+\finishpage{验符号}{二阶求和用“本态减中间态”。非简并基态二阶必非正。一个封闭的有限维系统对所有能级求和，二阶修正相消。}
+
+\topline{谐振子与含时跃迁}{TRANSITIONS \& RATES}{第 6 章}
+\pair{
+\itemhead{振子起手式}{L243\enspace L262\enspace R15}
+$x_0=\sqrt{\hbar/(2m\omega)}$，$p_0=m\omega x_0$，$x_0p_0=\hbar/2$。
+\[
+ \begin{aligned}
+ a&=\tfrac{x}{2x_0}+\tfrac{ip}{2p_0}, & [a,a^\dagger]&=1,\\
+ x&=x_0(a+a^\dagger), & p&=ip_0(a^\dagger-a),\\
+ H_0&=\hbar\omega(N+\half), & \ket n&=\tfrac{(a^\dagger)^n}{\sqrt{n!}}\ket0 .
+ \end{aligned}
+\]
+$N=a^\dagger a$。由 $[N,a^\dagger]=a^\dagger$ 知 $a^\dagger$ 使激发数升一格。由 $\|a^\dagger\ket n\|^2=\av{aa^\dagger}_n=n+1$ 定系数。同理降一格得
+\[
+ a^\dagger\ket n=\sqrt{n+1}\ket{n+1},\quad a\ket n=\sqrt n\ket{n-1},\quad a\ket0=0.
+\]
+\hi{静态 $V=fx$} 从右侧 $k$ 出发，$V_{nn}=0$，
+\[
+ \begin{aligned}
+ V_{nk}&=fx_0(\sqrt k\,\delta_{n,k-1}+\sqrt{k+1}\,\delta_{n,k+1}),\\
+ E_n^{(2)}&=f^2x_0^2\left(\frac{n}{\hbar\omega}-\frac{n+1}{\hbar\omega}\right)=-\frac{f^2}{2m\omega^2}.
+ \end{aligned}
+\]
+两分母反号，$n=0$ 只留上邻态。完成平方验中心移到 $-\lambda f/(m\omega^2)$，能量整体下移。态的一阶修正为
+\[
+ \ket{n^{(1)}}=\frac{fx_0}{\hbar\omega}
+ \big(\sqrt n\ket{n-1}-\sqrt{n+1}\ket{n+1}\big).
+\]
+\par\hi{改成 $V=m\Omega^2 x^2/2$} 用 $x^2=x_0^2[a^2+(a^\dagger)^2+2N+1]$。$x^2\ket0=x_0^2(\ket0+\sqrt2\ket2)$，二阶只经 $\ket2$。
+\[
+ E_0^{(1)}=\hbar\Omega^2/(4\omega),\qquad E_0^{(2)}=-\hbar\Omega^4/(16\omega^3).
+\]
+
+\itemhead{相互作用绘景与 Dyson 展开}{L252\enspace L260\enspace R17}
+设 $H_S(t)=H_0+V_S(t)$，$V_S=\lambda V(t)$ \care{已含耦合}。从 $0$ 开始，$U_0=e^{-iH_0t/\hbar}$，$U_S=U_0U_I$，
+\[
+ \begin{aligned}
+ V_I&=U_0^\dagger V_SU_0,\qquad i\hbar\dot U_I=V_IU_I,\\
+ (V_I)_{fi}&=e^{i\omega_{fi}t}(V_S)_{fi},\qquad\omega_{fi}=(E_f-E_i)/\hbar.
+ \end{aligned}
+\]
+自由能量记 $E_i,E_f$。从 $U_I(0)=I$ 积分，得
+\[
+ U_I(t)=I-\frac i\hbar\int_0^t V_I(u)U_I(u)\dd u .
+\]
+把右端的 $U_I(u)$ 用同一公式代换，积分上限改成 $u$。$f\ne i$ 时，记 $A^I_{fi}[r]$ 为含 $\lambda^r$ 的项。前两项为
+\[
+ \begin{aligned}
+ A^I_{fi}[1]&=-\frac i\hbar\int_0^t (V_I)_{fi}(u)\dd u ,\\
+ A^I_{fi}[2]&=-\frac1{\hbar^2}\sum_k\int_0^t\!\dd u\!\int_0^u\!\dd v\,
+ (V_I)_{fk}(u)(V_I)_{ki}(v).
+ \end{aligned}
+\]
+晚时 $u$ 在左，已排序的积分不再除 $2!$。题干若写 $\mel f{U_S}i$，要乘 $e^{-iE_ft/\hbar}$。概率才可消去这个相位。
+
+\itemhead{若问散射矩阵的形式极限}{L260\enspace L263\enspace R17}
+两端剥去自由演化，$U_I(t,t_i)=U_0^\dagger(t)U_S(t,t_i)U_0(t_i)$。若能定义渐近自由态，适当开关相互作用后取 $S_{fi}=\lim_{t\to+\infty,t_i\to-\infty}\mel f{U_I(t,t_i)}i$。
+}{
+\itemhead{从零到二，先找允许的路径}{L261\enspace F11\enspace R16}
+PS6 第 2 题。设 $V_S=-\lambda f x\,w(t)$，线性驱动一次只改变量子数 $\pm1$，故 $0\to2$ 最短路径 $0\to1\to2$。
+\[
+ V_I=-\lambda f x_0w(t)(ae^{-i\omega t}+a^\dagger e^{i\omega t}).
+\]
+令 $g(u)=w(u)e^{i\omega u}$，$G=\int_0^t g(u)\dd u$，$\alpha=i\lambda f x_0G/\hbar$。两次升阶给 $\sqrt2$，同频使被积函数对称，
+\[
+ \int_0^t\!\dd u\int_0^u\!\dd v\, g(u)g(v)=G^2/2.
+\]
+于是固定时间、弱激发 $|\alpha|\ll1$ 时
+\[
+ \begin{aligned}
+ A^I_{10}&=\alpha+O(\lambda^3),\\
+ A^S_{20}&=e^{-5i\omega t/2}\alpha^2/\sqrt2+O(\lambda^4),\\
+ P_{0\to2}&=|\alpha|^4/2+O(\lambda^6).
+ \end{aligned}
+\]
+更一般的 $0\to r$ 最低阶相互作用绘景振幅为 $\alpha^r/\sqrt{r!}$。改用 $x^2$ 驱动，$0\to2$ 一阶即允许，$0\to1$ 因宇称始终禁止。
+
+\itemhead{把驱动换成不同时间函数}{L255\enspace L264\enspace R17}
+\[
+ F_t(\nu)=\int_0^t e^{i\nu u}\dd u=\frac{e^{i\nu t}-1}{i\nu},\qquad F_t(0)=t .
+\]
+\hi{余弦} $w(t)=\cos\Omega t$，则
+\[
+ G=[F_t(\omega-\Omega)+F_t(\omega+\Omega)]/2.
+\]共振保留 $t/2$，先加复振幅再平方。
+\par\hi{衰减} $w(t)=e^{-t/\tau}$，则
+\[
+ G=\frac{1-e^{-(1/\tau-i\omega)t}}{1/\tau-i\omega}.
+\]长时 $P_{0\to1}\simeq(\lambda f x_0/\hbar)^2/(\tau^{-2}+\omega^2)$，慢关断仍有突然开启的激发。
+
+\itemhead{有限时间还是黄金法则}{L253\enspace L254\enspace L260}
+常微扰 $\lambda V$ 在零时打开，单个离散末态先保留
+\[
+ P_{i\to f}\simeq\frac{\lambda^2|V_{fi}|^2}{\hbar^2}|F_t(\omega_{fi})|^2 .
+\]
+共振初期随 $t^2$ 增长。若宽度约 $\hbar/t$ 的能量峰内有许多末态，且态密度 $\rho(E)$ 和耦合在峰内变化小，积分才给
+\[
+ P_{\rm out}\simeq\Gamma t\ll1,\qquad
+ \Gamma=\frac{2\pi}{\hbar}\lambda^2|V_{fi}|^2\rho(E_i).
+\]
+对 $\lambda V\cos\Omega t$，两支分别在 $E_f=E_i\pm\hbar\Omega$ 取态密度，每支耦合换成 $\lambda V/2$。
+
+\itemhead{离散共振能用到多长时间}{L259}
+若孤立两态构成封闭块 $H=E_0I+\lambda v X$，从第一基矢出发
+\[
+ P_{1\to2}=\sin^2(\lambda vt/\hbar)\simeq(\lambda vt/\hbar)^2.
+\]
+二次近似要求 $|\lambda v|t/\hbar\ll1$。超过这个时间，改用精确振荡解。
+}
+\finishpage{旧卷勘误}{\numref{F12}\enspace 第 4 题 (b) 的 $x$ 前因子应为 $\sqrt{\hbar/(2m\omega)}$。该页解答止于 (c) 标题，静态能移与含时振幅可查 \numref{R15}\enspace \numref{R16}。}

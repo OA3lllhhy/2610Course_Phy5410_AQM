@@ -1,0 +1,142 @@
+% !TeX root = PHY5410_Final.tex
+\partmark{基础与测量 \quad / \quad 07}{plum}
+\pg{36}{PS1 \quad / \quad Q1, Q6, Q8 \qquad C1 \quad / \quad Q11}{非正交基，为什么本征向量不能直接除欧氏长度}{L70--73 题 1、6、8、11 \quad · \quad 手写 PS1 第 2--3、8、12 页 \quad · \quad 3 月期中 Q1}
+\ask{三个归一基矢，两两重叠均为实数 $s$。给出算符对各基矢的作用，求谱和归一化本征态。先建立 Gram 矩阵，再判断题目给的是作用矩阵还是内积矩阵。}
+\tpc{题 1 \quad 同一组坐标，内积由 $G$ 决定}
+令 $\ket v=\sum_i c_i\ket{e_i}$，$G_{ij}=\br{e_i}{e_j}$，全 1 矩阵记 $K$，则
+\[
+ G=(1-s)I+sK,\qquad \|\ket v\|^2=c^\dagger Gc,\qquad
+ I_{\mathcal H}=\sum_{ij}\ket{e_i}(G^{-1})_{ij}\bra{e_j}.
+\]
+若 $A\ket{e_j}=\sum_i M_{ij}\ket{e_i}$ 则 $Mc=\lambda c$。若给 $A_{ij}=\mel{e_i}{A}{e_j}$ 则 $A_{\rm mat}=GM$，解 $A_{\rm mat}c=\lambda Gc$。厄米条件是 $M^\dagger G=GM$。
+
+取 $u=(1,1,1)^T,\ v=(1,-1,0)^T,\ w=(1,1,-2)^T$。$Ku=3u,\ Kv=Kw=0$，故 $G$ 的谱为 $1+2s,1-s,1-s$。$-1/2<s<1$ 时正定，三基矢线性无关。两题的 $M$ 都是 $K$ 的实多项式，满足厄米条件。
+\begin{grid}{lXll}
+\bld{题目} & \bld{重叠与作用} & \bld{对称方向} & \bld{另两维}\\\midrule
+C1 题 1 & $s=1/2,\ M=K-I$ & $2:\ u/\sqrt6$ & $-1:\ v,\ w/\sqrt3$\\
+3 月期中 Q1 & $s=-1/3,\ M=K$ & $3:\ u$ & $0:\ \sqrt{3/8}\,v,\ w/\sqrt8$\\
+\end{grid}
+\hint{旧卷 PDF 第 1 页式 (2) 列的是欧氏归一列。按题设重叠，$u^\dagger Gu=3+6s=1$，所以第二行 $u$ 本身已归一。另有 $M^2=3M$，可直接答旧卷 (a)。}
+\tpc{题 6 \quad 两态系统}
+正交基下 $H=a(\sigma_z+\sigma_x)$。对 $a\ne0$，令 $r=\pm\sqrt2$，解第一行得 $c_2=(r-1)c_1$，所以 $E=ar$，态为 $[\ket1+(r-1)\ket2]/\sqrt{1+(r-1)^2}$。$a=0$ 全空间简并。
+\tpc{题 8、11 \quad 谱投影与实本征值}
+厄米 $H$ 满足 $\mel vH v=E\br vv=E^*\br vv$，故非零本征向量的 $E$ 为实。逐个作用在本征基上即证
+\[
+ \prod_{E\ \text{互异}}(H-EI)=0,\qquad
+ P_{E_*}=\prod_{E\ne E_*}\frac{H-EI}{E_*-E}.
+\]
+\notefoot{遇到简并}{第二个乘积同样只取互异能量。它在目标子空间为恒等，其余空间为零，秩等于简并度。共同本征基的完整证明见第 \go{24} 页。}
+
+\pg{37}{PS1 \quad / \quad Q2--5 \qquad PS3 \quad / \quad C3 Q3}{两次期中都改过的指数共轭题}{L71、156 \quad · \quad 手写 PS1 第 4--7 页、PS3 第 4 页 \quad · \quad 两份期中 Q2}
+\ask{已知一个对易关系，求 $e^{\lambda A}Be^{-\lambda A}$。先算两层嵌套对易子。若第二层与第一层成比例，就能直接求和。}
+\tpc{题 5(a) \quad Hadamard 引理，怎么证明}
+令 $F(t)=e^{tA}Be^{-tA}$，求导得 $F'=[A,F]$，所以 $F^{(n)}(0)=\mathrm{ad}_A^n B$，其中 $\mathrm{ad}_A B=[A,B]$。题目若要求逐项比较，对右式再取一次 $[A,\cdot]$ 用二项式递推即得
+\[
+ \mathrm{ad}_A^n B=\sum_{k=0}^n(-1)^k\binom nk A^{n-k}BA^k,\qquad
+ F(t)=\sum_{n\ge0}\frac{t^n}{n!}\mathrm{ad}_A^n B .
+\]
+因此 $A^p BA^q$ 的系数就是 $(-1)^q t^{p+q}/(p!q!)$，与左右两个指数直接相乘相符。
+\tpc{两份期中 Q2 \quad 把系数保留到最后}
+若 $[A,B]=uA+vB=C$，则 $[A,C]=vC$，第 $n\ge1$ 层为 $v^{n-1}C$。所以
+\[
+ F(t)=B+\frac{e^{vt}-1}{v}(uA+vB),\qquad v=0\text{ 时 }F=B+tuA.
+\]
+\begin{grid}{lXl}
+\bld{出处} & \bld{给定的 $[A,B]$} & $e^{tA}Be^{-tA}$\\\midrule
+3 月期中 & $A-B$ & $e^{-t}B+(1-e^{-t})A$\\
+10 月期中，C3 题 3 & $2A+B$ & $e^t B+2(e^t-1)A$\\
+C1 题 5(c) & $B^2$ & $B(I-tB)^{-1}$\\
+\end{grid}
+最后一行用 $[A,B^n]=nB^{n+1}$，故第 $n$ 层是 $n! B^{n+1}$。按形式级数或在收敛域求和。若 $[A,B]=cI$，则 $e^ABe^{-A}=B+cI$，再取指数即得 $e^Ae^B=e^Be^Ae^{[A,B]}$。
+\tpc{题 2--4 \quad 证明题的短写法}
+任意 $\phi,\psi$ 满足 $\br{\phi}{A\psi}=\br{A^\dagger\phi}\psi$，共轭即 $(A\ket\psi)^\dagger=\bra\psi A^\dagger$。依次将 $A,B$ 移到左边得 $(AB)^\dagger=B^\dagger A^\dagger$。反对易形式的恒等式可直接展开，
+\[
+ [AB,CD]=-AC\{D,B\}+A\{C,B\}D-C\{D,A\}B+\{C,A\}DB.
+\]
+交叉单项式相消，只剩 $ABCD-CDAB$。若 $\{A,B\}=0$ 且有共同本征态，在其上得 $2ab=0$，至少一个本征值为零。
+\notefoot{验符号}{让 $t=0$ 检查是否为 $B$，再检查零点处一阶导数是否为 $[A,B]$。若题目改成 $e^{-tA}Be^{tA}$，整体代 $t\mapsto-t$。}
+
+\pg{38}{PS1 \quad / \quad Q7, Q10 \qquad PAULI ALGEBRA}{Pauli 矩阵，旋转与四维反对易哈密顿量}{L72--73 题 7、10 \quad · \quad 手写 PS1 第 9--11、14--15 页}
+\tpc{题 7(a--d) \quad 一个乘法式推完对易、平方和谱}
+\[
+ X=\vv{0&1\\1&0},\quad Y=\vv{0&-i\\i&0},\quad Z=\vv{1&0\\0&-1},\qquad
+ \sigma_i\sigma_j=\delta_{ij}I+i\epsilon_{ijk}\sigma_k .
+\]
+$i,j=1,2,3$ 时取和与差，得 $\{\sigma_i,\sigma_j\}=2\delta_{ij}I$、$[\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k$。$\sigma_0=I$ 与一切对易，$\{I,\sigma_\mu\}=2\sigma_\mu$。$S_i=\hbar\sigma_i/2$，故 $S^2=3\hbar^2 I/4$。
+\[
+ (\bm a\cdot\sg)(\bm b\cdot\sg)=(\bm a\cdot\bm b)I+i(\bm a\times\bm b)\cdot\sg .
+\]
+向量系数取可交换数，反对易子是第一项的两倍，对易子是第二项的两倍。厄米 $M=a_0I+\bm a\cdot\sg$ 各系数为实。由 $(M-a_0I)^2=|\bm a|^2 I$ 得 $M^2=(|\bm a|^2-a_0^2)I+2a_0M$，谱为 $a_0\pm|\bm a|$。
+\tpc{题 7(e,f) \quad 指数里的角度是半角还是全角}
+$N=\bm n\cdot\sg$，$|\bm n|=1$，$N^2=I$，故 $U=e^{i\theta N}=\cos\theta I+i\sin\theta N$。用 $N(\bm a\cdot\sg)N=2(\bm n\cdot\bm a)N-\bm a\cdot\sg$ 展开，
+\[
+ U(\bm a\cdot\sg)U^\dagger=
+ [\bm a\cos2\theta-(\bm n\times\bm a)\sin2\theta
+ +\bm n(\bm n\cdot\bm a)(1-\cos2\theta)]\cdot\sg.
+\]
+正号指数对应此处的 $-2\theta$。若题设用 $e^{-i\phi N/2}$，代 $\theta=-\phi/2$ 就是正向 $\phi$。
+\tpc{题 10(a--d) \quad 四个两两反对易的张量积}
+用 $XY$ 简写 $X\otimes Y$，令 $H=aIY+bIZ+cYX+dZX$。四项各自平方为 $I_4$，每一对反对易，故 $H^2=R^2 I_4$，$R=\sqrt{a^2+b^2+c^2+d^2}$。$U=XX$ 与四项均反对易，$H(U\ket E)=-EU\ket E$。$R>0$ 时两支 $\pm R$ 各二重，$R=0$ 时全零。
+\tpc{题 10(e,f) \quad 先归一投影，再按测量条件更新}
+当 $H=IZ+ZX$，$P_g=(I_4-H/\sqrt2)/2$，$\rho=P_g/2$，故 $S=\ln2$，由 Pauli 正交得 $\av{YY}=0$。测 $XI$，用 $\Pi_\pm=(I\pm X)/2$，有 $\Pi_\pm Z\Pi_\pm=0$，所以
+\[
+ p_\pm=\tfrac12,\qquad
+ \rho_\pm=\frac{(\Pi_\pm\otimes I)\rho(\Pi_\pm\otimes I)}{p_\pm}
+ =\Pi_\pm\otimes\frac{I-Z/\sqrt2}{2}.
+\]
+\notefoot{三次检查}{本征值之和为迹，简并度之和为维数，条件态的迹为 1。$P_g$ 的迹为 2，不能直接拿它当密度算符。}
+
+\pg{39}{C1 \quad / \quad Q12, Q19, Q20 \qquad ENTANGLEMENT}{纠缠、CHSH 与忽略测量结果}{L73--74、77 \quad · \quad L58--66 \quad · \quad 10 月期中 Q1}
+\tpc{题 12 \quad CHSH 游戏的四种输入}
+胜利要求 $a_x\oplus b_y=xy$。四个等式异或，左边各变量出现两次，右边为 1，故至多对三组。总答零达到 $3/4$，共享随机性只能给出确定策略的混合。
+
+按讲义 $\ket{\psi_\theta}=(\cos\theta,\sin\theta)^T$，$\br{\psi_\alpha}{\psi_\beta}=\cos(\alpha-\beta)$，$U_\theta$ 两行是 $\bra{\psi_\theta},\bra{\psi_{\theta+\pi/2}}$。取初态 $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$，系数矩阵秩为 2，故纠缠。令 $\delta=\alpha-\beta$，
+\[
+ U_\theta=\vv{\cos\theta&\sin\theta\\-\sin\theta&\cos\theta},\qquad
+ C'=\frac{U_\alpha U_\beta^T}{\sqrt2}=
+ \frac1{\sqrt2}\vv{\cos\delta&\sin\delta\\-\sin\delta&\cos\delta}.
+\]
+选 $\alpha_{0,1}=0,\pi/4$，$\beta_{0,1}=\pi/8,-\pi/8$。四输入按 $00,01,10,11$ 排列，$\delta$ 分别为 $-\pi/8,\pi/8,\pi/8,3\pi/8$。每个输入有 $P_{00}=P_{11}=\cos^2\delta/2,\ P_{01}=P_{10}=\sin^2\delta/2$。前三组要同，末组要异，均以 $\cos^2(\pi/8)=(2+\sqrt2)/4$ 获胜。
+\tpc{题 19 \quad 忽略粗测量结果会保留块内相干}
+$\ket\psi=(\ket0+i\ket1+\ket2)/\sqrt3$。测 $P=\ket0\bra0+\ket1\bra1$ 和 $Q=\ket2\bra2$，概率为 $2/3,1/3$，条件态分别是 $(\ket0+i\ket1)/\sqrt2,\ket2$。忽略结果时
+\[
+ \rho_{\rm coarse}=P\rho P+Q\rho Q=\frac13\vv{1&-i&0\\i&1&0\\0&0&1},\qquad
+ \rho_{\rm fine}=I_3/3 .
+\]
+逐个基态分辨后再忽略结果会得到右式。两者对角一样，$Y_{01}=-i\ket0\bra1+i\ket1\bra0$ 的期望却分别为 $2/3,0$。
+\tpc{题 20 \quad 复系数 Schmidt 分解要共轭右奇异向量}
+令 $\ket\psi=(\ket{00}+i\ket{01}+\ket{11})/\sqrt3$，$\ket\psi=\sum C_{ij}\ket i\ket j$。逐指标收缩得
+\[
+ C=\tfrac1{\sqrt3}\vv{1&i\\0&1},\quad
+ \rho_A=CC^\dagger=\tfrac13\vv{2&i\\-i&1},\quad
+ \rho_B=C^T\bar C=\tfrac13\vv{1&-i\\i&2}.
+\]
+两谱 $\lambda_\pm=(3\pm\sqrt5)/6$，秩 2，纯度 $7/9$。取 $u_\pm\propto(3\lambda_\pm-1,-i)^T$ 并归一，$v_\pm=C^\dagger u_\pm/\sqrt{\lambda_\pm}$。于是 $C=\sum\sqrt\lambda\,uv^\dagger$，Schmidt 态为 $\sum\sqrt\lambda\ket u\ket{v^*}$。
+\notefoot{互信息}{该纯态 $I(A:B)=2S_A=-2\sum\lambda\ln\lambda$。等权混合 $\ket{00},\ket{11}$ 也有 $I=\ln2$，却是可分态。互信息包含经典关联。}
+
+\pg{40}{C1 \quad / \quad Q13--18 \qquad DENSITY OPERATORS}{密度算符、热态与退相干}{L48--70、74--76 \quad · \quad 第 1.7.5 节阅读题 \quad · \quad 查缺补漏}
+\tpc{题 13 \quad 先求本征概率，再算熵}
+$H=\Delta\ket1\bra1$，$q=e^{-\beta\Delta}$，$Z=1+q$，$\rho=\diag(1,q)/Z$。Bloch 向量沿 $z$，$r_z=(1-q)/Z$。$\av H=\Delta q/Z$，$\tr\rho^2=(1+q^2)/Z^2$。因 $\ln\rho=-\beta H-\ln Z$，
+\[
+ S=-\tr(\rho\ln\rho)=\ln Z+\beta\av H .
+\]
+零温熵为零，高温为 $\ln2$。若有 $g$ 重基态且能隙不闭合，正则零温极限为 $P_g/g$，熵 $\ln g$，可套第 \go{38} 页题 10。
+\tpc{题 14 \quad 看到 Kraus 算符，先查迹}
+$\mathcal E(\rho)=\sum K_i\rho K_i^\dagger$。循环迹后，$\tr\mathcal E(\rho)=\tr(\rho\sum K_i^\dagger K_i)$，对所有态保迹等价于 $\sum K_i^\dagger K_i=I$。幺正演化只有一个 $K=U$。完备正交投影也满足此条件。若记录结果 $i$，概率 $p_i=\tr(K_i\rho K_i^\dagger)$，$p_i>0$ 时条件态为该项除以 $p_i$。
+\tpc{题 15 \quad 和环境纠缠后，非对角元乘重叠}
+$\ket\Psi=\alpha\ket0\ket{E_0}+\beta\ket1\ket{E_1}$，$c=\br{E_1}{E_0}$。偏迹得
+\[
+ \rho_S=\vv{|\alpha|^2&\alpha\beta^*c\\\alpha^*\beta c^*&|\beta|^2},\qquad
+ \tr\rho_S^2=1-2|\alpha\beta|^2(1-|c|^2).
+\]
+$|c|=1$ 时仍纯，$c=0$ 时两路径完全可区分。等实振幅下 $\av X=\Re c$。
+\tpc{题 16、17 \quad 去相位与振幅阻尼}
+写 $\rho=\smat{a&b\\b^*&d}$。前者的 $K_0=\sqrt{(1+\eta)/2}\,I$，$K_1=\sqrt{(1-\eta)/2}\,Z$。后者的 $K_0=\diag(1,\sqrt{1-p}),\ K_1=\sqrt p\ket0\bra1$。两组均有 $\sum K^\dagger K=I$。
+\[
+ \rho_{\rm deph}=\vv{a&\eta b\\\eta b^*&d},\quad
+ \rho_{\rm damp}=\vv{a+pd&\sqrt{1-p}\,b\\\sqrt{1-p}\,b^*&(1-p)d}.
+\]
+去相位 $\eta=e^{-\gamma t}$，$\ket{+x}$ 输出谱 $(1\pm\eta)/2$，熵从 0 到 $\ln2$。阻尼 $p=1-e^{-\Gamma t}$，$\dot d=-\Gamma d,\ \dot a=\Gamma d,\ \dot b=-\Gamma b/2$。横向 Bloch 分量乘 $\sqrt{1-p}$，$r_z\to p+(1-p)r_z$。
+\tpc{题 18 \quad Lindblad 生成元快速检验}
+$\dot\rho=-i[H,\rho]/\hbar+\sum_\ell\gamma_\ell(L_\ell\rho L_\ell^\dagger-\{L_\ell^\dagger L_\ell,\rho\}/2)$。每项循环取迹为零，逐项取伴随保厄米。去相位取 $L=Z$、系数 $\gamma/2$，则 $(r_x,r_y,r_z)\mapsto(\eta r_x,\eta r_y,r_z)$。
+\notefoot{纯度}{对量子比特 $\tr\rho^2=(1+|\bm r|^2)/2$，去相位后为 $[1+\eta^2(r_x^2+r_y^2)+r_z^2]/2$。只在 $\gamma=0$ 或初始横向分量全零时保持常数。}

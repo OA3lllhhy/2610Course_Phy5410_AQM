@@ -1,0 +1,281 @@
+% !TeX program = xelatex
+% From notes/final, run twice: xelatex -output-directory=../../.build/basis PHY5410_Basis.tex
+\input{style}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\hypersetup{pdftitle={PHY5410 第五章｜测量与换基}}
+\renewcommand\footername{\go{1} 测量\enspace\go{2} 三轴\enspace\go{3} 夹角\enspace\go{4} 耦合\enspace\go{5} 矩阵\enspace\go{6} 自旋一\quad /}
+\newcommand{\zx}{\ket{+z,-x}}
+\newcommand{\szp}{\ket{+z}}
+\newcommand{\szm}{\ket{-z}}
+\newcommand{\sxp}{\ket{+x}}
+\newcommand{\sxm}{\ket{-x}}
+\newcommand{\syp}{\ket{+y}}
+\newcommand{\symi}{\ket{-y}}
+\newcommand{\rt}{\tfrac{1}{\sqrt{2}}}
+\newcommand{\nvec}{\bm n}
+\newcommand{\ez}{\bm e_z}
+\newcommand{\old}{\mathrm{old}}
+\newcommand{\newb}{\mathrm{new}}
+\newcommand{\sing}{\ket{0,0}}
+\newcommand{\svec}{\hat{\bm S}}
+\newcommand{\pageintro}[2]{\par\noindent\bld{#1}\quad #2\par}
+\startguide
+\partmark{第 5 章 \quad / \quad 读题与测量}{jade}
+\pg{1}{01 \quad / \quad JOINT PROBABILITY \qquad Q8(e)}{什么时候要换基？先写出想测到的态}{第五章分册第 41 页题 8(e) · 第 24 页式 (5.113)--(5.116)}
+\ask{两个自旋 $\oh$ 粒子处于 singlet。先测粒子 1 的 $S_{1z}$，再测粒子 2 的 $S_{2x}$。求依次得到 $+\hbar/2$ 和 $-\hbar/2$ 的联合概率。}
+\pageintro{第一笔}{$\ket{+z}=\ket{\up_z}$，$\ket{-x}=\ket{\dn_x}$。按粒子顺序写出目标态 $\zx=\ket{+z}_1\otimes\ket{-x}_2$。}
+\[
+ \underbrace{\sing=\frac{\ket{+z,-z}-\ket{-z,+z}}{\sqrt2}}_{\text{给的是 }z\otimes z\text{ 基下的展开}}
+ \quad\longrightarrow\quad
+ \underbrace{\vphantom{\frac11}P(+z,-x)=\left|\br{+z,-x}{0,0}\right|^2}_{\text{问的是 }z\otimes x\text{ 基中的一个系数}}
+\]
+\bld{判断方法}\quad 比较当前展开与目标态的每一格。粒子 1 的测量轴已一致，先留下第一格为 $+z$ 的项。第二格给的是 $\szm$，要求的是 $\sxm$，只要算它们的重叠 $\br{-x}{-z}$。
+\tpc{1 \quad 先把两次测量分开}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,thick]
+\node[ink] (a) at (0,0) {$\sing$};
+\node[jade] (b) at (4,0.89) {$\ket{+z,-z}$};
+\node[muted] (c) at (4,-0.89) {$\ket{-z,+z}$};
+\foreach \p/\v/\h in {d/1.36/{+z,+x},e/.45/{+z,-x},f/-.45/{-z,+x},g/-1.36/{-z,-x}}{
+\node[ink] (\p) at (9,\v) {$\ket{\h}$};}
+\path[draw=jade,->] (a)-- node[above,sloped] {$1/2$} (b);
+\path[draw=muted,->] (a)-- node[below,sloped] {$1/2$} (c);
+\foreach \i/\j in {b/d,c/f,c/g}{\draw[->,muted] (\i)--node[midway,fill=white,inner sep=1pt] {$1/2$} (\j);}
+\draw[->,jade,line width=1.3pt] (b)--node[midway,fill=white,inner sep=1pt] {$1/2$} (e);
+\foreach \y in {1.36,-.45,-1.36}{\node[muted] at (11.7,\y) {$1/4$};}
+\node[fill=mint,text=jade] at (11.7,.45) {$\boldsymbol{1/4}$};
+\node[anchor=west,jade] at (12.23,.45) {\sffamily\bfseries 所求};
+\node[ink] at (2,1.73) {测粒子 1 的 $z$};
+\node[ink] at (6.45,1.73) {测粒子 2 的 $x$};
+\node[ink] at (11.7,1.96) {联合概率};
+\end{tikzpicture}
+\end{center}
+测得 $+z$ 的概率为 $1/2$。此时双粒子态归一化为 $\ket{+z,-z}$，粒子 2 的 $z$ 分量确定。按讲义相位，
+\[
+ \szm=\frac{\sxp+\sxm}{\sqrt2}
+ \quad\Rightarrow\quad
+ \underbrace{P(-x\mid +z)}_{\text{已知第一次读数}}
+ =|\br{-x}{-z}|^2=\frac12,\qquad
+ \boxed{P(+z,-x)=\frac12\cdot\frac12=\frac14}.
+\]
+\tpc{2 \quad 只求一个结果时，直接算一个内积}
+\[
+ \begin{aligned}
+ \br{+z,-x}{0,0}
+ &=\frac{1}{\sqrt2}\big(
+ \underbrace{\br{+z}{+z}}_{1}\underbrace{\br{-x}{-z}}_{1/\sqrt2}
+ -\underbrace{\br{+z}{-z}}_{0}\br{-x}{+z}\big)=\frac12 .
+ \end{aligned}
+\]
+这一步算出的是\hot{概率幅}。取模平方得 $1/4$。两个算符作用于不同粒子，彼此对易，可直接投影。
+\par\bld{若要四种结果}\quad 把两项中粒子 2 的态都展开，直接读出四个系数。
+\[
+ \sing=\tfrac12\big(\ket{+z,+x}+\ket{+z,-x}-\ket{-z,+x}+\ket{-z,-x}\big).
+\]
+\notefoot{读题索引}{已知第一次读数，再问第二次，算条件概率。两次读数同时满足要求，算联合概率。查 $x,y,z$ 看\toP{2}，任意夹角看\toP{3}。若问的是总自旋 $S^2$，转到\toP{4}。}
+
+\partmark{第 5 章 \quad / \quad 单自旋}{jade}
+\pg{2}{02 \quad / \quad SPIN ONE-HALF}{三条坐标轴的本征态怎样互换？}{第五章分册第 19、24 页 · 式 (5.87)、(5.113)}
+\pageintro{约定}{下文取 $\ket{\pm a}$ 为 $S_a$ 本征值 $\pm\hbar/2$ 的态。列向量均按 $(\szp,\szm)$ 排列，且 $\ket{\psi}=\alpha\szp+\beta\szm$，$|\alpha|^2+|\beta|^2=1$。}
+\tpc{1 \quad 从算符出发，推一次就能重建}
+\[
+ S_x=\frac{\hbar}{2}\vv{0&1\\1&0},\qquad
+ S_y=\frac{\hbar}{2}\vv{0&-\ii\\\ii&0},\qquad
+ S_z=\frac{\hbar}{2}\vv{1&0\\0&-1}.
+\]
+令 $\ket v=(a,b)^T$。把 $\hbar/2$ 约掉，解 $\sigma_k\ket v=\pm\ket v$。
+\[
+ \sigma_x\vv{a\\b}=\vv{b\\a}=\pm\vv{a\\b}
+ \ \Rightarrow\ b=\pm a,\qquad
+ \sigma_y\vv{a\\b}=\vv{-\ii b\\\ii a}=\pm\vv{a\\b}
+ \ \Rightarrow\ b=\pm\ii a.
+\]
+归一化给出 $|a|=|b|=1/\sqrt2$。每个基矢仍可选整体相位。下表与讲义式 (5.113) 完全一致。
+\begin{grid}{lXX}
+\bld{测量轴} & \bld{正本征态} $\ket{+a}$ & \bld{负本征态} $\ket{-a}$\\\midrule
+$z$ & $\szp$ & $\szm$\\
+$x$ & $(\szp+\szm)/\sqrt2$ & $(-\szp+\szm)/\sqrt2$\\
+$y$ & $(\szp+\ii\szm)/\sqrt2$ & $(\ii\szp+\szm)/\sqrt2$\\
+\end{grid}
+\tpc{2 \quad 给了 $z$ 基系数，怎么读出 $x,y$ 的测量概率？}
+把上表的 ket 取共轭转置得到 bra，再与 $\ket\psi$ 做内积。以 $+y$ 为例，$\bra{+y}=(1,-\ii)/\sqrt2$。
+\[
+ \begin{array}{c|cc}
+  & \br{+a}{\psi} & \br{-a}{\psi}\\ \hline
+ x & (\alpha+\beta)/\sqrt2 & (-\alpha+\beta)/\sqrt2\\[2pt]
+ y & (\alpha-\ii\beta)/\sqrt2 & (-\ii\alpha+\beta)/\sqrt2
+ \end{array}
+ \qquad P(\pm a)=|\br{\pm a}{\psi}|^2.
+\]
+令 $(\alpha,\beta)$ 依次为 $(1,0)$ 和 $(0,1)$，就得到反向展开。
+\[
+ \begin{aligned}
+ \szp&=(\sxp-\sxm)/\sqrt2,&\quad \szm&=(\sxp+\sxm)/\sqrt2,\\
+ \szp&=(\syp-\ii\symi)/\sqrt2,& \szm&=(-\ii\syp+\symi)/\sqrt2 .
+ \end{aligned}
+\]
+\tpc{3 \quad 为什么 $y$ 方向不能漏掉复共轭？}
+取 $\ket{\psi}=(\szp+\ii\szm)/\sqrt2$，则 $\br{+y}{\psi}=[1+(-\ii)\ii]/2=1$。沿 $y$ 测必得正，沿 $x$ 测正的概率却是 $|(1+\ii)/2|^2=1/2$。漏掉复共轭会把第一个答案算成零。
+\notefoot{换相位}{常见写法 $(\szp-\szm)/\sqrt2$ 等于本页的 $-\sxm$。相应概率幅反号，概率不变。若基不动，只改变叠加态里某一项的符号，相对相位就会变化，见\toP{4}。}
+
+\partmark{第 5 章 \quad / \quad 任意测量轴}{jade}
+\pg{3}{03 \quad / \quad ARBITRARY AXES}{两个方向夹角变了，哪一步跟着变？}{第五章分册第 19、24 页 · 式 (5.87)--(5.90)、(5.113)--(5.117)}
+\pageintro{先分清角度}{先沿 $z$ 测，再沿 $\nvec=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$ 测。此时 $\theta$ 恰好就是两轴夹角。若两轴都任意，用 $\cos\theta=\bm a\cdot\bm b$ 求它们的夹角。}
+\tpc{1 \quad 从本征方程看半角是怎么来的}
+在 $z$ 基中，令 $c=\cos(\theta/2)$，$s=\sin(\theta/2)$。测量算符是
+\[
+ S_{\nvec}=\frac{\hbar}{2}
+ \vv{\cos\theta&\ee^{-\ii\phi}\sin\theta\\
+ \ee^{\ii\phi}\sin\theta&-\cos\theta}.
+\]
+求正本征态 $(u,v)^T$。第一行给出 $\ee^{-\ii\phi}\sin\theta\,v=(1-\cos\theta)u$。在 $0<\theta<\pi$，
+\[
+ \frac vu=\ee^{\ii\phi}\frac{1-\cos\theta}{\sin\theta}
+ =\ee^{\ii\phi}\frac{2s^2}{2sc}=\ee^{\ii\phi}\frac sc .
+\]
+取 $u=c$ 使态归一。第二列可取与第一列正交的归一向量。以下两式在两极仍成立。
+\[
+ \boxed{\ket{\nvec,+}=c\szp+\ee^{\ii\phi}s\szm,\qquad
+ \ket{\nvec,-}=-\ee^{-\ii\phi}s\szp+c\szm}
+\]
+例如单自旋 $\szm$，沿 $\nvec$ 测负的概率为 $|\br{\nvec,-}{-z}|^2=c^2$。$x$ 轴取 $(\theta,\phi)=(\pi/2,0)$，$y$ 轴取 $(\pi/2,\pi/2)$。
+\tpc{2 \quad 把题 8(e) 的第二个测量方向换成 $\nvec$}
+单重态沿任意同一方向都完全反相关。第一次测粒子 1 得 $+z$ 后，粒子 2 为 $\szm$。第一步概率不变，第二步用刚才的内积。
+\[
+ \begin{aligned}
+ P(+z,-\nvec)&=\tfrac12|\br{\nvec,-}{-z}|^2
+ =\tfrac12\cos^2(\theta/2)=\frac{1+\cos\theta}{4},\\
+ P(+z,+\nvec)&=\tfrac12|\br{\nvec,+}{-z}|^2
+ =\tfrac12\sin^2(\theta/2)=\frac{1-\cos\theta}{4}.
+ \end{aligned}
+\]
+\begin{grid}{lXXX}
+\bld{夹角} & $P(-\nvec\mid +z)$ & $P(+z,-\nvec)$ & $P(+z,+\nvec)$\\\midrule
+$0^\circ$ 同轴 & $1$ & $1/2$ & $0$\\
+$60^\circ$ & $3/4$ & $3/8$ & $1/8$\\
+$90^\circ$ 题 8(e) & $1/2$ & $1/4$ & $1/4$\\
+$180^\circ$ 反向 & $0$ & $0$ & $1/2$\\
+\end{grid}
+\tpc{3 \quad 任意两轴的速算公式}
+令 $s_1,s_2=\pm1$ 代表结果的符号，实际测量值是 $s_i\hbar/2$。对单重态，
+\[
+ \boxed{P(s_1,s_2)=\frac{1-s_1s_2\,\bm a\cdot\bm b}{4}}.
+\]
+\notefoot{指定读数与异号}{$60^\circ$ 时，“先正后负”是 $3/8$。若只问“两者异号”，还要加上“先负后正”，合计 $3/4$。这里把两个互斥读数组合的概率相加。}
+
+\partmark{第 5 章 \quad / \quad 双自旋}{plum}
+\pg{4}{04 \quad / \quad PRODUCT AND COUPLED BASES}{两个自旋，应该保留哪两个标签？}{第五章分册第 23、41 页 · 式 (5.108)--(5.111)、题 8(b)(e)(g)}
+\pageintro{先写测量算符}{以下省略 $z$ 下标时，$\ud$ 表示 $\ket{\up_z}_1\otimes\ket{\dn_z}_2$。耦合态 $\ket{S,M}$ 中的两个数字描述整个系统，总投影为 $M\hbar$。}
+\begin{grid}{llX}
+\bld{问的物理量} & \bld{优先用的基} & \bld{第一步}\\\midrule
+$S_{1z},S_{2x}$ & $z\otimes x$ 直积基 & 把结果写成 $\ket{\pm z,\pm x}$，按粒子逐项投影\\
+$S_z=S_{1z}+S_{2z}$ & $z\otimes z$ 或耦合基 & 将所有 $m_1+m_2=M$ 的正交分量概率相加\\
+$\svec^2,S_z$ & 耦合基 & 先按 $M$ 分组，再在每组里确定 $S$\\
+$\svec_1\cdot\svec_2$ & 耦合基 & 用 $2\svec_1\cdot\svec_2=\svec^2-\svec_1^2-\svec_2^2$\\
+\end{grid}
+\tpc{1 \quad 从直积基到耦合基，只需处理 $M=0$ 的两项}
+$M=1$ 只有 $\uu=\ket{1,1}$，$M=-1$ 只有 $\ddn=\ket{1,-1}$。从最高权态降一次，
+\[
+ \underbrace{S_-\ket{1,1}}_{\sqrt2\hbar\ket{1,0}}
+ =(S_{1-}\otimes I+I\otimes S_{2-})\uu=\hbar(\du+\ud).
+\]
+归一化得到对称态。与它正交的另一个归一态取反对称组合。将两式相加、相减便能反解。
+\[
+ \begin{aligned}
+ \ket{1,0}&=\frac{\ud+\du}{\sqrt2},& \ud&=\frac{\ket{1,0}+\sing}{\sqrt2},\\
+ \sing&=\frac{\ud-\du}{\sqrt2},& \du&=\frac{\ket{1,0}-\sing}{\sqrt2}.
+ \end{aligned}
+\]
+\tpc{2 \quad 同一个 $\ud$，测不同量时会得到什么？}
+测总 $S_z$，两项都有 $M=0$，故一定得到零。测 $\svec^2$，读数为 $\hbar^2 S(S+1)$，所以 $2\hbar^2$ 和 $0$ 各占 $1/2$。测粒子 1、2 各自的 $z$，则一定先正后负。
+\par\hot{相对负号会改变物理态。}固定直积基，将 $\sing$ 中间的减号改成加号就得到 $\ket{1,0}$。两者沿 $z$ 测得各组读数的概率相同，测总自旋平方却能完全区分它们。
+\tpc{3 \quad 题 8(g) 的能量本征基怎么选？}
+本题的 $H=J(S_{1x}S_{2x}+S_{1y}S_{2y})/\hbar^2$。把横向耦合写成升降算符，$J>0$。
+\[
+ H=\frac{J}{2\hbar^2}(S_{1+}S_{2-}+S_{1-}S_{2+}),\qquad
+ H\ud=\tfrac J2\du,\quad H\du=\tfrac J2\ud.
+\]
+故 $H$ 在 $(\ud,\du)$ 中是 $(J/2)\sigma_x$。和、差正好将它对角化。平行的两个态被 $H$ 湮灭。
+\[
+ E_{1,1}=E_{1,-1}=0,\qquad E_{1,0}=J/2,\qquad E_{0,0}=-J/2 .
+\]
+\notefoot{检查}{若初态为 $\ud$，测能量只可能得到 $\pm J/2$，各占一半。两个零能态与初态都正交。}
+
+\partmark{第 5 章 \quad / \quad 坐标与算符}{plum}
+\pg{5}{05 \quad / \quad CHANGE OF COORDINATES}{换基矩阵怎么排？为什么会有共轭转置？}{第五章分册第 12、23 页 · 例 5.6、式 (5.110)、练习 5.9}
+\key{固定约定}{旧基 $\{\ket{e_i}\}$ 和新基 $\{\ket{f_j}\}$ 都正交归一。把第 $j$ 个新基矢在旧基中的坐标放到 $U$ 的第 $j$ 列，故 $U_{ij}=\br{e_i}{f_j}$，$U^\dagger U=I$。先看列里放了什么，再定方向。}
+\tpc{1 \quad 求态的坐标，先把同一个 ket 写两遍}
+\[
+ \ket\psi=\sum_i c_i\ket{e_i}=\sum_j d_j\ket{f_j},\qquad
+ \ket{f_j}=\sum_i\underbrace{\br{e_i}{f_j}}_{U_{ij}}\ket{e_i}.
+\]
+代回去并收集 $\ket{e_i}$ 前面的系数，得 $c_i=\sum_j U_{ij}d_j$。因此
+\[
+ \boxed{c_{\old}=U c_{\newb},\qquad c_{\newb}=U^\dagger c_{\old}},
+ \qquad d_j=\br{f_j}{\psi}=\sum_i U_{ij}^* c_i .
+\]
+只问一个指定结果时，只算对应的 $d_j$。若新基为本征基，同一个 $a$ 对应多个正交态，取整个本征空间的投影，
+\[
+ \Pi_a=\sum_{j:\,a_j=a}\ket{f_j}\bra{f_j},\qquad
+ P(a)=\|\Pi_a\ket\psi\|^2=\sum_{j:\,a_j=a}|d_j|^2 .
+\]
+\tpc{2 \quad 求算符的矩阵，输入和输出都要换坐标}
+让 $A$ 作用在任意新坐标列 $d$ 上。先用 $U$ 转为旧坐标，再作用旧矩阵，最后用 $U^\dagger$ 转回。
+\[
+ d\xrightarrow{\ U\ }Ud\xrightarrow{\ A_{\old}\ }A_{\old}Ud
+ \xrightarrow{\ U^\dagger\ } U^\dagger A_{\old}U d
+ \quad\Longrightarrow\quad \boxed{A_{\newb}=U^\dagger A_{\old}U}.
+\]
+第 $i,j$ 个元素正是 $\mel{f_i}A{f_j}$。若新基由 $A$ 的本征态构成，结果应为对角阵。
+\tpc{3 \quad 算一遍 $z$ 基到 $x$ 基}
+按\toP{2} 的相位取新基 $(\sxp,\sxm)$。把这两列并起来，
+\[
+ U_x=\frac1{\sqrt2}\vv{1&-1\\1&1},\qquad
+ [\szm]_x=U_x^\dagger\vv{0\\1}=\frac1{\sqrt2}\vv{1\\1},\qquad
+ [S_x]_x=U_x^\dagger\frac{\hbar\sigma_x}{2}U_x=\frac{\hbar}{2}\vv{1&0\\0&-1}.
+\]
+两粒子题只换第二个粒子的基时，坐标列乘 $I\otimes U_x^\dagger$。对 $\sing$，按 $++,+-,-+,--$ 的顺序，$(0,1,-1,0)^T/\sqrt2$ 就变成 $(1,1,-1,1)^T/2$。
+\tpc{4 \quad 讲义式 (5.110) 为什么直接左乘 $C$？}
+那里把实的 CG 系数按耦合态逐行排列，$C_{ji}=\br{f_j}{e_i}$。因此 $C=U^\dagger$，两种写法相同。比如 $\sing$ 对应的那一行为 $(0,1,-1,0)/\sqrt2$，乘直积基坐标就得到单重态的概率幅。
+\notefoot{分清三个动作}{换基只改坐标，同一态的预测不变。主动旋转把态变为 $R\ket\psi$。理想投影测量若实际读到 $a$，则更新为 $\Pi_a\ket\psi/\sqrt{P(a)}$，其中 $P(a)>0$。}
+
+\partmark{第 5 章 \quad / \quad 自旋一与练习}{rust}
+\pg{6}{06 \quad / \quad SPIN ONE \qquad Q3(b,c)}{自旋为 1 时，怎样构造新基？}{第五章分册第 12、39 页 · 式 (5.58)、(5.168)、题 3(b,c)}
+\ask{旧基为 $(\ket{1,1},\ket{1,0},\ket{1,-1})$，新基为 $(\ket X,\ket Y,\ket Z)$，分别为 $S_x,S_y,S_z$ 的零本征态。求新基中的自旋矩阵。这里是一个自旋为 1 的粒子。}
+\tpc{1 \quad 三个基矢分别解三个本征方程}
+在旧基里，设 $v=(a,b,c)^T$。用式 (5.168) 直接乘，先不管归一化。
+\[
+ S_xv=\frac{\hbar}{\sqrt2}\vv{b\\a+c\\b},\qquad
+ S_yv=\frac{\hbar}{\sqrt2}\vv{-\ii b\\\ii(a-c)\\\ii b},\qquad
+ S_zv=\hbar\vv{a\\0\\-c}.
+\]
+第一个等于零要求 $b=0,\ c=-a$。第二个要求 $b=0,\ c=a$。第三个要求 $a=c=0$。按例 5.6 的相位，取
+\[
+ [\ket X]_z=\frac1{\sqrt2}\vv{-1\\0\\1},\quad
+ [\ket Y]_z=\frac{\ii}{\sqrt2}\vv{1\\0\\1},\quad
+ [\ket Z]_z=\vv{0\\1\\0}
+ \quad\Rightarrow\quad
+ U=\vv{-\rt&\ii/\sqrt2&0\\0&0&1\\\rt&\ii/\sqrt2&0}.
+\]
+三列归一且两两正交，如 $\br X Y=(-\ii+\ii)/2=0$。这三个态来自三个不同算符，每个态只要求对应的那个分量为零。
+\tpc{2 \quad 先用算符作用读列，再用 $U^\dagger S_i U$ 核对}
+$S_z$ 在旧基为 $\hbar\,\diag(1,0,-1)$。例如 $S_z\ket X$ 的旧坐标是 $\hbar(-1,0,-1)^T/\sqrt2$，与 $\ii\hbar\ket Y$ 相同。于是
+\[
+ S_z\ket X=\ii\hbar\ket Y,\quad S_z\ket Y=-\ii\hbar\ket X,\quad S_z\ket Z=0
+ \quad\Rightarrow\quad
+ [S_z]_{XYZ}=\hbar\vv{0&-\ii&0\\\ii&0&0\\0&0&0}.
+\]
+第 1 列就是 $(0,\ii\hbar,0)^T$。同理得
+\[
+ [S_x]_{XYZ}=\hbar\vv{0&0&0\\0&0&-\ii\\0&\ii&0},\qquad
+ [S_y]_{XYZ}=\hbar\vv{0&0&\ii\\0&0&0\\-\ii&0&0}.
+\]
+检查每个矩阵均厄米，且$S_x,S_y,S_z$ 的矩阵分别有第 $1,2,3$ 列全零。若重新选相位 $U'=UD$，$D$ 为对角幺正阵，则相应的新矩阵为 $D^\dagger[S_i]_{XYZ}D$。
+\tpc{3 \quad 合上前五页，先选基再作答}
+\bld{A}\enspace 自旋 $\oh$ 处于 $(\szp-\szm)/\sqrt2$，测 $S_x$ 为负的概率？\par
+\bld{B}\enspace 两自旋 $\oh$ 处于 $\ud$，测 $\svec^2=0$ 的概率？\par
+\bld{C}\enspace 自旋 1 处于 $\ket X$，测 $S_z$ 的三种概率？
+\notefoot{答案}{A 用 $x$ 基，该态等于 $-\sxm$，概率为 1。B 用耦合基，$|\br{0,0}{\up\dn}|^2=1/2$。C 直接读 $U$ 的第一列，按 $+\hbar,0,-\hbar$ 的顺序，概率为 $(1/2,0,1/2)$。}
+
+\end{document}

@@ -1,0 +1,119 @@
+% !TeX root = PHY5410_Final.tex
+\partmark{对称性 \quad / \quad 04}{plum}
+\pg{21}{PS4 \quad / \quad Q1 \qquad C4 \quad / \quad ANISOTROPIC OSCILLATOR}{二维耦合振子，转轴、简并和四阶矩}{L187 题 1 \quad · \quad C4 第 28 页 \quad · \quad 手写 PS4 第 1--2 页}
+\ask{$H=(p_x^2+p_y^2)/(2m)+m\omega^2(5x^2+8xy+5y^2)/2$。找几何对称性、能谱、本征态、简并度和基态四阶矩。}
+\tpc{a \quad 看势能矩阵，交叉项先除以 2}
+矩阵 $\smat{5&4\\4&5}$ 的两个单位本征向量为 $(1,1)/\sqrt2$、$(1,-1)/\sqrt2$，本征值 $9,1$。取 $Q=(x+y)/\sqrt2$，$R=(x-y)/\sqrt2$，动量做同样正交变换。于是
+\[
+ H=\frac{P_Q^2+P_R^2}{2m}+\frac{m}2\big[(3\omega)^2Q^2+\omega^2R^2\big].
+\]
+两主轴各自可反号，得到恒等、关于 $y=x$ 和 $y=-x$ 的反射及绕原点转 $\pi$。不具备连续平面旋转对称性。
+\tpc{b \quad 频率比是 3 比 1，同一能量可以换量子}
+本征函数为 $\phi_{n_Q}^{3\omega}(Q)\phi_{n_R}^{\omega}(R)$，其中 $\phi_n^\nu$ 表示频率 $\nu$ 的归一谐振子波函数。
+\[
+ E=\hbar\omega(3n_Q+n_R+2),\quad N=3n_Q+n_R,\quad
+ g_N=\left\lfloor\frac N3\right\rfloor+1.
+\]
+因为 $n_Q=0,\ldots,\lfloor N/3\rfloor$，$n_R$ 随之确定。令 $A=a_Q^\dagger a_R^3$，则
+\[
+ [H,A]=(3\hbar\omega-3\hbar\omega)A=0,\quad
+ A\ket{q,r}=\sqrt{(q+1)r(r-1)(r-2)}\ket{q+1,r-3}\quad(r\ge3).
+\]
+若要厄米守恒量，取 $A+A^\dagger$。它把 $N=3$ 的 $\ket{0,3}$ 接到 $\ket{1,0}$，是动力学对称。
+\tpc{c \quad 只要先求两个协方差}
+令 $u=\hbar/(m\omega)$。基态是独立零均值高斯，$\av{Q^2}=u/6$，$\av{R^2}=u/2$，$\av{QR}=0$。逆变换给 $a=\av{x^2}=\av{y^2}=u/3$，$b=\av{xy}=-u/6$。四阶矩有三种配对，
+\[
+ \av{x^4}=\av{y^4}=3a^2=\frac{u^2}3,\quad
+ \av{x^3y}=\av{xy^3}=3ab=-\frac{u^2}6,\quad
+ \av{x^2y^2}=a^2+2b^2=\frac{u^2}6 .
+\]
+\notefoot{改系数}{若势能括号改成 $A(x^2+y^2)+2Bxy$，频率变成 $\omega\sqrt{A\pm B}$，束缚条件 $A>|B|$。$B$ 变号时两主轴软硬交换，含奇次 $y$ 的这两个四阶矩随之反号。}
+
+\pg{22}{C4 \quad / \quad Q6--8 \qquad ISOTROPIC OSCILLATOR}{各向同性振子，为什么会出现 U(3)}{L188 题 6--8 \quad · \quad AY2425T2 期末 Q3，补考 Q4 \quad · \quad L175--178}
+\ask{三维各向同性谐振子，写出能级、占据态及简并度，找空间旋转群及更大的线性模式变换群。补考把维数改成二，三个小问都能照此重做。}
+\tpc{a \quad 用 $d$ 维一次做完}
+对每一维定义 $a_i=\sqrt{m\omega/(2\hbar)}(x_i+ip_i/m\omega)$。由 $[x_i,p_j]=i\hbar\delta_{ij}$ 得 $[a_i,a_j^\dagger]=\delta_{ij}$，不同方向独立。
+\[
+ H=\hbar\omega\Big(\sum_i a_i^\dagger a_i+\frac d2\Big),\qquad
+ \ket{n_1,\ldots,n_d}=\prod_{i=1}^d\frac{(a_i^\dagger)^{n_i}}{\sqrt{n_i!}}\ket0 .
+\]
+$N=\sum_i n_i$ 是总激发量子数。一粒子也能有很大的 $N$。
+\tpc{b \quad 哪些变换保持哈密顿量}
+空间的正旋转 $R\in SO(d)$ 令坐标和动量同转，反射也保持这个势。若只考察线性、保粒子数的模混合，定义列 $\bm a' =u^\dagger\bm a$，则
+\[
+ [a'_i,a_j^{\prime\dagger}]=(u^\dagger u)_{ij},\qquad
+ \bm a^{\prime\dagger}\bm a'=\bm a^\dagger uu^\dagger\bm a.
+\]
+故任意 $u\in U(d)$ 保持括号与 $H$，$SO(d)$ 是其中的实正旋转子群。生成元可由 $E_{ij}=a_i^\dagger a_j$ 的厄米线性组合构造，$[H,E_{ij}]=\hbar(\omega_i-\omega_j)E_{ij}$。各向同性使所有这些差为零。
+\tpc{c \quad 计数时区分能级、群、空间三个维数}
+把 $N$ 个相同激发用 $d-1$ 个隔板分成 $d$ 份。另一方面 $u=e^{iK}$，厄米 $K$ 有 $d$ 个实对角元和 $d(d-1)/2$ 个复上三角元，共 $d^2$ 个实参数。
+\begin{grid}{lXlll}
+\bld{空间} & \bld{能量} & \bld{简并度} & $\dim U(d)$ & $\dim SO(d)$\\\midrule
+$d$ 维 & $\hbar\omega(N+d/2)$ & $\binom{N+d-1}{d-1}$ & $d^2$ & $d(d-1)/2$\\
+三维 & $\hbar\omega(N+3/2)$ & $(N+1)(N+2)/2$ & $9$ & $3$\\
+二维 & $\hbar\omega(N+1)$ & $N+1$ & $4$ & $1$\\
+\end{grid}
+\tpc{题 6 \quad 明写 $U(2)$ 的四个实参数}
+\[
+ u=e^{i\alpha}\vv{e^{i\beta}\cos\theta&e^{i\gamma}\sin\theta\\
+ -e^{-i\gamma}\sin\theta&e^{-i\beta}\cos\theta}.
+\]
+\notefoot{快速证明}{先取出行列式的一半相位，余下矩阵属于 $SU(2)$。第一行 $(u,v)$ 归一，第二行因正交且行列式为 1 必为 $(-v^*,u^*)$。三维 $N=2$ 有六态，按轨道分成 $\ell=2$ 与 $0$，数目 $5+1$。}
+
+\pg{23}{PS4 \quad / \quad Q2 \qquad C4 \quad / \quad Q2, Q9}{粒子空穴变换与时间反演}{L187--188 题 2、9 \quad · \quad 手写 PS4 第 3--4 页 \quad · \quad L161--164}
+\ask{四个无自旋费米模式，$H=V(-n_1-n_2+n_3+n_4)$，$V>0$。分清保能量、反转能量和反幺正三个条件。}
+\tpc{题 2(a) \quad 先找同能混合，再逐项代换}
+$n_i=f_i^\dagger f_i$ 都守恒。记 $N_-=n_1+n_2$，$N_+=n_3+n_4$，则 $H=V(N_+-N_-)$。两组内分别作幺正混合均不改变各自的总数，给出 $U(2)_-\times U(2)_+$。还可用同组的 $f_i^\dagger f_j$ 构造守恒量。
+
+两种变换都可写为 $Cf_iC^\dagger=f_{\pi(i)}^\dagger$，于是
+\[
+ \{f_{\pi(i)}^\dagger,f_{\pi(j)}\}=\delta_{ij},\qquad
+ Cn_iC^\dagger=f_{\pi(i)} f_{\pi(i)}^\dagger=1-n_{\pi(i)} .
+\]
+两个产生或两个湮灭算符的反对易子仍为零。代入 $H$ 后常数正负抵消。
+\begin{grid}{lXl}
+\bld{置换} & \bld{能量如何变化} & \bld{算符关系}\\\midrule
+$\pi=1$ & $N_\pm\mapsto2-N_\pm$，$H\mapsto-H$ & $\{C,H\}=0$\\
+$\pi=(13)(24)$ & $N_\pm\mapsto2-N_\mp$，$H\mapsto H$ & $[C,H]=0$\\
+\end{grid}
+\tpc{题 2(b) \quad 用占据数直接列满 16 态}
+下表每对数依次为 $(N_-,N_+)$。每一对代表 $\binom2{N_-}\binom2{N_+}$ 个 $\ket{n_1n_2n_3n_4}$，在各组内任选相应数量的模式填 1。
+\[
+\begin{array}{c|ccccc}
+ E/V &-2&-1&0&1&2\\\hline
+ (N_-,N_+) &(2,0)&(1,0),(2,1)&(0,0),(1,1),(2,2)&(0,1),(1,2)&(0,2)\\
+ g &1&4&6&4&1
+\end{array}
+\]
+若改成固定两粒子，只留下 $(2,0),(1,1),(0,2)$，简并度 $1,4,1$。全 Fock 空间的零能六态不可直接照搬。
+\tpc{题 9 \quad 无自旋时间反演}
+实势 $H=-\hbar^2\partial_x^2/(2m)+V(x)$ 与复共轭 $\Theta=K$ 对易。非简并束缚态满足 $\phi^*=e^{i\alpha}\phi$，故 $e^{i\alpha/2}\phi$ 可取实。自由平面波 $\psi_p(x,-t)^*=e^{i(-px-E_pt)/\hbar}$ 动量反向，$p\ne0$ 时有同能的 $-p$，不满足非简并前提。
+\notefoot{判断题}{反幺正的含义是 $\Theta i\Theta^{-1}=-i$。它可以与 $H$ 对易。粒子空穴题中的 $C$ 按题设是幺正的，也可以与 $H$ 反对易。两种“反”指向不同的运算。}
+
+\pg{24}{PS4 \quad / \quad Q3--5 \qquad C1 \quad / \quad Q9, Q11}{共同本征基、简并和守恒的证明题}{L187--188、L72--73 \quad · \quad 手写 PS4 第 4--5 页，PS1 第 13 页}
+\tpc{题 3 \quad 为什么对易能推出共同本征基}
+有限维厄米 $A,B$ 满足 $[A,B]=0$。对任意 $A\ket v=a\ket v$，
+\[
+ A(B\ket v)=B(A\ket v)=aB\ket v .
+\]
+因此 $B$ 将整个 $\mathcal H_a$ 映入自身，允许 $B\ket v=0$。若维数为 1，$B\ket v=b\ket v$。若有简并，限制 $B|_{\mathcal H_a}$ 仍厄米，在每个子空间内另选正交本征基再合并。反向证明只需在共同基中两矩阵都对角。注意任意选的一组简并态未必已经对角化 $B$。
+\tpc{题 4(a,b) \quad 两个不对易的对称性保证多少简并}
+若 $[X,H]=[Y,H]=0$ 且 $[X,Y]\ne0$，假设 $H$ 的能级全部非简并。由上一段，每个一维能量空间内 $X,Y$ 只能乘一个复数，所以二者在同一基中对角，矛盾。因此至少一个能级简并。
+\[
+ H=\diag(0,1,1),\qquad X=1\oplus\sigma_x,\quad Y=1\oplus\sigma_z .
+\]
+这组三阶矩阵满足所有前提，但 $E=0$ 非简并。更强的局部判据是 $[X,Y]\ket E\ne0$ 时，\bld{这个} $E$ 必简并。
+\tpc{题 4(c) \quad 加上反对易条件就能逐对配起来}
+若幺正 $X^2=Y^2=I$ 且 $XY=-YX$，则 $X=X^\dagger$，每个能量空间能分成 $X=\pm1$ 两部分。若 $X\ket{E,+}=\ket{E,+}$，则
+\[
+ X(Y\ket{E,+})=-Y\ket{E,+},\qquad H(Y\ket{E,+})=E(Y\ket{E,+}).
+\]
+$Y$ 把两边互换且 $Y^{-1}=Y$，所以两边等维，每个能级的简并度都是偶数。
+\tpc{题 5 \quad 连续幺正对称性怎样给出守恒量}
+按 $U(\epsilon)=I-i\epsilon G/\hbar+O(\epsilon^2)$，$G=i\hbar U'(0)$。微分 $U^\dagger U=I$ 在零点得 $U'(0)^\dagger=-U'(0)$，故 $G^\dagger=G$。微分 $[U(\epsilon),H]=0$ 得 $[G,H]=0$。若 $G$ 显含时，完整条件是
+\[
+ \frac{\dd G_H}{\dd t}=U_t^\dagger\left(\frac{\partial G}{\partial t}
+ +\frac i\hbar[H,G]\right)U_t=0 ,
+\]
+其中 $U_t$ 表示时间演化。仅对易还不足以消掉显式时间导数。
+\notefoot{课堂延伸}{离散平移 $T_a$ 与 $H$ 对易时可选 $T_a\psi=e^{-ika}\psi$，即 $\psi(x+a)=e^{ika}\psi(x)$，所以 $\psi=e^{ikx}u_k$ 且 $u_k$ 周期为 $a$。晶格动量只确定到 $2\pi\hbar/a$ 的整数倍。}

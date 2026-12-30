@@ -1,0 +1,126 @@
+% !TeX program = xelatex
+\input{style}
+\hypersetup{pdftitle={PHY5410 期末考场速查 | Chapters 1–6}}
+\renewcommand\footername{速查 \quad /}
+\startguide
+\partmark{第五章}{jade}
+\pg{1}{EXAM REFERENCE \quad / \quad CHAPTER 5}{角动量相加与双自旋}{第五章题 1、5--9 \quad · \quad 主册 3--8、12 页 \quad · \quad L211--222、235--236}
+\key{起手三行}{$\bj=\bj_1\otimes I+I\otimes\bj_2$，$M=m_1+m_2$，$J=|j_1-j_2|,\ldots,j_1+j_2$。从最大 $M$ 开始，先降完一组，再回到未满的最大 $M$ 做正交补。检查 $\sum_J(2J+1)=(2j_1+1)(2j_2+1)$。}
+\tpc{降阶、换基和测量}
+\[
+ J_\pm\ket{J,M}=\hbar\sqrt{(J\mp M)(J\pm M+1)}\ket{J,M\pm1},\quad
+ J_x=(J_++J_-)/2,\quad J_y=(J_+-J_-)/(2i).
+\]
+$J_\mp J_\pm=J^2-J_z^2\mp\hbar J_z$ 给出范数。降序基中 $J_-$ 的非零元在主对角线下方一格，$j=3/2$ 是 $\hbar(\sqrt3,2,\sqrt3)$。耦合态按列放进 $U$，则 $H'=U^\dagger HU$，$c'=U^\dagger c$。
+\tpc{两个自旋 $1/2$ \quad 主册 4--6 页}
+\[
+ T_+=\uu,\quad T_0=(\ud+\du)/\sqrt2,\quad T_-=\ddn,\quad S=(\ud-\du)/\sqrt2 .
+\]
+$T$ 交换对称，$S$ 反对称。电子空间对称配 $S$，反对称配 $T$。若态在积基 $\uu,\ud,\du,\ddn$ 下坐标 $(a,b,c,d)^T$，
+\[
+ P(S=0)=|b-c|^2/2,\quad P(2y-)=(|a+ib|^2+|c+id|^2)/2,\quad
+ P_{\rm singlet}(s,t)=\frac{1-st\,\bm n_1\cdot\bm n_2}{4}.
+\]
+最后一式用结果符号 $s,t=\pm1$。单重态先测 $z+$ 再测另一粒子 $x-$，联合概率 $1/4$，条件概率 $1/2$。
+\tpc{交换能量 \quad 先看 $M=0$ 的两列}
+\[
+ H=\frac{J_\perp}{2\hbar^2}(S_{1+}S_{2-}+S_{1-}S_{2+})+\frac{J_z}{\hbar^2}S_{1z}S_{2z},\quad
+ H_{M=0}=-\frac{J_z}4 I+\frac{J_\perp}2\sigma_x .
+\]
+$E_{T_\pm}=J_z/4$，$E_{T_0,S}=-J_z/4\pm J_\perp/2$。$XY$ 取 $J_z=0$，$S_z,S^2,\bs_1\cdot\bs_2$ 守恒，$S_x,S_y$ 不守恒。各向同性 $J_z=J_\perp$ 恢复三重简并。额外加 $-h(S_{1z}-S_{2z})/\hbar$ 时中间块再减 $h\sigma_z$。
+\tpc{轨道 $\ell$ 加自旋 $1/2$ \quad 主册 7--8 页}
+$A=\ket{M-\oh,\up}$，$B=\ket{M+\oh,\dn}$，$u,v=\sqrt{(\ell+1/2\pm M)/(2\ell+1)}$，上号取 $u$。两态都存在时
+\[
+ \ket{\ell+\oh,M}=uA+vB,\quad \ket{\ell-\oh,M}=-vA+uB,\quad
+ E_\pm=\frac{\lambda\hbar^2}2\begin{cases}\ell\\-(\ell+1)\end{cases}
+ \quad (H=\lambda\bl\cdot\bs).
+\]
+\notefoot{查错}{两支维数 $2\ell+2,2\ell$，$\ell=0$ 只有上支。取 $\ell=1,M=1/2$，$(u,v)=(\sqrt{2/3},1/\sqrt3)$。系数要与讲义的槽次序匹配，同一组态内降阶取正。}
+
+\pg{2}{EXAM REFERENCE \quad / \quad PS5 AND PS6}{三自旋与自旋 1，直接查展开式}{第五章题 3、4，第六章题 4 \quad · \quad 主册 9--11、18、42 页}
+\tpc{PS5 Q2 \quad 固定粒子顺序 1、2、3}
+$A$ 来自 $s_{12}=0$，$B$ 来自 $s_{12}=1$，两者总自旋 $1/2$。$Q$ 来自 $s_{12}=1$，总自旋 $3/2$。用一列三维坐标读懂六个态，另有 $Q_{\pm3/2}=\ket{\up\up\up},\ket{\dn\dn\dn}$。
+\[
+ \mathcal B_+=(\ket{\up\up\dn},\ket{\up\dn\up},\ket{\dn\up\up}),\qquad
+ \mathcal B_-=(\ket{\dn\dn\up},\ket{\dn\up\dn},\ket{\up\dn\dn}).
+\]
+\begin{grid}{lXXX}
+\bld{基底} & $A$ 的坐标 & $B$ 的坐标 & $Q$ 的坐标\\\midrule
+$\mathcal B_+$ & $(0,1,-1)/\sqrt2$ & $(2,-1,-1)/\sqrt6$ & $(1,1,1)/\sqrt3$\\
+$\mathcal B_-$ & $(0,-1,1)/\sqrt2$ & $(-2,1,1)/\sqrt6$ & $(1,1,1)/\sqrt3$\\
+\end{grid}
+\tpc{三条等强边，反铁磁 $J>0$}
+\[
+ H_H=\frac{J}{2}\left(\frac{S_{\rm tot}^2}{\hbar^2}-\frac94 I\right),
+ \qquad E_{A,B}=-3J/4,\quad E_Q=3J/4.
+\]
+只改 12 边为 $J+\delta$，$A$ 加 $-3\delta/4$，$B,Q$ 加 $\delta/4$。若改成标量手征项 $H_\chi=\kappa\,\bs_1\cdot(\bs_2\times\bs_3)/\hbar^3=i\kappa[P_{12},P_{23}]/4$，$Q$ 上为零，每个 $M$ 的 $(A,B)$ 块为 $\sqrt3\kappa\sigma_y/4$，态 $(A\pm iB)/\sqrt2$。
+
+赤道 $120^\circ$ 初态记 $\psi_0$，$q=(\ket{\up\up\up}+\ket{\dn\dn\dn})/\sqrt8$，$\alpha=3Jt/(4\hbar)$。按主册第 11 页相位，$\psi(t)=e^{-i\alpha}q+e^{i\alpha}(\psi_0-q)$，$\av{\bs_1}=\hbar(1+\cos2\alpha)\bm e_x/4$。
+\tpc{PS6 选做 \quad 两端反向场}
+记场强 $b>0$，$\lambda V=-\lambda b(S_{1z}-S_{2z})/\hbar$，$|\lambda b|\ll J$。固定 $M=\eta/2$，$\eta=\pm1$，在 $(A,B)$ 基内
+\[
+ PVP=\frac{\eta b}{\sqrt3}\sigma_x,\quad W=-\frac{4b^2}{9J}\vv{1&0\\0&0},\quad
+ E_s=-\frac{3J}4+s\frac{\lambda b}{\sqrt3}-\frac{2\lambda^2 b^2}{9J}\quad(s=\pm1).
+\]
+保留至二阶。好基态 $(A+s\eta B)/\sqrt2$，每支二重。二阶共同下移，不改变此阶能隙。
+\tpc{PS5 Q1 \quad 自旋 1，旧基按 $m=1,0,-1$}
+令 $c=\cos(\theta/2),s=\sin(\theta/2)$。$\ket{\bm n,+1}=(e^{-i\phi}c^2,\sqrt2cs,e^{i\phi}s^2)^T$。三个零本征态为
+\[
+ X=(-1,0,1)^T/\sqrt2,\quad Y=i(1,0,1)^T/\sqrt2,\quad Z=(0,1,0)^T .
+\]
+\notefoot{向列态}{在 $(X,Y,Z)$ 中 $(S_i)_{jk}=-i\hbar\epsilon_{ijk}$，$\ket{\bm n,0}=n_xX+n_yY+n_zZ$。换相位时用 $W^\dagger S_iW$，别只改某一列的符号。}
+
+\partmark{第六章}{rust}
+\pg{3}{EXAM REFERENCE \quad / \quad CHAPTER 6}{微扰论，按第六章题号查}{第六章全部 12 题 \quad · \quad L261--264 \quad · \quad 主册 13--20 页}
+\tpc{题 1、2、10 \quad 非简并与亮暗态 \hfill 主册 13--14 页}
+取 $H=H_0+\lambda V$。检查 $|\lambda V_{mn}|\ll |E_n^0-E_m^0|$。中间归一化 $\br n{\psi_n}=1$，
+\[
+ \ket{n^{(1)}}=\sum_{m\ne n}\frac{V_{mn}}{E_n^0-E_m^0}\ket m,\qquad
+ \delta E_n=\lambda V_{nn}+\lambda^2\sum_{m\ne n}\frac{|V_{mn}|^2}{E_n^0-E_m^0}.
+\]
+简并时 $P$ 投到整个同能级，先对角化 $PVP$，再算 $W=\sum_{k\notin P}PV\ket k\bra k VP/(E^0-E_k^0)$。只在一阶仍简并的块里再对角化 $W$。以上保留至二阶。
+
+题 2 的 $x=\lambda V$，$\Delta=E_1^0-E_0^0$，基态移 $5x-25x^2/\Delta$。题 10 的耦合列 $v=(a,b)^T$，$W=-vv^\dagger/\Delta$，亮态沿 $v$，暗态沿 $(-b^*,a^*)^T$。题 10 中 $\Delta=E_2-E_1>0$。
+\tpc{题 3、5、6、8 \quad 谐振子原题 \hfill 主册 15--16 页}
+$x_0=\sqrt{\hbar/(2m\omega)}$，$x=x_0(a+a^\dagger)$，$p=im\omega x_0(a^\dagger-a)$。静态 $V=fx$，
+\[
+ V_{nk}=fx_0(\sqrt k\,\delta_{n,k-1}+\sqrt{k+1}\,\delta_{n,k+1}),\quad
+ E_n^{(1)}=0,\qquad E_n^{(2)}=-\frac{f^2}{2m\omega^2}.
+\]
+含时 $V_S=-\lambda f x\,w(t)$。定义 $V_I=U_0^\dagger V_SU_0$，$U_S=U_0U_I$。令 $G=\int_0^t e^{i\omega u}w(u)\dd u$，$\alpha=i\lambda f x_0G/\hbar$。每次上升一步，两步的有序积分为 $G^2/2$。在 $|\alpha|\ll1$ 时最低阶为
+\[
+ A^I_{10}=\alpha,\quad A^S_{20}=e^{-5i\omega t/2}\alpha^2/\sqrt2,\quad
+ P_{02}=|\alpha|^4/2,\qquad A^I_{r0}=\alpha^r/\sqrt{r!}\ (r\ge1).
+\]
+$w=\cos\Omega t$ 取 $G=[F_t(\omega+\Omega)+F_t(\omega-\Omega)]/2$，$F_t(\nu)=(e^{i\nu t}-1)/(i\nu)$，$F_t(0)=t$。题 11 若 $w=e^{-t/\tau}$，取 $G=[1-e^{-(1/\tau-i\omega)t}]/(1/\tau-i\omega)$。
+\tpc{题 4、7、9、11、12 \quad 其他入口}
+题 4 见速查第 2 页。题 7 迭代 $U_I=I-(i/\hbar)\int_{t_i}^t V_I(u)U_I(u,t_i)\dd u$，晚时在左。题 7、11 推导见主册 17 页。
+
+题 9 环上陷阱 $C=V_0\sqrt\pi a/L$，$k=2\pi n/L$，偶、奇一阶能移 $-\lambda C(1\pm e^{-k^2a^2})$，$n=0$ 只有 $-\lambda C$。题 12 共振子空间 $(\ket{e,n},\ket{g,n+1})$ 内，$H/\hbar\omega=(n+1)I+\lambda\sqrt{n+1}\,\sigma_x$，见主册 19 页。
+\notefoot{如果换成平方驱动}{$x^2=x_0^2[a^2+(a^\dagger)^2+2N+1]$。$0\to2$ 一阶就有贡献，$0\to1$ 永远禁止。积分频率改为 $2\omega$。见主册 20、42 页。}
+
+\partmark{第一至四章}{plum}
+\pg{4}{EXAM REFERENCE \quad / \quad CHAPTERS 1--4}{前四章常用结果与全册题号索引}{索引左侧是章末题号，右侧是 42 页主册的页码}
+\tpc{C4 \quad 对称性与振子}
+$[G,H]=0$ 保持每个能量空间。若两个对称算符彼此不对易，则至少一个能级简并。若这两个幺正对称还满足 $X^2=Y^2=I,\ XY=-YX$，则每级偶重。$U=e^{-i\epsilon G/\hbar}$ 给 $G=i\hbar U'(0)$。
+
+$d$ 维等频振子 $E=\hbar\omega(N+d/2),\ g_N=\binom{N+d-1}{d-1}$，模混合 $U(d)$ 有 $d^2$ 个实参数。PS4 Q1 的 $Q,R=(x\pm y)/\sqrt2$，频率 $3\omega,\omega$，$g_N=\lfloor N/3\rfloor+1$。若 $u=\hbar/(m\omega)$，则 $\av{x^2}=u/3,\ \av{xy}=-u/6,\ \av{x^3y}=3\av{x^2}\av{xy}$。
+\tpc{C3 \quad 相位和位移}
+$D(z)=e^{zb^\dagger-z^*b}$，$D^\dagger bD=b+z$。$D\ket0$ 在 $H_0$ 下 $z(t)=ze^{-i\omega t}$，在 $DH_0D^\dagger$ 下均值不变。突然打开 $-fx$，从原基态得 $z(t)=fx_0(1-e^{-i\omega t})/(\hbar\omega)$。$\av x=2x_0\Re z(t)$，$\av p=2m\omega x_0\Im z(t)$。
+
+$A=i\bra n\dd\ket n$，$H=-\hbar\omega_B\bm n\cdot\sg/2$ 的低能态 $\gamma_+=-\Omega_C/2$。非周期规范加 $\arg\br{n(0)}{n(T)}$。$[A,B]=uA+vB$ 时，$e^{tA}Be^{-tA}=B+(e^{vt}-1)(uA+vB)/v$，$v=0$ 取极限。
+\tpc{C2、C1 \quad 模式、投影和归一化}
+$[E_{ij},E_{kl}]=\delta_{jk}E_{il}-\delta_{il}E_{kj}$，$E_{ij}=a_i^\dagger a_j$。费米每步符号 $(-1)^{\sum_{k<j}n_k}$。双模题 6 有 $E=-t(n_+-n_-)+VN(N-1)/2$。电子 Hubbard 的 $[H,\eta^\pm]=\pm U\eta^\pm$，$[H-UN/2,\eta^\pm]=0$。
+
+非正交基 $\|c\|^2=c^\dagger Gc$。正交积基下 $\rho_A=CC^\dagger$，$\rho_B=C^T\bar C$，测量 $p=\tr P\rho$，条件态 $P\rho P/p$。$M=a_0 I+\bm a\cdot\sg$ 厄米时，能谱 $a_0\pm|\bm a|$。
+\tpc{章末 74 题 \quad 题号 $\rightarrow$ 主册页码}
+\begin{grid}{lX}
+C1 & 1、6、8 $\to$ 36 \quad 2--5 $\to$ 37 \quad 7、10 $\to$ 38 \quad 9 $\to$ 24 \quad 11 $\to$ 36、24 \quad 12、19、20 $\to$ 39 \quad 13--18 $\to$ 40\\
+C2 & 1、2 $\to$ 29--30 \quad 3、14 $\to$ 31 \quad 4 $\to$ 5 \quad 5、9、10 $\to$ 34 \quad 6、16 $\to$ 30 \quad 7 $\to$ 32 \quad 8、13 $\to$ 33 \quad 11、12、15 $\to$ 35\\
+C3 & 1、6 $\to$ 25 \quad 2、5 $\to$ 26 \quad 3 $\to$ 37 \quad 4、8 $\to$ 28 \quad 7 $\to$ 27\\
+C4 & 1 $\to$ 21 \quad 2、9 $\to$ 23 \quad 3--5 $\to$ 24 \quad 6--8 $\to$ 22\\
+C5 & 1 $\to$ 3 \quad 2、3 $\to$ 9 \quad 4 $\to$ 10--11 \quad 5、7 $\to$ 5 \quad 6、8 $\to$ 4--6 \quad 9 $\to$ 7--8\\
+C6 & 1 $\to$ 13 \quad 2、10 $\to$ 14 \quad 3、5、6、8 $\to$ 15--16 \quad 4 $\to$ 18 \quad 7、11 $\to$ 17 \quad 9、12 $\to$ 19\\
+\end{grid}
+\end{document}

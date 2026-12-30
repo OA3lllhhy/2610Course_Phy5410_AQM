@@ -1,0 +1,90 @@
+% !TeX program = xelatex
+% 在本目录运行 latexmk -xelatex main.tex，或在编辑器中选 XeLaTeX。
+\documentclass[a4paper,10pt]{article}
+\usepackage{sheet}
+
+% 复制一整段 problem 或 definition 即可新增条目。两类条目独立编号，自动生成 PDF 书签。
+% 下面是空白模板，选中后按 ⌘/ 去掉行首的 %。不需要的字段可以整行删掉。
+% 来源留空写 {}。标题尽量用文字，数学式放在正文。
+%
+% \begin{definition}{概念名称}{章号 / 页码}
+%   用一句话写出定义和成立条件。
+%   \[
+%     A = B
+%   \]
+% \end{definition}
+%
+% \begin{problem}{题型或要找的量}{章号 / 题号}
+%   \cue{题目给了什么？什么条件下能用这条公式？}
+%   \[
+%     A = B
+%   \]
+%   \how{先选什么基底，再算哪个量，最后怎样读出答案。}
+%   \verify{最容易错的一步，或一个能快速验算的特例。}
+% \end{problem}
+%
+% 常用写法（放在数学模式中）
+% \ket{n}  \bra{m}  \br{m}{n}  \mel{m}{V}{n}  \av{A}  \comm{A}{B}
+% \up  \dn  \uu  \ud  \du  \ddn  \tr  \bm{S}
+% 长公式用 \begin{aligned} ... &= ... \\ & ... \end{aligned} 在等号处换行。
+
+\begin{document}
+\begin{multicols}{2}
+\raggedcolumns
+
+% 定义示例
+\begin{definition}{State Postulate}{Chapter 1, p. 2}
+  A physical pure state is represented by a ray in the Hilbert space, with a state vector $\ket{\psi}$ as its representative.
+\end{definition}
+
+\begin{definition}{Observable Postulate}{Chapter 1, p. 12}
+  A physical observable is represented by a Hermitian (self-adjoint) operator acting on the Hilbert space.
+\end{definition}
+
+% 示例 1 · 两列对照表，每行用 & 分隔，末尾写 \\。
+
+
+\begin{problem}{两个自旋的单重态概率}{第 5 章}
+  \cue{两个自旋均为 $\tfrac12$。求下列归一化态中 $S=0$ 的概率。}
+  \[
+    \ket{\psi}=a\uu+b\ud+c\du+d\ddn .
+  \]
+  \begin{lookup}
+    \textbf{总自旋态} & \textbf{积基展开} \\
+    \midrule
+    单重态 $\ket{0,0}$ & $(\ud-\du)/\sqrt{2}$ \\
+    三重态 $\ket{1,0}$ & $(\ud+\du)/\sqrt{2}$ \\
+    三重态 $\ket{1,\pm1}$ & $\uu$ 或 $\ddn$，依次对应 $+1,-1$ \\
+  \end{lookup}
+  \how{只取 $M=0$ 的两项，先把振幅相减，再取模平方。}
+  \[
+    P(S=0)=|\br{0,0}{\psi}|^2=\frac{|b-c|^2}{2}.
+  \]
+  \verify{$b=c$ 时单重态概率为零，即使 $M=0$ 也成立。}
+\end{problem}
+
+% 示例 2 · 分步解题。题源的页码按合订本 PDF 阅读器计。
+\begin{problem}{谐振子基态的二阶能量修正}{例 6.2 · p. 243}
+  \cue{频率为 $\omega$ 的谐振子受到微扰 $\lambda V$，
+    $V=\tfrac12 m\Omega^2 x^2$，且 $|\lambda|\Omega^2\ll\omega^2$。}
+  \how{先算 $x^2\ket{0}$，找出能贡献二阶修正的中间态。}
+  \[
+    x^2\ket{0}=\frac{\hbar}{2m\omega}
+    \bigl(\ket{0}+\sqrt{2}\ket{2}\bigr).
+  \]
+  二阶求和排除原态，只剩 $\ket{2}$。记 $V_{20}=\mel{2}{V}{0}$。
+  \[
+    \begin{aligned}
+      E_0^{(2)} &= \frac{|V_{20}|^2}{E_0^{(0)}-E_2^{(0)}} \\
+                &= \frac{1}{-2\hbar\omega}
+                   \left(\frac{\sqrt{2}\hbar\Omega^2}{4\omega}\right)^2
+                 = -\frac{\hbar\Omega^4}{16\omega^3}.
+    \end{aligned}
+  \]
+  \verify{分母为负。把 $\tfrac{\hbar}{2}\sqrt{\omega^2+\lambda\Omega^2}$
+    展开到二阶，$\lambda^2$ 的系数应等于 $E_0^{(2)}$。}
+\end{problem}
+
+% 在这里继续加题或定义。单条内容不要超过一整栏。
+\end{multicols}
+\end{document}

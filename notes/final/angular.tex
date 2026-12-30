@@ -1,0 +1,319 @@
+% !TeX root = PHY5410_Final.tex
+\partmark{角动量相加 \quad / \quad 02}{jade}
+\pg{3}{C5 \quad / \quad ADDITION OF ANGULAR MOMENTUM}{没有 CG 表，怎样自己造出耦合基}{C5 题 1、6、9 \quad · \quad C5 第 20--27 页 \quad · \quad L211--222}
+\ask{给定 $j_1,j_2$，要求列出允许的 $J$，展开 $\ket{J,M}$，或求积态测得某个 $J$ 的概率。先用 $M$ 把矩阵拆小。}
+\tpc{01 \quad 写清两个空间，先数维数}
+令 $\bj=\bj_1\otimes\id_2+\id_1\otimes\bj_2$，下文跨空间的乘积有时简记。不同粒子的算符对易，故 $[J_a,J_b]=i\hbar\epsilon_{abc}J_c$。两种基都保留 $j_1,j_2$，只把 $m_1,m_2$ 换成 $J,M$。
+\[
+ M=m_1+m_2,\qquad J=|j_1-j_2|,\ldots,j_1+j_2,\qquad
+ \sum_J(2J+1)=(2j_1+1)(2j_2+1).
+\]
+为什么每个 $J$ 恰出现一次？设 $j_1\ge j_2$。在 $M=j_1+j_2-r$ 层，$0\le r\le 2j_2$，把 $r$ 次降低分给两个粒子有 $r+1$ 种。前面造好的 $r$ 组各占一维，余下一维正好开一组。
+\fig{multiplets}
+\hint{图中 $j_1=1,\ j_2=1/2$，正负号表示 $m_2=\pm1/2$。在中间两层，各有两个积态，也各有两个耦合态。}
+\tpc{02 \quad 每降低一次就除以那一步的范数}
+由 $[J_z,J_\pm]=\pm\hbar J_\pm$、$[J^2,J_\pm]=0$，作用后只变 $M$。再用 $J_\mp J_\pm=J^2-J_z^2\mp\hbar J_z$ 求模方，依次选相位使系数非负，得到
+\[
+ J_\pm\ket{J,M}=\hbar\sqrt{(J\mp M)(J\pm M+1)}\,\ket{J,M\pm1}.
+\]
+端点外的作用为零。最高态是 $\ket{j_1,j_1}\ket{j_2,j_2}$。右边对积态用 $J_{1-}+J_{2-}$，左边除以总角动量的降阶系数。降到底后，回到还没填满的最大 $M$。
+记 $J_*=j_1+j_2$，$A,B$ 分别是第一、第二个磁量子数从最高值降 1 的单位积态。若 $j_1,j_2>0$，第一次降阶及其正交补直接给
+\[
+ \ket{J_*,J_*-1}=\frac{\sqrt{j_1}A+\sqrt{j_2}B}{\sqrt{J_*}},\qquad
+ \ket{J_*-1,J_*-1}=\frac{-\sqrt{j_2}A+\sqrt{j_1}B}{\sqrt{J_*}} .
+\]
+\tpc{03 \quad 正交补出来的为什么是最高态}
+取该层中与所有已知态正交的单位矢量 $\ket{\chi}$。上一层任意 $\ket\eta$ 降下来都在已知空间中，因此 $\mel{\eta}{J_+}{\chi}=\br{J_-\eta}{\chi}=0$。由升阶系数为零得 $J=M$，再开始降阶。
+\notefoot{读概率}{设 $U$ 的列是耦合基在积基中的坐标，则 $c_{\rm coupled}=U^\dagger c_{\rm product}$、$H_{\rm coupled}=U^\dagger HU$。只问 $J$ 时要对所有 $M$ 及重复的中间量子数求概率和。L216 的实矩阵 $C$ 把系数排在行上，$C=U^T$。}
+
+\pg{4}{C5 \quad / \quad Q8 (a--b) \quad + \quad Q6}{两个自旋二分之一，完整推出四个态}{L236 题 8(a,b) \quad · \quad L235 题 6 \quad · \quad L211--217 例 5.9}
+\ask{两个可区分的自旋 $1/2$，写总自旋对易代数，说明积基为何不全是 $S^2$ 的本征基，构造 $S^2,S_z$ 的共同本征态。这是讲义合并的三份期末题的起点。}
+\tpc{a \quad 算符定义里要写单位因子}
+\[
+\begin{aligned}
+ S_a&=S_{1a}\otimes\id_2+\id_1\otimes S_{2a},\qquad
+ S_\pm=S_{1\pm}\otimes\id_2+\id_1\otimes S_{2\pm},\\
+ [S_a,S_b]&=[S_{1a},S_{1b}]\otimes\id_2+\id_1\otimes[S_{2a},S_{2b}]
+ =i\hbar\sum_c\epsilon_{abc}S_c .
+\end{aligned}
+\]
+交叉项为零，因为 $(A\otimes I)(I\otimes B)=A\otimes B=(I\otimes B)(A\otimes I)$。于是
+\[
+ [S^2,S_z]=[S_x^2,S_z]+[S_y^2,S_z]
+ =-i\hbar\{S_x,S_y\}+i\hbar\{S_y,S_x\}=0 .
+\]
+\tpc{b \quad 为什么要在中间两维换基}
+按 $\mathcal B=(\uu,\ud,\du,\ddn)$ 排列，$S_z/\hbar=\diag(1,0,0,-1)$。展开
+\[
+ S^2=S_1^2+S_2^2+2S_{1z}S_{2z}+S_{1+}S_{2-}+S_{1-}S_{2+}.
+\]
+例如 $\ud$ 的对角部分给 $\hbar^2(3/4+3/4-1/2)\ud$，最后一项给 $\hbar^2\du$，故
+\[
+ S^2\ud=\hbar^2(\ud+\du),\qquad
+ \frac{S^2}{\hbar^2}=\vv{2&0&0&0\\0&1&1&0\\0&1&1&0\\0&0&0&2}.
+\]
+\tpc{先降阶，再补正交态}
+$\uu$ 是唯一的 $M=1$ 态，且 $S_+\uu=0$，故 $\ket{T_+}=\ket{1,1}=\uu$。两次作用分别给
+\[
+\begin{aligned}
+ \sqrt2\hbar\ket{1,0}&=S_-\uu=\hbar(\du+\ud),\\
+ \sqrt2\hbar\ket{1,-1}&=S_-\frac{\du+\ud}{\sqrt2}
+ =\frac{\hbar}{\sqrt2}(\ddn+\ddn).
+\end{aligned}
+\]
+于是 $\ket{T_0}=(\ud+\du)/\sqrt2$，$\ket{T_-}=\ddn$。令剩下的态为 $a\ud+b\du$，正交给 $a+b=0$，归一化给 $2|a|^2=1$。取 $a>0$，
+\[
+ \ket S=\ket{0,0}=\frac{\ud-\du}{\sqrt2},\qquad S_\pm\ket S=0 .
+\]
+\notefoot{验算}{三重态 $S^2=2\hbar^2$，单重态 $S^2=0$。把中间的 $2\times2$ 块作用在 $(1,\pm1)^T$ 上，应得到 $2$ 与 $0$。只测 $S_z=0$ 无法区分这两个态。}
+
+\pg{5}{C5 \quad / \quad Q8 (c--e) \quad + \quad Q5, Q7}{交换、纠缠与测量，各自问的是谁}{L235--236 \quad · \quad C2 题 4，L118 \quad · \quad 手写 PS2 Q4，5--6 页}
+\ask{换成相同电子时允许哪些自旋态？单重态为何纠缠？先测粒子 1 的 $z$ 分量再测粒子 2 的 $x$ 分量，得到 $+,-$ 的联合概率是多少？}
+\tpc{c \quad 交换的是整套坐标}
+若波函数分解为 $\phi_{\rm space}\chi_{\rm spin}$，则 $P_{12}^{\rm space}P_{12}^{\rm spin}=-1$ 作用在该态上。直接交换第 \go{4} 页四个态的两个槽，就可得到下表。
+\begin{grid}{lXl}
+\bld{空间因子} & \bld{自旋因子} & \bld{允许总自旋}\\\midrule
+对称，含同一空间轨道 & 反对称 $(\ud-\du)/\sqrt2$ & $S=0$ 单重态\\
+反对称，需不同轨道 & 对称 $\uu,\,(\ud+\du)/\sqrt2,\,\ddn$ & $S=1$ 三重态\\
+\end{grid}
+若左右两个空间模式各有一个电子，可以用左右探测器标记测量结果。单个电子的编号没有可观测意义。
+对自旋 $1/2$，算符 $D=\bs_1\cdot\bs_2/\hbar^2$ 在 $T,S$ 上分别为 $1/4,-3/4$。用两点插值即可得到
+\[
+ P_{S=0}=I/4-D,\quad P_{S=1}=3I/4+D,\quad P_{12}^{\rm spin}=P_{S=1}-P_{S=0}=I/2+2D .
+\]
+\tpc{d \quad 用两种方法证明单重态纠缠}
+若是积态，系数矩阵必可写成 $uv^T$，秩为 1。而 $C_S=\frac1{\sqrt2}\smat{0&1\\-1&0}$ 的行列式是 $1/2$。等价地，$\rho_1=C_SC_S^\dagger=I/2$，整体纯而局部纯度 $1/2$。
+\tpc{e \quad 联合概率和条件概率相差一个因子}
+\[
+ P(1z+)=\frac12,\qquad \ket{\psi_{\rm post}}=\ud,\qquad
+ P(2x-\mid1z+)=|\br{-x}{\dn}|^2=\frac12 .
+\]
+故联合概率是 $1/4$。任意方向 $\bm a,\bm b$ 与结果符号 $s,t=\pm1$，用 $\Pi_s(\bm a)=(I+s\bm a\cdot\sg)/2$ 展开。单重态的局部均值为零，共同旋转不变且同轴完全反相关，故 $\av{\sigma_{1i}\sigma_{2j}}=-\delta_{ij}$，从而
+\[
+ P(s,t)=\av{\Pi_s(\bm a)\otimes\Pi_t(\bm b)}=\frac{1-st\,\bm a\cdot\bm b}{4}.
+\]
+\tpc{Quiz 2 \quad 给任意态，改问局部测量或总自旋}
+令 $\ket\psi=a\uu+b\ud+c\du+d\ddn$ 已归一。因 $\bra{-y}=(\bra\up+i\bra\dn)/\sqrt2$，投影粒子 2 后，粒子 1 有两个正交分量。
+\[
+ P(2y-)=\frac{|a+ib|^2+|c+id|^2}{2},\qquad
+ P(S=0)=|\br S\psi|^2=\frac{|b-c|^2}{2}.
+\]
+\notefoot{改问法}{从 $\ud$ 出发，$P(S=0)=P(S=1)=1/2$。若已经测到 $S_z=0$，则任意上述初态的条件概率是 $|b-c|^2/[2(|b|^2+|c|^2)]$，条件事件概率要非零。}
+
+\pg{6}{C5 \quad / \quad Q8 (f--g) \quad + \quad VARIANTS}{看到交换作用，先判断能否用总自旋}{L236 式 (5.196) \quad · \quad C5 第 41 页 \quad · \quad L217 式 (5.124)}
+\ask{$H_{XY}=J(S_{1x}S_{2x}+S_{1y}S_{2y})/\hbar^2$，$J>0$。求守恒量、能谱和归一本征基。这里 $J$ 是能量，$S$ 才是总自旋量子数。}
+\tpc{f \quad 先算对易子，别把平面内的对称性扩大到三维}
+用 $S_\pm=S_x\pm iS_y$ 展开，保留一升一降的两项。
+\[
+ H_{XY}=\frac{J}{2\hbar^2}(S_{1+}S_{2-}+S_{1-}S_{2+}),\qquad
+ [S_z,H_{XY}]=0 .
+\]
+每项的 $\Delta M=0$。另外 $[S_x,H_{XY}]=(iJ/\hbar)(S_{1z}S_{2y}+S_{1y}S_{2z})$，
+$[S_y,H_{XY}]=-(iJ/\hbar)(S_{1z}S_{2x}+S_{1x}S_{2z})$，都不为零。对两个 $1/2$，利用 $S_{iz}^2=\hbar^2 I/4$ 可把它改写成
+\[
+ H_{XY}=\frac{J}{2\hbar^2}(S^2-S_z^2-\hbar^2 I),\quad
+ \bs_1\cdot\bs_2=\frac12(S^2-\tfrac32\hbar^2 I).
+\]
+故 $S^2$ 和 $\bs_1\cdot\bs_2$ 都守恒。更高自旋时，$S_{iz}^2$ 一般不能换成常数。
+\tpc{g \quad 用中间的两列读出能谱}
+$\uu,\ddn$ 都被湮灭。$H\ud=(J/2)\du$，$H\du=(J/2)\ud$，在 $(\ud,\du)$ 基中就是 $(J/2)\sigma_x$。归一本征态见第 \go{4} 页。与各向同性交换的比较如下。
+\fig{splitting}
+\tpc{改编 \quad 加上 $J_z S_{1z}S_{2z}/\hbar^2$ 或改初态}
+若平面系数改记 $J_\perp$，纵向系数为 $J_z$，平行态能量为 $J_z/4$，$T_0,S$ 能量依次是 $-J_z/4\pm J_\perp/2$。从 $\ud=(\ket{T_0}+\ket S)/\sqrt2$ 出发，分别乘相位再合并，
+\[
+ \ket{\psi(t)}=e^{iJ_zt/(4\hbar)}
+ \left[\cos\frac{J_\perp t}{2\hbar}\,\ud-i\sin\frac{J_\perp t}{2\hbar}\,\du\right].
+\]
+\notefoot{结果检查}{令 $J_z=J_\perp$ 应恢复三重简并。只改变 $J_z$ 时，交换概率 $\sin^2(J_\perp t/2\hbar)$ 不变，因为它只给 $M=0$ 整块加相同能量。两端反向局域场则不同，见第 \go{41} 页。}
+
+
+\pg{7}{C5 \quad / \quad Q9 \quad SPIN--ORBIT COUPLING}{轨道 1 加自旋二分之一，六个态逐步算}{L222 例 5.10，L236 题 9 \quad · \quad 分章版 C5 例 5.8，题 9}
+\ask{$H_{\rm so}=\lambda\bl\cdot\bs$，固定 $\ell$，求能级、简并度。取 $\ell=1$，在积基中展开全部本征态。记 $\ket{m_\ell,\sigma}_p=\ket{1,m_\ell}\otimes\ket{\sigma}$，下文带箭头的 ket 都是积态。}
+\tpc{a、b \quad 先求能量，暂时不用 CG 系数}
+由 $\bj=\bl+\bs$，$2\bl\cdot\bs=J^2-L^2-S^2$。允许的 $j$ 由三角规则给出。
+\[
+ E_j=\frac{\lambda\hbar^2}2[j(j+1)-\ell(\ell+1)-\tfrac34]
+ =\begin{cases}
+ \lambda\hbar^2\ell/2,& j=\ell+1/2,\quad g=2\ell+2,\\
+ -\lambda\hbar^2(\ell+1)/2,&j=\ell-1/2,\quad g=2\ell\quad(\ell>0).
+ \end{cases}
+\]
+旋转不变性保障同一个 $j$ 内的磁简并。$\ell=0$ 只有 $j=1/2$，能量为零。这里 $\lambda$ 有能量除以角动量平方的单位。
+\tpc{c \quad 从最高态出发，一次只降一层}
+写 $Q_M=\ket{3/2,M}$，$D_M=\ket{1/2,M}$。用 $K=J_-/\hbar$，轨道 $1\to0\to-1$ 两步各乘 $\sqrt2$，自旋 $\up\to\dn$ 乘 1。从 $Q_{3/2}=\ket{1,\up}$ 得
+\[
+\begin{aligned}
+ \sqrt3 Q_{1/2}&=KQ_{3/2}=\sqrt2\ket{0,\up}+\ket{1,\dn},\\
+ 2Q_{-1/2}&=KQ_{1/2}
+ =\frac{\sqrt2(\sqrt2\ket{-1,\up}+\ket{0,\dn})+\sqrt2\ket{0,\dn}}{\sqrt3},\\
+ Q_{-1/2}&=(\ket{-1,\up}+\sqrt2\ket{0,\dn})/\sqrt3,\\
+ \sqrt3 Q_{-3/2}&=KQ_{-1/2}
+ =(\ket{-1,\dn}+2\ket{-1,\dn})/\sqrt3
+ =\sqrt3\ket{-1,\dn}.
+\end{aligned}
+\]
+\tpc{补齐二重态，整组相位只选一次}
+设 $D_{1/2}=a\ket{0,\up}+b\ket{1,\dn}$。与 $Q_{1/2}$ 正交要求 $\sqrt2a+b=0$，且 $|a|^2+|b|^2=1$。按讲义取 $b>0$，上升时两项也恰好抵消。再降一步，
+\[
+\begin{aligned}
+ D_{1/2}&=(-\ket{0,\up}+\sqrt2\ket{1,\dn})/\sqrt3,\\
+ D_{-1/2}&=KD_{1/2}
+ =(-\sqrt2\ket{-1,\up}-\ket{0,\dn}+2\ket{0,\dn})/\sqrt3\\
+ &=(-\sqrt2\ket{-1,\up}+\ket{0,\dn})/\sqrt3 .
+\end{aligned}
+\]
+\notefoot{反过来考}{若初态是 $\ket{0,\up}=\sqrt{2/3}\,Q_{1/2}-D_{1/2}/\sqrt3$，测得 $E_{3/2}=\lambda\hbar^2/2$ 的概率 $2/3$，测得 $E_{1/2}=-\lambda\hbar^2$ 的概率 $1/3$。加权平均为零，也等于直接算 $\lambda\av{\bl\cdot\bs}$。}
+
+\pg{8}{C5 \quad / \quad LADDERS AND MATRICES}{从球谐函数到四维角动量矩阵}{C5 第 1--6 页、题 1--2、9 \quad · \quad L189--194、222 \quad · \quad 推广题}
+\ask{若要求用波函数构造 $j=3/2$ 的矩阵，从 $Y_1^1\ket\up$ 开始。先分清 $L_-$ 只作用于空间，$S_-$ 只作用于两分量自旋。}
+\tpc{01 \quad 把 $L_-$ 写成角变量，检查径向项消掉}
+由 $\bl=-i\hbar\,\bm r\times\nabla$ 得 $L_-/\hbar=(x-iy)\partial_z-z(\partial_x-i\partial_y)$。球坐标链式法则给
+\[
+ \partial_z=\cos\theta\,\partial_r-\frac{\sin\theta}{r}\partial_\theta,\quad
+ \partial_x-i\partial_y=e^{-i\phi}\left(\sin\theta\,\partial_r+\frac{\cos\theta}{r}\partial_\theta
+ -\frac{i}{r\sin\theta}\partial_\phi\right).
+\]
+代 $x-iy=r\sin\theta e^{-i\phi},\ z=r\cos\theta$，两项的 $\partial_r$ 系数相等，$\partial_\theta$ 系数合为 $-e^{-i\phi}$。故 $L_-=\hbar e^{-i\phi}(-\partial_\theta+i\cot\theta\,\partial_\phi)$。例如
+\[
+ Y_1^1=-\sqrt{\frac3{8\pi}}\sin\theta\,e^{i\phi}
+ \ \Longrightarrow\ L_-Y_1^1=2\hbar\sqrt{\frac3{8\pi}}\cos\theta=\sqrt2\hbar Y_1^0.
+\]
+故 $J_-Y_1^1\ket\up=\hbar(\sqrt2Y_1^0\ket\up+Y_1^1\ket\dn)$，代回第 \go{7} 页即可逐个写出波函数。
+\tpc{02 \quad 作用在谁身上就填哪一列}
+按 $Q_{3/2},Q_{1/2},Q_{-1/2},Q_{-3/2}$ 排列，$J_-$ 把第 1 列送入第 2 行，系数 $\sqrt3\hbar$。第 2、3 列同理，第 4 列全零。$J_+=J_-^\dagger$，$J_z=\frac{\hbar}{2}\diag(3,1,-1,-3)$。
+\[
+ J_x=\frac{\hbar}2\vv{0&\sqrt3&0&0\\\sqrt3&0&2&0\\0&2&0&\sqrt3\\0&0&\sqrt3&0},\qquad
+ J_y=\frac{\hbar}{2i}\vv{0&\sqrt3&0&0\\-\sqrt3&0&2&0\\0&-2&0&\sqrt3\\0&0&-\sqrt3&0}.
+\]
+这是 $J_\pm=J_x\pm iJ_y$ 的和与差。检查 $J^2=15\hbar^2 I_4/4$。
+\tpc{03 \quad 若 $\ell$ 改成 2 或更高}
+令 $A=\ket{M-\oh,\up}$、$B=\ket{M+\oh,\dn}$，$u=\sqrt{(\ell+M+\oh)/(2\ell+1)}$，$v=\sqrt{(\ell-M+\oh)/(2\ell+1)}$。在两态都存在的层，
+\[
+ \ket{\ell+\oh,M}=uA+vB,\qquad \ket{\ell-\oh,M}=-vA+uB .
+\]
+\notefoot{数值自测}{取 $\ell=2,\ M=3/2$，$u=2/\sqrt5,\ v=1/\sqrt5$。从 $\ket{2,\dn}$ 测 $j=5/2$ 的概率是 $1/5$。最外层 $|M|=\ell+1/2$ 只有一个积态，只写上支。}
+
+\pg{9}{PS5 \quad / \quad Q1 \qquad C5 \quad / \quad Q2--3}{自旋 1 的相干态与向列态}{C5 第 27--28、39 页 \quad · \quad L194、200、222--223、234}
+\ask{求沿任意方向极化的自旋 1 态，求 $S_x,S_y,S_z$ 各自的零本征态，再用这三个态做新基写矩阵。固定旧基 $(\ket{1,1},\ket{1,0},\ket{1,-1})$。}
+\tpc{先由升降算符构造题 2 的矩阵}
+$S_-/\hbar$ 的两条非零次对角元都是 $\sqrt2$。于是
+\[
+ S_x=\frac{\hbar}{\sqrt2}\vv{0&1&0\\1&0&1\\0&1&0},\quad
+ S_y=\frac{\hbar}{\sqrt2}\vv{0&-i&0\\i&0&-i\\0&i&0},\quad
+ S_z=\hbar\diag(1,0,-1).
+\]
+直接展开 $\det(\mu I-S_{x,y}/\hbar)=\mu(\mu^2-1)$。也可用旋转把 $z$ 轴转到 $x,y$，幺正相似保证谱相同。
+\tpc{a \quad 把两个同向的自旋二分之一相乘}
+设 $c=\cos(\theta/2),\ s=\sin(\theta/2)$。自旋子取 $z=(e^{-i\phi/2}c,e^{i\phi/2}s)^T$，$z\otimes z$ 对称，完全处于三重态。两项交叉项投到 $\ket{T_0}$ 上，故
+\[
+ \ket{\bm n,+1}=\vv{e^{-i\phi}c^2\\ \sqrt2cs\\e^{i\phi}s^2},\qquad
+ \|\ket{\bm n,+1}\|^2=(c^2+s^2)^2=1 .
+\]
+两份 $\bm n\cdot\bs_i$ 分别给 $\hbar/2$，所以总本征值为 $\hbar$。
+\tpc{b、c \quad 解零空间，再逐列换基}
+$S_xv=0$ 给 $v_2=0,\ v_1=-v_3$。$S_yv=0$ 给 $v_2=0,\ v_1=v_3$。按 L200 的相位取
+\[
+ X=\frac1{\sqrt2}\vv{-1\\0\\1},\qquad Y=\frac i{\sqrt2}\vv{1\\0\\1},\qquad Z=\vv{0\\1\\0}.
+\]
+三个向量两两正交且单位化，$W=(X,Y,Z)$ 满足 $W^\dagger W=I$。例如 $S_xY=i\hbar Z,\ S_xZ=-i\hbar Y$，所以 $W^\dagger S_xW$ 的第 2 列在第 3 行是 $i\hbar$。依次得到
+\[
+ S'_x=\hbar\vv{0&0&0\\0&0&-i\\0&i&0},\quad
+ S'_y=\hbar\vv{0&0&i\\0&0&0\\-i&0&0},\quad
+ S'_z=\hbar\vv{0&-i&0\\i&0&0\\0&0&0}.
+\]
+\notefoot{换方向}{在新基中 $(S'_i)_{jk}=-i\hbar\epsilon_{ijk}$，所以 $n_xX+n_yY+n_zZ$ 正是沿 $\bm n$ 的零投影态，反向只差整体负号。若重选 $X,Y,Z$ 各自相位，三张矩阵也要一起变换。}
+
+
+\pg{10}{PS5 \quad / \quad Q2 (a--c) \qquad C5 \quad / \quad Q4}{三个自旋，为什么有两组二重态}{L234--235 题 4(a--c) \quad · \quad C5 第 39--40 页 \quad · \quad L184}
+\ask{三粒子可区分，每个自旋为 $1/2$。先合 1、2，再加 3。写完整正交基并对角化等边三角形的反铁磁交换作用。全过程固定箭头次序 $1,2,3$。}
+\tpc{a \quad 先保留中间量子数}
+前两个粒子的基为第 \go{4} 页的 $\ket S,\ket{T_m}$。再加第三个 $1/2$，
+\[
+ (\tfrac12\otimes\tfrac12)\otimes\tfrac12
+ =(0\oplus1)\otimes\tfrac12
+ =\underbrace{\tfrac12}_{s_{12}=0}\ \oplus\
+ \underbrace{\tfrac32\oplus\tfrac12}_{s_{12}=1}.
+\]
+因此 $(s,M)$ 不能区分两份 $s=1/2$。要写 $\ket{s_{12};s,M}$，或明确说明下面的 $A,B,Q$。
+\tpc{b \quad 写满八个态，负半层用降低得到}
+$A_\pm$ 由单重态直接乘第三个自旋。$Q$ 从全向上降阶，$B_+$ 是三重态通道内和 $Q_{1/2}$ 正交的组合。同第 \go{7} 页，$B_+=(\sqrt2\ket{T_+}\ket\dn-\ket{T_0}\ket\up)/\sqrt3$。
+\[
+\begin{aligned}
+ A_+&=(\ket{\up\dn\up}-\ket{\dn\up\up})/\sqrt2,&
+ A_-&=(\ket{\up\dn\dn}-\ket{\dn\up\dn})/\sqrt2,\\
+ Q_{3/2}&=\ket{\up\up\up},&
+ Q_{-3/2}&=\ket{\dn\dn\dn},\\
+ Q_{1/2}&=\frac{\ket{\up\up\dn}+\ket{\up\dn\up}+\ket{\dn\up\up}}{\sqrt3},&
+ Q_{-1/2}&=\frac{\ket{\dn\dn\up}+\ket{\dn\up\dn}+\ket{\up\dn\dn}}{\sqrt3},\\
+ B_+&=\frac{2\ket{\up\up\dn}-\ket{\up\dn\up}-\ket{\dn\up\up}}{\sqrt6},&
+ B_-&=\frac{\ket{\up\dn\dn}+\ket{\dn\up\dn}-2\ket{\dn\dn\up}}{\sqrt6}.
+\end{aligned}
+\]
+例如对 $B_+$ 降一次，第一项给 $2(\ket{\dn\up\dn}+\ket{\up\dn\dn})$，其余两项合给 $-2\ket{\dn\dn\up}-\ket{\up\dn\dn}-\ket{\dn\up\dn}$，合并后即 $B_-$，公因子 $\hbar/\sqrt6$。
+\tpc{c \quad 将三条边合成一个总自旋平方}
+\[
+ H_H=\frac{J}{\hbar^2}\sum_{i<j}\bs_i\cdot\bs_j
+ =\frac{J}{2}\!\left(\frac{S_{\rm tot}^2}{\hbar^2}-\frac94 I\right),\qquad
+ E_Q=\frac{3J}{4},\quad E_A=E_B=-\frac{3J}{4}.
+\]
+因为 $[S_{12}^2,S_{12,a}]=[S_{12}^2,S_{3a}]=0$，$S_{12}^2$ 与每个总分量对易，也与 $H_H$ 对易。$S_{\rm tot}^2$ 和三个总分量均守恒。$J>0$ 时基态简并度 $2+2=4$，激发态简并度 4。
+\notefoot{改成不等边}{若只把 12 边改为 $J+\delta$，另加 $\delta(S_{12}^2/\hbar^2-3/2)/2$。于是 $A$ 下移 $3\delta/4$，$B,Q$ 上移 $\delta/4$。一般三条边都不等，仍可固定 $s,M$，但两份二重态可能混合。}
+
+\pg{11}{PS5 \quad / \quad Q2 (d--e) \qquad C5 \quad / \quad Q4}{三自旋的时间演化与标量手征性}{L235 题 4(d,e) \quad · \quad 基底与相位接第 10 页}
+\ask{三个初始方向在赤道上，方位角为 $0,2\pi/3,4\pi/3$。求交换作用下的 $\av{\bs_1(t)}$。再把哈密顿量换成 $\kappa\,\bs_1\cdot(\bs_2\times\bs_3)/\hbar^3$，求谱和本征态。}
+\tpc{d \quad 只投影到两种能量}
+取 $w=e^{2\pi i/3}$，$1+w+w^2=0$。单自旋沿赤道的正投影态可取 $(\ket\up+e^{i\phi}\ket\dn)/\sqrt2$。因此
+\[
+ \ket{\psi_0}=\frac{(\ket\up+\ket\dn)(\ket\up+w\ket\dn)(\ket\up+w^2\ket\dn)}{\sqrt8}.
+\]
+在一根向下或两根向下的任一层，三个系数的和都是零，故与 $Q_{\pm1/2}$ 正交。余下的全平行项构成 $q=(\ket{\up\up\up}+\ket{\dn\dn\dn})/\sqrt8$。令 $\alpha=3Jt/(4\hbar)$，
+\[
+ \ket{\psi(t)}=e^{-i\alpha}q+e^{i\alpha}(\ket{\psi_0}-q),\qquad
+ \|q\|^2=\tfrac14,\qquad\|\ket{\psi_0}-q\|^2=\tfrac34 .
+\]
+将第一个自旋的上下振幅分成两行，其余两自旋依序为 $\uu,\ud,\du,\ddn$。记 $g=e^{-i\alpha},\,h=e^{i\alpha}$，
+\[
+ C=\frac1{\sqrt8}\vv{g&w^2 h&wh&h\\h&w^2 h&wh&g},\qquad
+ \frac{\av{S_{1+}}}{\hbar}=\sum_k C_{\up k}^* C_{\dn k}=\frac{g^*h+1+1+h^*g}{8}.
+\]
+两行模方和相同，上式为实数，故 $\displaystyle\av{\bs_1(t)}=\frac{\hbar}{4}[1+\cos(3Jt/2\hbar)]\,\bm e_x$。
+\tpc{e \quad 用交换算符求手征项，避免展开八阶矩阵}
+令 $P_{ij}=2\bs_i\cdot\bs_j/\hbar^2+I/2$，由单、三重态本征值可知它正是交换。展开共用第 2 个自旋的对易子得
+\[
+ [\bs_1\cdot\bs_2,\bs_2\cdot\bs_3]=-i\hbar\,\bs_1\cdot(\bs_2\times\bs_3),
+ \qquad H_\chi=\frac{i\kappa}{4}[P_{12},P_{23}].
+\]
+交换与总自旋对易。全对称的 $Q$ 上两交换都等于 1，能量为零。对每个 $M=\pm1/2$，在 $(A_\pm,B_\pm)$ 基中，将第 \go{10} 页各 ket 的第 2、3 个箭头互换后取内积，
+\[
+ P_{12}=\diag(-1,1),\quad P_{23}=\frac12\vv{1&\sqrt3\\\sqrt3&-1},\quad
+ H_\chi=\frac{\sqrt3\kappa}4\sigma_y .
+\]
+\notefoot{本征对}{固定 $M$，$(A_M+iB_M)/\sqrt2$ 对应 $+\sqrt3\kappa/4$，$(A_M-iB_M)/\sqrt2$ 对应负支。每支两态，再加零能四态。交换叉积顺序会交换两支能量符号。}
+
+\pg{12}{C5 \quad / \quad VARIATION \qquad ROTATIONS AND SELECTION RULES}{改编练习，两个自旋 1 怎么合}{L220--231 第 5.4--5.5 节 \quad · \quad 自拟变式与讲义补充}
+\ask{把两个 $1/2$ 都改成 1。求积态 $\ket{0,0}_p$ 测总角动量的概率，再求各向同性交换能量。用 $+,0,-$ 表示单粒子 $m$，左边 $\ket{J,M}$ 表示耦合态。}
+\tpc{01 \quad 数出 $5+3+1$，在 $M=0$ 层补到三维}
+最高态 $\ket{2,2}=\ket{++}$，作用 $J_-$ 后除以 $2\hbar$。第二层的正交组合开始 $J=1$，再次降阶。有
+\[
+\begin{aligned}
+ \ket{2,1}&=(\ket{+0}+\ket{0+})/\sqrt2,&
+ \ket{1,1}&=(\ket{+0}-\ket{0+})/\sqrt2,\\
+ \ket{2,0}&=(\ket{+-}+2\ket{00}+\ket{-+})/\sqrt6,&
+ \ket{1,0}&=(\ket{+-}-\ket{-+})/\sqrt2.
+\end{aligned}
+\]
+剩余向量 $(a,b,c)$ 在 $(\ket{+-},\ket{00},\ket{-+})$ 中满足 $a-c=0$、$a+2b+c=0$，于是
+\[
+ \ket{0,0}=(\ket{+-}-\ket{00}+\ket{-+})/\sqrt3.
+\]
+负半边继续降阶得 $\ket{2,-1}=(\ket{0-}+\ket{-0})/\sqrt2$，$\ket{1,-1}=(\ket{0-}-\ket{-0})/\sqrt2$，$\ket{2,-2}=\ket{--}$。可见 $\ket{00}$ 仅有 $J=2,0$ 分量，概率 $2/3,1/3$。若 $H=K\bs_1\cdot\bs_2/\hbar^2$，则 $E_J=K[J(J+1)-4]/2$，对应 $K,-K,-2K$，初态平均能量为零。这里的交换谱按 $J=2,1,0$ 排列。
+\tpc{02 \quad 若改成旋转矩阵或表示论证明}
+主动旋转 $U(\theta)=\exp[-i\theta\,\bm n\cdot\bj/\hbar]$。在 $J_z$ 基取迹，等比数列给
+\[
+ \chi_j(\theta)=\sum_{m=-j}^j e^{-im\theta}
+ =\frac{\sin[(2j+1)\theta/2]}{\sin(\theta/2)}.
+\]
+张量积取迹相乘，直和取迹相加。$\chi_1^2=\chi_2+\chi_1+\chi_0$ 可逐项展开验证。$2\pi$ 旋转给 $(-1)^{2j}I$，半整数自旋在 $4\pi$ 才完整返回。这也是 $SU(2)$ 双覆盖 $SO(3)$ 的体现。
+\tpc{03 \quad 若问矩阵元哪些为零}
+对秩 $k$ 的球张量，夹住 $[J_z,T_q^{(k)}]=\hbar q T_q^{(k)}$ 得 $M'=M+q$。由 $j\otimes k$ 得 $|j-k|\le j'\le j+k$。空间电偶极为奇宇称、秩 1，中心势无自旋时再要求 $\ell+\ell'$ 奇，故 $\Delta\ell=\pm1$。$z$ 偏振从 $1s$ 只连到 $2p$ 中的 $m'=0$。
+\notefoot{易错点}{允许只表示对称性没有迫使矩阵元为零。还要检查具体系数和径向积分。例如上面的 $M=0$ 满足 $J=1$ 的磁量子数条件，但 $\br{1,0}{00}_p=0$。}

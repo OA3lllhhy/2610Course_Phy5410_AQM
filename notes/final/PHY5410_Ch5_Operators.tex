@@ -1,0 +1,154 @@
+% !TeX program = xelatex
+\input{style}
+\hypersetup{pdftitle={PHY5410 第五章｜角动量算符与量子数}}
+\renewcommand\footername{第五章 \quad /}
+\newcommand{\Jv}{\hat{\boldsymbol J}}
+\newcommand{\Lv}{\hat{\boldsymbol L}}
+\newcommand{\Sv}{\hat{\boldsymbol S}}
+\newcommand{\nn}{\boldsymbol n}
+\newcommand{\kc}[1]{\ket{#1}_{\rm c}}
+\newcommand{\kp}[1]{\ket{#1}_{\rm p}}
+\newcommand{\zhat}{\hat J_z}
+\newcommand{\sz}{\hat S_z}
+\newcommand{\sqJ}{\hat J^2}
+\newcommand{\sqS}{\hat S^2}
+\newcommand{\sqL}{\hat L^2}
+\startguide
+\partmark{第五章 \quad / \quad 算符与量子数}{jade}
+\pg{1}{01 \quad / \quad ANGULAR MOMENTUM}{看懂一个态，先分清大小和投影}{合订本 PDF 第 189--196、199--205 页 \quad · \quad 章末题 1、2}
+\key{读法}{$\hat A\ket\psi=a\ket\psi$ 表示测可观测量 $\hat A$ 必得 $a$。看左边认算符，看态里的标签认量子数，看右边的系数认测量值。若作用后出现不平行于原态的分量，结果就不确定。}
+\tpc{01 \quad 同一个态可以同时回答两个问题}
+\[
+ \underbrace{\sqJ}_{\text{大小的平方}}\ket{j,m}
+  =\underbrace{\hbar^2 j(j+1)}_{\text{测量值}}\ket{j,m},
+ \qquad
+ \underbrace{\zhat}_{z\text{ 方向投影}}\ket{j,m}
+  =\underbrace{\hbar m}_{\text{测量值}}\ket{j,m}.
+\]
+$\sqJ=\hat J_x^2+\hat J_y^2+\hat J_z^2$，而 $\hat J_z^2$ 只给 $\hbar^2m^2$。若题目只问大小 $\sqrt{\sqJ}$，答案是 $\hbar\sqrt{j(j+1)}$。$j,m$ 都没有单位。
+\begin{grid}{lXll}
+\bld{对象} & \bld{矢量算符} & \bld{平方对应的标签} & \bld{投影对应的标签}\\\midrule
+轨道 & $\Lv=\hat{\boldsymbol r}\times\hat{\boldsymbol p}$ & $\sqL\ \to\ \ell$ & $\hat L_z\ \to\ m_\ell$\\
+自旋 & $\Sv$，粒子的内禀角动量 & $\sqS\ \to\ s$ & $\sz\ \to\ m_s$\\
+合成角动量 & $\Jv=\Lv+\Sv$ 或 $\Jv_1+\Jv_2$ & $\sqJ\ \to\ j$ & $\zhat\ \to\ M$\\
+\end{grid}
+$\Jv$ 也可泛指任意角动量。轨道 $\ell=0,1,2,\ldots$，一般的 $j$ 可取 $0,\oh,1,\thh,\ldots$。固定 $j$ 后，$m$ 从 $-j$ 到 $j$ 每次加 1，共 $2j+1$ 个值。合成后用 $M$ 表示讲义的总投影量子数 $m$。
+\par\bld{自测}\quad $j=\thh$ 的四个 $m$ 是 $-\thh,-\oh,+\oh,+\thh$。半整数 $j$ 的投影里没有 $0$。
+\tpc{02 \quad 为什么可以一起写大小和一个方向}
+$[\sqJ,\hat J_a]=0$，可同时确定大小和任一选定方向的分量。$[\hat J_x,\hat J_y]=i\hbar\zhat$，三个分量一般不能同时确定。换成单位轴 $\nn$ 时，测 $\hat J_{\nn}=\nn\cdot\Jv$，标签改为 $m_{\nn}$。
+\par\bld{例}\quad $Y_1^0\propto\cos\theta$ 没有 $\phi$ 依赖，故 $\hat L_z Y_1^0=-i\hbar\partial_\phi Y_1^0=0$。但 $\ell=1$，所以 $\sqL Y_1^0=2\hbar^2Y_1^0$。\hot{投影为零时，大小仍可非零。}
+\tpc{03 \quad 升降算符究竟改哪个数}
+$\hat J_\pm=\hat J_x\pm i\hat J_y$ 互为厄米共轭。$[\sqJ,\hat J_\pm]=0$ 固定 $j$，$[\zhat,\hat J_\pm]=\pm\hbar\hat J_\pm$ 使 $m$ 变一步。取正的升降系数，
+\[
+ \hat J_\pm\ket{j,m}=\hbar\sqrt{(j\mp m)(j\pm m+1)}\,\ket{j,m\pm1}.
+\]
+例如 $\hat J_-\ket{1,1}=\sqrt2\,\hbar\ket{1,0}$，再降得到 $m=-1$，此时 $\hat J_-\ket{1,-1}=0$。
+\par\bld{写矩阵}\quad $\hat J_x=(\hat J_++\hat J_-)/2$，$\hat J_y=(\hat J_+-\hat J_-)/(2i)$。第 $k$ 列就是算符作用在第 $k$ 个基矢上得到的坐标。升降算符本身通常不厄米。
+\notefoot{查题}{两个自旋看\toP{2}，轨道加自旋看\toP{3}，三自旋的 $s_{12}$ 和沿 $\nn$ 测量看\toP{4}。页脚的讲义页码均指合订本的 PDF 阅读器页码。}
+
+\partmark{第五章 \quad / \quad 角动量相加}{jade}
+\pg{2}{02 \quad / \quad PRODUCT AND COUPLED BASES}{一个向上，一个向下，总自旋就是零吗？}{合订本 PDF 第 211--216、220--221 页 \quad · \quad 式 (5.121)、(5.131)--(5.133) \quad · \quad 章末题 5--8}
+\key{读下标}{$\hat S_{1z}$ 里 $1$ 指第一个粒子，$z$ 指测量轴。$\sz$ 测两个粒子的总投影，$\sqS$ 测总自旋平方。$\ket{\up\dn}$ 的两个箭头分别给出 $m_1=+\oh$ 和 $m_2=-\oh$，均沿 $z$。}
+\tpc{01 \quad 两套基底，省略的是同一对已知数}
+$\Jv=\Jv_1\otimes\id_2+\id_1\otimes\Jv_2$。固定 $j_1,j_2$ 后，两套基底中的每个态都是 $\hat J_1^2,\hat J_2^2$ 的本征态。还需要两个标签来区分它们。下文简写时省略单位算符。
+\begin{grid}{lXll}
+\bld{基底} & \bld{讲义写法，补回固定量} & \bld{另选哪两个算符} & \bld{这里的简写}\\\midrule
+直积基 & $\ket{m_1,m_2\,;\,j_1,j_2}$ & $\hat J_{1z},\,\hat J_{2z}$ & $\kp{m_1,m_2}$\\
+耦合基 & $\ket{j,M\,;\,j_1,j_2}$ & $\sqJ,\,\zhat$ & $\kc{j,M}$\\
+\end{grid}
+$\kp{m_1,m_2}=\ket{j_1,m_1}\otimes\ket{j_2,m_2}$。$\kc{j,M}$ 中 $j$ 和 $M$ 一起描述整个系统。展开耦合态时，每个系数非零的直积项必须满足
+\[
+ M=m_1+m_2,\qquad j=|j_1-j_2|,\,|j_1-j_2|+1,\,\ldots,\,j_1+j_2,\qquad |M|\le j .
+\]
+为什么不能都写？总平方与总投影对易，但与单独一个投影通常不对易，
+\[
+ [\sqJ,\zhat]=0,\qquad [\sqJ,\hat J_{1z}]=2i\hbar(\hat J_{1x}\hat J_{2y}-\hat J_{1y}\hat J_{2x}).
+\]
+\tpc{02 \quad 把算符真的作用在同一个态上}
+取 $s_1=s_2=\oh$，用 $S$ 表示总自旋量子数。令 $A=\ud$，$B=\du$。
+\[
+ \hat S_{1z} A=\tfrac{\hbar}{2}A,\quad \hat S_{2z} A=-\tfrac{\hbar}{2}A,\quad
+ \sz A=(\hat S_{1z}+\hat S_{2z})A=0 .
+\]
+$\sqS$ 还有一升一降的交叉项。$\hat S_{1+}\hat S_{2-}A=0$，而 $\hat S_{1-}\hat S_{2+}A=\hbar^2B$。故
+\[
+\begin{aligned}
+ \sqS A
+ &=\big(\hat S_1^2+\hat S_2^2+2\hat S_{1z}\hat S_{2z}+
+       \hat S_{1+}\hat S_{2-}+\hat S_{1-}\hat S_{2+}\big)A\\
+ &=\hbar^2\big[(\tfrac34+\tfrac34-\tfrac12)A+B\big]=\hbar^2(A+B).
+\end{aligned}
+\]
+多出的 $B$ 说明 $A$ 的 $S$ 不确定。交换两个箭头同样得 $\sqS B=\hbar^2(A+B)$。
+\tpc{03 \quad 相加与相减就能分出两个总自旋}
+\[
+ \kc{1,0}=\frac{A+B}{\sqrt2}\quad(\sqS\text{ 本征值 }2\hbar^2),\qquad
+ \kc{0,0}=\frac{A-B}{\sqrt2}\quad(\sqS\text{ 本征值 }0).
+\]
+反解得 $\ud=(\kc{1,0}+\kc{0,0})/\sqrt2$。同一个态测 $\sz$ 必得 $0$，测 $\sqS$ 得 $2\hbar^2$ 或 $0$ 的概率各为 $1/2$。另两个三重态是 $\kc{1,1}=\uu$、$\kc{1,-1}=\ddn$。
+\notefoot{反过来问}{给定 $\kc{1,0}$，能确定粒子 1 朝上吗？不能。测 $\hat S_{1z}$ 得 $\pm\hbar/2$ 各占一半。$\av{\hat S_{1z}}=0$ 是平均值，单次测量没有 $0$ 这个选项。}
+
+\partmark{第五章 \quad / \quad 轨道与自旋}{rust}
+\pg{3}{03 \quad / \quad SPIN–ORBIT COUPLING}{同样是二分之一，到底指自旋还是总投影}{合订本 PDF 第 222 页例 5.10、式 (5.137) \quad · \quad 第 236 页题 9 \quad · \quad 主册第 7 页}
+\key{固定条件}{$\ell=1,\ s=\oh$。直积基 $\kp{m_\ell,m_s}=\ket{1,m_\ell}\otimes\ket{\oh,m_s}$，耦合基 $\kc{j,M}=\ket{j,M\,;\,1,\oh}$。两套写法中 $\sqL$ 都给 $2\hbar^2$，$\sqS$ 都给 $\tfrac34\hbar^2$。}
+\tpc{01 \quad 横着看同一个投影，竖着看同一个总角动量}
+由 $|1-\oh|\le j\le 1+\oh$ 得 $j=\thh,\oh$。每列有 $2j+1$ 个态，因此 $3\times2=4+2$。
+\fig{multiplets_ch5}
+\hint{左边括号内写 $(m_\ell,m_s)$，正负号代表 $\pm\oh$。右边每个点表示一个耦合态。看浅色的 $M=\oh$ 这一行，两个直积态可以组合出两个不同 $j$ 的耦合态。}
+\tpc{02 \quad 固定 $j=\thh$，从最高态降一次}
+$M=\thh$ 只有一种拆法，故 $\kc{\thh,\thh}=\kp{1,\up}$。把同一个 $\hat J_-=\hat L_-+\hat S_-$ 分别作用在等号两侧。左侧按 $j,M$ 算，右侧各降自己那一项。
+\[
+\begin{aligned}
+ \hat J_-\kc{\thh,\thh}&=\sqrt3\,\hbar\kc{\thh,\oh},\\
+ \hat L_-\kp{1,\up}&=\sqrt2\,\hbar\kp{0,\up},\qquad
+ \hat S_-\kp{1,\up}=\hbar\kp{1,\dn}.
+\end{aligned}
+\]
+两项相加后除以 $\sqrt3\,\hbar$。同一行的另一个态与它正交，按讲义选整体相位，
+\[
+\begin{aligned}
+ \kc{\thh,\oh}&=\sqrt{\tfrac23}\,\kp{0,\up}+\sqrt{\tfrac13}\,\kp{1,\dn},\\
+ \kc{\oh,\oh}&=-\sqrt{\tfrac13}\,\kp{0,\up}+\sqrt{\tfrac23}\,\kp{1,\dn}.
+\end{aligned}
+\]
+这四个系数就是换基的重叠振幅（CG 系数）。$\hat J_-$ 保持 $j$，单独用 $\hat L_-$ 或 $\hat S_-$ 一般不能保持 $j$。
+\tpc{03 \quad 给定 $\kc{\thh,\oh}$，哪些测量有确定答案}
+测 $\sqJ$ 必得 $\tfrac{15}{4}\hbar^2$，测 $\zhat$ 必得 $\hbar/2$。若改为同时测 $(\hat L_z,\sz)$，以 $2/3$ 概率得到 $(0,+\hbar/2)$，以 $1/3$ 概率得到 $(\hbar,-\hbar/2)$。两对之和都等于 $\hbar/2$。
+\notefoot{改问能量}{$\hat H_{\rm so}=\lambda\Lv\cdot\Sv=\tfrac{\lambda}{2}(\sqJ-\sqL-\sqS)$。代入三个平方的本征值，$j=\thh$ 得 $\lambda\hbar^2/2$，$j=\oh$ 得 $-\lambda\hbar^2$。同一列的能量相同。}
+
+\partmark{第五章 \quad / \quad 作业里的记号}{plum}
+\pg{4}{04 \quad / \quad PROBLEM SET 5}{读懂作业里的方向、粒子编号和中间量子数}{合订本 PDF 第 198、222--225、231、234--235 页 \quad · \quad PS5 题 1、2 \quad · \quad 主册第 9--11 页}
+\key{先认下标}{$\hat S_{1z}$ 测粒子 1 的投影，$\hat S_{12,z}$ 测粒子 1 和 2 的总投影。$\hat S_{12}^2$ 测这两个粒子的总自旋平方。$\hat S_{123}^2$ 则测全部三个粒子的总自旋平方。}
+\tpc{PS5 第 1 题 \quad 沿哪个方向测，改变的是哪个量子数}
+单位矢量 $\nn$ 指定测量轴，$\hat S_{\nn}=\nn\cdot\Sv$。这题固定 $s=1$，所有态都有 $\sqS=2\hbar^2\id$。在 $\sz$ 基底写坐标，仍然可以求 $\hat S_{\nn}$ 的本征态。
+\begin{grid}{lXll}
+\bld{题干} & \bld{定义} & \bld{沿 $\nn$ 的标签} & \bld{若 $\nn=\boldsymbol e_z$}\\\midrule
+相干态 coherent & $\hat S_{\nn}\ket\psi=+\hbar\ket\psi$ & $m_{\nn}=+1$ & $\ket{1,1}$\\
+向列态 nematic & $\hat S_{\nn}\ket\psi=0$ & $m_{\nn}=0$ & $\ket{1,0}$\\
+\end{grid}
+例如 $\ket{S_x=0}=(\ket{1,-1}-\ket{1,1})/\sqrt2$。它的 $m_x$ 确定为 $0$，但测 $\sz$ 得 $\pm\hbar$ 各占一半。这里的零描述沿 $x$ 的投影，和第 2 页的单重态 $S=0$ 含义不同。
+\tpc{PS5 第 2 题 \quad 为什么要写三个标签 $\ket{s_{12}\,;\,s_{123},m_{123}}$}
+令 $\Sv_{12}=\Sv_1+\Sv_2$，$\Sv_{123}=\Sv_{12}+\Sv_3$。三个粒子各自的 $s_i=\oh$ 已知，省略。写出来的三个数依次对应 $\hat S_{12}^2,\hat S_{123}^2,\hat S_{123,z}$，这三者两两对易。
+\begin{grid}{XXXl}
+\bld{先合前两个} & \bld{再加第三个} & \bld{可取的 $m_{123}$} & \bld{态数}\\\midrule
+$s_{12}=0$ & $s_{123}=\oh$ & $\pm\oh$ & 2\\
+$s_{12}=1$ & $s_{123}=\oh$ & $\pm\oh$ & 2\\
+$s_{12}=1$ & $s_{123}=\thh$ & $\pm\thh,\ \pm\oh$ & 4\\
+\end{grid}
+例如 $s_{123}=m_{123}=\oh$ 仍有两个独立的态。只看总自旋和总投影，无法区分它们。
+\[
+\begin{aligned}
+ \ket{0\,;\,\oh,\oh}&=(\ket{\up\dn\up}-\ket{\dn\up\up})/\sqrt2,\\
+ \ket{1\,;\,\oh,\oh}&=(2\ket{\up\up\dn}-\ket{\up\dn\up}-\ket{\dn\up\up})/\sqrt6 .
+\end{aligned}
+\]
+测 $\hat S_{12}^2$ 就能区分二者，依次得 $0$ 和 $2\hbar^2$。测 $\hat S_{123}^2$ 则都得 $\tfrac34\hbar^2$。
+\tpc{符号相同，先检查它在式子里的作用}
+\begin{grid}{lX}
+$\hat S_a=\tfrac{\hbar}{2}\sigma_a$ & 只适用于单个自旋 $\oh$。Pauli 矩阵 $\sigma_a$ 的本征值为 $\pm1$。\\
+$\hat U(\nn,\theta)=e^{-i\theta\hat J_{\nn}/\hbar}$ & $\hat U$ 旋转量子态，$\hat J_{\nn}$ 是生成元，$\theta$ 是旋转角。\\
+$\hat J_{ij}$ 与 $\hat Q_{ij}$ & 第 5.2 节的旋转生成元与第 5.4 节的四极矩算符，$i,j$ 都指空间方向。\\
+$\hat H_{\rm H}=J\sum_{i<k}\Sv_i\cdot\Sv_k/\hbar^2$ & 这里的 $J$ 是交换能量。角动量量子数 $j$ 无量纲。\\
+\end{grid}
+\notefoot{选读}{第 5.5 节标为非考试要求。Schwinger 表示的 $n_1,n_2$ 是占据数，$j=(n_1+n_2)/2$，$m=(n_1-n_2)/2$。球张量 $\hat T_q^{(k)}$ 的 $k,q$ 标记算符的秩与分量，非零矩阵元要求 $m'=m+q$。}
+\end{document}

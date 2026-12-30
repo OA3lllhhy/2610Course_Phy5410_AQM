@@ -1,0 +1,71 @@
+% !TeX program = xelatex
+% 用 XeLaTeX 编译。版式与通用公式沿用 sheet.sty，原 main.tex 可独立继续编辑。
+\documentclass[a4paper,10pt]{article}
+\usepackage{sheet}
+\usepackage{mathtools}
+\hypersetup{pdftitle={PHY5410｜开卷快查 · 第 1 至 6 章},pdfauthor={PHY5410},pdfstartview=Fit,bookmarksopen=false}
+\newgeometry{margin=11mm,top=9mm,bottom=9mm,noheadfoot}
+\pagestyle{empty}
+\definecolor{bodyink}{HTML}{162935}
+\definecolor{linegray}{HTML}{BDD0D3}
+\definecolor{pale}{HTML}{EDF4F4}
+
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+
+\newcommand{\sig}{\bm{\sigma}}
+\newcommand{\svec}{\bm S}
+\newcommand{\jvec}{\bm J}
+\newcommand{\nn}{\bm n}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\diag}{\operatorname{diag}}
+
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{jade}#1}}
+\newcommand{\care}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\numref}[1]{{\sffamily\bfseries\color{muted}\fontsize{8.4}{10}\selectfont #1}}
+\newcommand{\toRef}[1]{\hyperlink{d#1}{\hi{第\,#1\,页}}}
+\newcommand{\nav}[2]{%
+ \begingroup\setlength{\fboxsep}{0pt}%
+ \ifnum\value{page}=#1\def\bcol{jade}\def\fcol{white}\else\def\bcol{pale}\def\fcol{ink}\fi
+ \hyperlink{d#1}{\colorbox{\bcol}{\makebox[.1215\linewidth]{\rule[-4.4pt]{0pt}{15.7pt}%
+ \sffamily\bfseries\color{\fcol}\fontsize{8.6}{10}\selectfont 0#1\enspace #2}}}\endgroup}
+\newcommand{\topline}[3]{%
+ \noindent\raisebox{17pt}[0pt][0pt]{\hypertarget{d\thepage}{}\pdfbookmark[0]{0\thepage\space #1}{topic.\thepage}}%
+ {\sffamily\bfseries\color{ink}%
+ {\fontsize{11}{12}\selectfont PHY5410}\hspace{9pt}{\color{jade}\rule[-1pt]{1.6pt}{12pt}}\hspace{9pt}%
+ {\fontsize{16}{18}\selectfont #1}\hspace{9pt}%
+ {\fontsize{8.6}{10}\selectfont\color{jade}#2}\hfill
+ {\fontsize{9.2}{11}\selectfont\color{muted}#3\quad / \quad 0\thepage}}\par
+ \vspace{6pt}\noindent
+ \nav{1}{算符工具}\hfill\nav{2}{测量纠缠}\hfill\nav{3}{全同粒子}\hfill\nav{4}{演化对称}\hfill\nav{5}{角动量相加}\hfill\nav{6}{自旋系统}\hfill\nav{7}{定态微扰}\hfill\nav{8}{含时跃迁}\par\vspace{8pt}}
+\newcounter{deskentry}
+\newcommand{\itemhead}[2]{%
+ \par\ifdim\prevdepth>-900pt\relax\vskip 7pt plus 1fil\fi
+ \stepcounter{deskentry}\noindent\raisebox{14pt}[0pt][0pt]{\pdfbookmark[1]{#1}{entry.\thedeskentry}}%
+ {\sffamily\bfseries\color{ink}\fontsize{11.2}{13}\selectfont #1}\hfill
+ \mbox{\numref{#2}}\par\nobreak\vspace{2.3pt}%
+ {\color{linegray}\hrule height .62pt}\vspace{1.9pt}}
+\newcommand{\side}[1]{%
+ \setbox0=\vbox{\hsize=\dimexpr(\textwidth-7mm)/2\relax\linewidth=\hsize
+ \fontsize{10}{14.7}\selectfont\color{bodyink}%
+ \setlength{\parskip}{3.5pt}\setlength{\parindent}{0pt}%
+ \abovedisplayskip=4.5pt\belowdisplayskip=4.5pt\abovedisplayshortskip=3pt\belowdisplayshortskip=4pt
+ \setlength{\jot}{2.5pt}\mathsurround=0pt\relpenalty=10000\binoppenalty=10000
+ \emergencystretch=1em\rightskip=0pt plus 2.1em
+ #1\par\vskip0pt plus .38fil}%
+ \typeout{Column on page \thepage: natural \the\ht0, target \the\colht}%
+ \vbox to \colht{\unvbox0}}
+\newdimen\colht
+\colht=\dimexpr\textheight-87pt\relax
+\newcommand{\pair}[2]{\noindent\hbox to \linewidth{\side{#1}\hfil{\color{linegray}\vrule width .4pt height \colht}\hfil\side{#2}}\par}
+\newcommand{\finishpage}[2]{\vfill{\color{ink}\hrule height .65pt}\vspace{4pt}
+ {\fontsize{9}{11}\selectfont\color{ink}\care{#1}\quad #2}\par\newpage}
+\newcommand{\route}[3]{\hyperlink{d#1}{\hi{0#1}\enspace\textsf{\textbf{#2}}}\hfill #3\par}
+\begin{document}
+\input{desk-basics}
+\input{desk-systems}
+\input{desk-spin}
+\input{desk-perturbation}
+\end{document}

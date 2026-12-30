@@ -1,0 +1,116 @@
+% !TeX root = PHY5410_Final.tex
+\partmark{量子动力学 \quad / \quad 05}{jade}
+\pg{25}{PS3 \quad / \quad C3 Q1, Q6 \qquad DISPLACEMENT}{先改初态还是改势阱，如何区分三种演化}{L156、158 \quad · \quad 手写 PS3 第 1--2、7--9 页 \quad · \quad 两份期中末题}
+\ask{3 月期中用 $U=e^{\lambda(b-b^\dagger)}$，10 月用 $T=e^{i\lambda(b+b^\dagger)}$。另有作业从原势阱基态突然打开 $-fx$。三题都可以用同一个位移算符。}
+\tpc{01 \quad 用一次对易定正负号}
+$H_0=\hbar\omega(b^\dagger b+1/2)$，$D(z)=\exp(zb^\dagger-z^*b)$。指数反厄米，所以 $D^\dagger=D(-z)$。记 $A=zb^\dagger-z^*b$，$[A,b]=-z$ 是常数，故
+\[
+ D^\dagger bD=b+z,\quad DbD^\dagger=b-z,\qquad
+ DH_0D^\dagger=\hbar\omega[(b^\dagger-z^*)(b-z)+\tfrac12].
+\]
+$b^\dagger$ 的变换取厄米共轭。$\ket z=D(z)\ket0$，$b\ket z=z\ket z$。记 $x_0=\sqrt{\hbar/(2m\omega)}$、$p_0=m\omega x_0$，则 $\av x=2x_0\Re z,\ \av p=2p_0\Im z$。
+\tpc{02 \quad 初态同为 $D(z)\ket0$，分别在两个哈密顿量下演化}
+在 $H_0$ 下 $\ket{\psi(t)}=e^{-i\omega t/2}\ket{ze^{-i\omega t}}$，由数态逐项乘相位即得。在 $H'=DH_0D^\dagger$ 下，$H'D\ket0=E_0D\ket0$，故均值固定在初始值。
+\begin{grid}{lXll}
+\bld{算符} & \bld{位移} & $\av{x(t)}$ 在 $H_0$ 下 & $\av{p(t)}$ 在 $H_0$ 下\\\midrule
+3 月 Q4 & $z=-\lambda$ & $-2\lambda x_0\cos\omega t$ & $2\lambda p_0\sin\omega t$\\
+10 月 Q5，C3 题 6 & $z=i\lambda$ & $2\lambda x_0\sin\omega t$ & $2\lambda p_0\cos\omega t$\\
+\end{grid}
+\tpc{03 \quad 题 1 从 $\ket0$ 出发，力在零时刻突然打开}
+令 $\alpha=fx_0/(\hbar\omega)$，$H_f=H_0-fx=D(\alpha)H_0D^\dagger(\alpha)-\hbar\omega\alpha^2$。先作用 $D^\dagger$ 得 $\ket{-\alpha}$，自由演化后再平移。由 $D(a)D(b)=e^{(ab^*-a^*b)/2}D(a+b)$，
+\[
+ \ket{\psi(t)}=e^{-i\omega t/2+i\alpha^2(\omega t-\sin\omega t)}
+ e^{-|\beta|^2/2}\sum_{n=0}^\infty\frac{\beta^n}{\sqrt{n!}}\ket n,
+ \quad \beta=\alpha(1-e^{-i\omega t}).
+\]
+所以 $\av x=f(1-\cos\omega t)/(m\omega^2)$，$\av p=f\sin\omega t/\omega$。由 $\dot x_H=p_H/m,\ \dot p_H=-m\omega^2x_H+f$ 也能得到同样结果。
+\notefoot{开头就检查}{突然施力的题有 $\av{x(0)}=\av{p(0)}=0$、$\dd\av p/\dd t|_0=f$。动量位移初态在 $t=0$ 就已有非零动量。两题不能交换初始条件。}
+
+\pg{26}{PS3 \quad / \quad C3 Q2, Q5 \qquad TIME EVOLUTION}{脉冲数与相对相位}{L156、158 \quad · \quad 手写 PS3 第 3、5--6 页 \quad · \quad 10 月期中 Q4}
+\ask{含时的 $\delta$ 脉冲怎样积？两个能量本征态的相位怎样变成振荡概率？先检查 $[H(t),H(t')]=0$ 是否成立。}
+\tpc{题 2(a,b) \quad 同轴脉冲可直接合并}
+设 $H(t)=-h_p\sum_{n\in\mathbb Z}\delta(t-(n+1/2)T)\sigma_z$，记 $\alpha=h_p/\hbar$。所有时刻的 $H$ 对易，积分后只剩有向脉冲数。在脉冲点外
+\[
+ N(t)=\left\lfloor\frac tT+\frac12\right\rfloor,\qquad
+ U(t,0)=e^{i\alpha N(t)\sigma_z}=\cos(\alpha N)I+i\sin(\alpha N)\sigma_z .
+\]
+负时间也适用，例如 $N(-0.8T)=-1$。在跳点分别取左右极限。初态 $\ket{+x}$ 给列 $(e^{i\alpha N},e^{-i\alpha N})^T/\sqrt2$，故
+\[
+ (\av{\sigma_x},\av{\sigma_y},\av{\sigma_z})
+ =(\cos(2\alpha N),-\sin(2\alpha N),0).
+\]
+若第二个脉冲改绕 $x$ 轴，先 $z$ 后 $x$ 的总矩阵为 $U_xU_z$。两轴一般不对易，不能把指数直接相加。
+\tpc{题 2(c) 选做 \quad 迹的频谱}
+$G=2\cos(\alpha N)$ 在 $nT-T/2<t<nT+T/2$ 为常数。每段积分贡献 $Te^{in\omega T}\sinc(\omega T/2)$，余下用 $\sum_ne^{in u}=2\pi\sum_k\delta(u-2\pi k)$。按题给 $1/(2\pi)$ 约定，
+\[
+ \widetilde G(\omega)=\sinc(\omega T/2)
+ \sum_{s=\pm1}\sum_{k\in\mathbb Z}
+ \delta\!\left(\omega-\frac{2\pi k-s\alpha}{T}\right).
+\]
+线列反映每周期累计相位和周期重复。恒定 $H$ 才能直接将 $\tr U$ 展成能量本征相位之和。
+\tpc{题 5 \quad 中微子振荡先在质量基演化}
+写 $c_\theta=\cos\theta_{12},\ s_\theta=\sin\theta_{12}$。初态 $\ket{\nu_e}=c_\theta\ket{\nu_1}-s_\theta\ket{\nu_2}$。对共同动量且 $p\gg m_i c$，展开 $E_i=\sqrt{p^2c^2+m_i^2c^4}\simeq pc+m_i^2c^3/(2p)$。令 $z_i=e^{-iE_it/\hbar}$，
+\[
+ \ket{\psi(t)}=c_\theta z_1\ket{\nu_1}-s_\theta z_2\ket{\nu_2},\quad
+ A_{ee}=c_\theta^2 z_1+s_\theta^2 z_2 .
+\]
+\[
+ P_{ee}=1-\sin^2(2\theta_{12})\sin^2\frac{(E_2-E_1)t}{2\hbar},\qquad
+ P_{e\mu}=1-P_{ee}.
+\]
+\notefoot{自检}{取 $t=0$、$\theta_{12}=0$ 或 $m_1=m_2$ 都应得到 $P_{ee}=1$。相干叠加先加振幅再平方，若先对两项分别取模方，相对相位就会丢失。}
+
+\pg{27}{PS3 \quad / \quad C3 Q7 \qquad GEOMETRIC PHASE}{绕一圈的相位，换规范后怎样验号}{C3 第 23--28、35 页 \quad · \quad L146--152、159 \quad · \quad 手写 PS3 第 10 页}
+\ask{$H(t)=-(\hbar\omega_B/2)\bm n(t)\cdot\sg$，$\omega_B>0$。固定 $\theta$，$\phi$ 从 0 缓慢增至 $2\pi$。求两支 Berry 相位，并写从低能态出发的末态。}
+\tpc{a \quad 先看能量前的负号}
+令 $c=\cos(\theta/2),s=\sin(\theta/2)$。北极规范中
+\[
+ \bm n\cdot\sg=\vv{\cos\theta&e^{-i\phi}\sin\theta\\e^{i\phi}\sin\theta&-\cos\theta},
+ \quad u_+=\vv{c\\e^{i\phi}s},\quad u_-=\vv{-e^{-i\phi}s\\c}.
+\]
+两列正交归一，第一行乘 $u_+$ 得 $c\cos\theta+s\sin\theta=c$，其余同理得本征值 $\pm1$。故 $E_\pm=\mp\hbar\omega_B/2$，正支是低能态。局部绝热要求 $|\dot\phi|\sin\theta\ll\omega_B$，并保持能隙、平滑演化。
+\tpc{b、c \quad 计算联络、曲率和闭路积分}
+讲义用 $A_\mu=i u^\dagger\partial_\mu u$。$\theta$ 导数给 $c(-s/2)+s(c/2)=0$，$\phi$ 导数只作用于指数。比如 $u_+^\dagger\partial_\phi u_+=is^2$，故
+\[
+ A_\theta^\pm=0,\quad A_\phi^\pm=\mp\sin^2\frac\theta2,\quad
+ F_{\theta\phi}^\pm=\partial_\theta A_\phi^\pm-\partial_\phi A_\theta^\pm=\mp\frac12\sin\theta.
+\]
+于是 $\gamma_\pm=\oint A_\phi^\pm\dd\phi=\mp\pi(1-\cos\theta)=\mp\Omega_C/2\pmod{2\pi}$。这里是微分形式的系数，无需再乘 $\sin\theta$。
+\tpc{d、e \quad 动力学相位和端点相位都要保留}
+从低能态出发，$\displaystyle \ket{\psi(T)}\simeq e^{+i\omega_BT/2} e^{-i\Omega_C/2}\ket{u_+(0)}$。若 $u'=e^{i\chi}u$，则 $A'=A-\dd\chi$。取对称规范 $\chi=-\phi/2$，得到 $A'_\phi=\tfrac12\cos\theta$，但 $u'(T)=-u'(0)$，故
+\[
+ \gamma'_+=\pi\cos\theta+\arg\br{u'(0)}{u'(T)}
+ =\pi\cos\theta+\pi\equiv-\pi(1-\cos\theta).
+\]
+\tpc{f \quad AB 环的通量周期}
+沿局域无磁场路径可用相位 $\exp[(iq/\hbar)\int\bm A\cdot\dd\bm r]$ 消去矢势。两臂相干重合时相差 $q\Phi/\hbar$。若解释成绝热 Berry 相位，还要有缓慢移动的局域束缚态、隔开的能级和闭合参数路径，并扣除动力学相位。
+\notefoot{代数值}{电子 $q=-e$，通量周期为 $h/e$。圆环 $\Delta B=5.0\,{\rm mT}$ 给 $d=2\sqrt{h/(\pi e\Delta B)}\simeq1.03\,\mu{\rm m}$。反向绕圈使几何相位变号，赤道一圈相位因子仍是 $-1$。}
+
+\pg{28}{C3 \quad / \quad Q4, Q8 \qquad LANDAU LEVELS AND KERNEL}{Landau 能级的符号与自由传播子}{L157--159 \quad · \quad L135--146、153--155 \quad · \quad 10 月期中 Q3}
+\tpc{题 4(a,b) \quad 正则动量与动能动量}
+对称规范 $\bm A=B_z(-y,x,0)/2$。记 $b_0=qB_z$，$\pi_x=p_x+b_0 y/2,\ \pi_y=p_y-b_0 x/2$。由正则对易关系
+\[
+ [x,\pi_x]=[y,\pi_y]=i\hbar,\quad
+ [\pi_x,\pi_y]=-\tfrac{b_0}2[p_x,x]+\tfrac{b_0}2[y,p_y]=i\hbar b_0 .
+\]
+$H=\bm\pi^2/(2m)$ 给 $\dot{\bm r}=\bm\pi/m$，$\dot\pi_x=b_0\pi_y/m,\ \dot\pi_y=-b_0\pi_x/m$，即 $m\ddot{\bm r}=q\dot{\bm r}\times\bm B$。
+\tpc{题 4(c--e) \quad 两套升降算符，只有一套进入能量}
+设 $b_0>0$。定义 $\bm Q=\bm p+q\bm A$，直接代入得 $[Q_x,Q_y]=-i\hbar b_0$，$[\pi_i,Q_j]=0$。两套对易子反号，故
+\[
+ b=\frac{\pi_x+i\pi_y}{\sqrt{2\hbar b_0}},\qquad
+ a=\frac{Q_x-iQ_y}{\sqrt{2\hbar b_0}},\qquad [a,a^\dagger]=[b,b^\dagger]=1 .
+\]
+$\pi_x^2+\pi_y^2=2\hbar b_0(b^\dagger b+1/2)$，故 $E_n=\hbar |b_0|(n+1/2)/m$。令 $a\ket\Omega=b\ket\Omega=0$，无限平面上的基态空间由 $(a^\dagger)^k\ket\Omega/\sqrt{k!}$ 全部张成。大面积 $A$ 忽略边界，每层每自旋约有 $A|qB_z|/h$ 个态。$b_0<0$ 时两个 $i$ 同时换号且分母取绝对值。
+\key{旧卷校验}{10 月期中 PDF 第 6 页式 (18) 写 $Q_x+iQ_y$。用该卷的 $\bm Q$ 和 $qB_z>0$ 算会给 $[a,a^\dagger]=-1$。上面按合订本 L157 式 (3.191) 取负号。}
+\tpc{题 8 \quad 为什么迟滞传播子多一个源项}
+令 $\tau=t-t_0>0$，插动量完备关系并以 $\tau-i0^+$ 保证高斯收敛。完成平方得
+\[
+ K_U=\int\frac{\dd p}{2\pi\hbar}e^{ip(x-x_0)/\hbar-ip^2\tau/(2m\hbar)}
+ =\sqrt{\frac{m}{2\pi i\hbar\tau}}\exp\frac{im(x-x_0)^2}{2\hbar\tau}.
+\]
+卷积时把 $(x_2-y)^2/b+(y-x_0)^2/a$ 配成 $\frac{a+b}{ab}(y-\frac{ax_2+bx_0}{a+b})^2+(x_2-x_0)^2/(a+b)$，高斯积分补齐总时长 $a+b$ 的前因子。$K_U$ 满足齐次方程，$K_R=\Theta(\tau)K_U$ 则有
+\[
+ (i\hbar\partial_t+\hbar^2\partial_x^2/2m)K_R
+ =i\hbar\delta(\tau)K_U(0)=i\hbar\delta(\tau)\delta(x-x_0).
+\]
+\notefoot{路径积分联系}{把卷积重复做成许多短时间片，每片自由核乘 $e^{-iV(x)\Delta t/\hbar}$，指数相加趋于 $iS[x]/\hbar$。自由核在 $\tau\to0$ 时按分布趋于 $\delta(x-x_0)$。}
